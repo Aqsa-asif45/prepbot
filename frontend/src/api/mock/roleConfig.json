@@ -1,0 +1,17 @@
+{
+  "role_id": "preset-software-engineering",
+  "title": "Software Engineer",
+  "source": "preset",
+  "questions": [
+    {
+      "id": "q1",
+      "text": "Explain the difference between a process and a thread.",
+      "key_points": ["memory isolation", "shared address space", "context switching cost"]
+    }
+  ],
+  "rubric": [
+    { "criterion": "accuracy", "description": "Concepts and terms are used correctly" },
+    { "criterion": "clarity", "description": "Answer is structured and easy to follow" },
+    { "criterion": "completeness", "description": "Covers the question's key points" }
+  ]
+}
