@@ -1,0 +1,27 @@
+# Dependencies and environments
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+
+# Secrets: never commit real keys
+.env
+
+# Build output
+dist/
+
+# Recordings and datasets (private, consent-only)
+*.wav
+*.webm
+*.mp3
+*.m4a
+spike_clips/
+ml/**/data/
+
+# Notebooks and editors
+.ipynb_checkpoints/
+.vscode/
+.DS_Store
+
+# Local tool settings
+.claude/
