@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import PagePlaceholder from '../components/PagePlaceholder.jsx'
+import hero from '../assets/hero.svg'
 
 export default function Landing() {
   return (
@@ -19,6 +20,7 @@ export default function Landing() {
       >
         Start practising
       </Link>
+      <img src={hero} alt="" className="w-full max-w-md" />
     </PagePlaceholder>
   )
 }

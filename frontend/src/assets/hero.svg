@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 340" fill="none">
+  <!-- Drawn for PrepBot. A laptop running a practice session, with a voice bubble and a results card. -->
+  <ellipse cx="240" cy="312" rx="200" ry="14" fill="#e2e8f0"/>
+
+  <!-- Laptop -->
+  <rect x="90" y="60" width="300" height="206" rx="16" fill="#1e293b"/>
+  <rect x="102" y="74" width="276" height="180" rx="8" fill="#e0e7ff"/>
+  <circle cx="240" cy="67" r="2.5" fill="#94a3b8"/>
+  <path d="M58 270h364l-14 28a12 12 0 0 1-11 7H83a12 12 0 0 1-11-7z" fill="#cbd5e1"/>
+  <path d="M204 270h72l-4 8h-64z" fill="#94a3b8"/>
+
+  <!-- Person on the screen -->
+  <path d="M168 254c0-36 30-56 72-56s72 20 72 56z" fill="#4f46e5"/>
+  <path d="M224 180h32v24a16 16 0 0 1-32 0z" fill="#d99a72"/>
+  <ellipse cx="240" cy="152" rx="33" ry="38" fill="#e8b08a"/>
+  <path d="M205 150c-4-34 14-50 35-50s39 16 35 50c-6-12-12-20-20-24-14 6-32 6-42 2-4 6-6 12-8 22z" fill="#312e2b"/>
+  <circle cx="227" cy="152" r="3.5" fill="#1e293b"/>
+  <circle cx="253" cy="152" r="3.5" fill="#1e293b"/>
+  <path d="M230 170c6 6 14 6 20 0" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Face tracking frame -->
+  <path d="M190 112V98h14M276 98h14v14M290 186v14h-14M204 200h-14v-14" stroke="#22c55e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Voice bubble -->
+  <path d="M338 28h98a16 16 0 0 1 16 16v48a16 16 0 0 1-16 16h-66l-22 20v-20h-10a16 16 0 0 1-16-16V44a16 16 0 0 1 16-16z" fill="#4f46e5"/>
+  <path d="M352 62v12M366 52v32M380 58v20M394 46v44M408 56v24M422 62v12" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+
+  <!-- Results card -->
+  <rect x="24" y="150" width="112" height="94" rx="14" fill="#fff" stroke="#c7d2fe" stroke-width="2"/>
+  <path d="M42 176h76M42 197h76M42 218h76" stroke="#e2e8f0" stroke-width="8" stroke-linecap="round"/>
+  <path d="M42 176h58" stroke="#22c55e" stroke-width="8" stroke-linecap="round"/>
+  <path d="M42 197h38" stroke="#f59e0b" stroke-width="8" stroke-linecap="round"/>
+  <path d="M42 218h66" stroke="#4f46e5" stroke-width="8" stroke-linecap="round"/>
+</svg>

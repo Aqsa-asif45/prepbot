@@ -13,7 +13,8 @@ export default function Layout() {
     <div className="flex min-h-screen flex-col">
       <header className="border-b border-slate-200 bg-white">
         <nav className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-4 py-3">
-          <NavLink to="/home" className="text-lg font-semibold text-slate-900">
+          <NavLink to="/home" className="flex items-center gap-2 text-lg font-semibold text-slate-900">
+            <img src="/favicon.svg" alt="" className="h-7 w-7" />
             PrepBot
           </NavLink>
           <ul className="flex flex-wrap gap-4 text-sm">
