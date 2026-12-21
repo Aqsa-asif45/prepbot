@@ -10,6 +10,8 @@ import Setup from './pages/Setup.jsx'
 import Session from './pages/Session.jsx'
 import Results from './pages/Results.jsx'
 import NotFound from './pages/NotFound.jsx'
+import SpikeFace from './pages/SpikeFace.jsx'
+import SpikeMic from './pages/SpikeMic.jsx'
 
 // Page flow (SRS section 4, intro pages):
 // Splash -> Landing -> (How it works, Privacy, About) -> Tips -> Setup -> Session -> Results
@@ -26,6 +28,9 @@ export default function App() {
         <Route path="/setup" element={<Setup />} />
         <Route path="/session" element={<Session />} />
         <Route path="/results" element={<Results />} />
+        {/* Phase 0 test pages, not linked from the app */}
+        <Route path="/spike/mic" element={<SpikeMic />} />
+        <Route path="/spike/face" element={<SpikeFace />} />
         <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>
