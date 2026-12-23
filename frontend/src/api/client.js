@@ -31,3 +31,27 @@ export async function generateRole(title, jobDescription) {
   if (!res.ok) throw new Error(`Generating the role failed: ${res.status}`)
   return res.json()
 }
+
+// Long, because the first answer after the backend starts also waits for the models to load.
+const ANALYZE_TIMEOUT_MS = 5 * 60 * 1000
+
+// POST /api/analyze. Resolves to an AnswerResult for one recorded answer.
+export async function analyzeAnswer({ audio, questionId, role, signal }) {
+  const form = new FormData()
+  form.append('audio', audio, 'answer')
+  form.append('question_id', questionId)
+  form.append('role', JSON.stringify(role))
+  // No transcript may go to the AI until the consent notice exists (NFR-05, FR-19).
+  form.append('score_content', 'false')
+  const res = await fetch(`${API_BASE}/api/analyze`, {
+    method: 'POST',
+    body: form,
+    signal: AbortSignal.any([signal, AbortSignal.timeout(ANALYZE_TIMEOUT_MS)]),
+  })
+  if (!res.ok) {
+    const error = new Error(`Analysing the answer failed: ${res.status}`)
+    error.badRecording = res.status === 422 || res.status === 413
+    throw error
+  }
+  return res.json()
+}

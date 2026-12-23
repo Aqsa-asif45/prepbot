@@ -1,18 +1,34 @@
 """PrepBot backend. Endpoints and contracts are defined in SRS section 6."""
 
+import threading
+from contextlib import asynccontextmanager
 from pathlib import Path
+from typing import Annotated
 
 from dotenv import load_dotenv
-from fastapi import FastAPI, File, UploadFile
+from fastapi import FastAPI, File, Form, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
+from pydantic import Json
 
+from app.audio import analyzer
+from app.audio.decode import BadAudio, decode
 from app.roles.generator import generate_role
 from app.roles.loader import load_presets
-from app.schemas import GenerateRoleRequest, RoleConfig
+from app.schemas import AnswerResult, Content, GenerateRoleRequest, RoleConfig, VisionPayload
 
 load_dotenv(Path(__file__).resolve().parents[1] / ".env")
 
-app = FastAPI(title="PrepBot API", version="0.1.0")
+MAX_UPLOAD_BYTES = 10 * 1024 * 1024  # a 2-minute answer is about 2 MB
+
+
+@asynccontextmanager
+async def lifespan(_: FastAPI):
+    # In the background, so /api/health answers while the models load.
+    threading.Thread(target=analyzer.warm_up, daemon=True).start()
+    yield
+
+
+app = FastAPI(title="PrepBot API", version="0.1.0", lifespan=lifespan)
 
 app.add_middleware(
     CORSMiddleware,
@@ -24,8 +40,7 @@ app.add_middleware(
 
 @app.get("/api/health")
 def health():
-    # Phase 1: also report which models are loaded (Whisper, filler detector).
-    return {"status": "ok", "models_loaded": []}
+    return {"status": "ok", "models_loaded": analyzer.models_loaded()}
 
 
 @app.get("/api/roles/presets", response_model=list[RoleConfig])
@@ -36,6 +51,36 @@ def role_presets():
 @app.post("/api/roles/generate", response_model=RoleConfig)
 def role_generate(request: GenerateRoleRequest):
     return generate_role(request)
+
+
+@app.post("/api/analyze", response_model=AnswerResult)
+def analyze(
+    audio: Annotated[UploadFile, File()],
+    question_id: Annotated[str, Form()],
+    role: Annotated[Json[RoleConfig], Form()],
+    vision: Annotated[Json[VisionPayload] | None, Form()] = None,
+    score_content: Annotated[bool, Form()] = True,
+):
+    if question_id not in {question.id for question in role.questions}:
+        raise HTTPException(422, "This question is not part of the role.")
+    data = audio.file.read(MAX_UPLOAD_BYTES + 1)
+    if len(data) > MAX_UPLOAD_BYTES:
+        raise HTTPException(413, "The recording is too large.")
+    try:
+        samples = decode(data)
+    except BadAudio:
+        raise HTTPException(422, "The recording could not be read.") from None
+
+    transcript, delivery, errors = analyzer.analyze_voice(samples)
+    # TODO (B): eye contact and head stability from `vision` (FR-14, FR-15).
+    # TODO (D): content scoring with the role's rubric (FR-17). Until then it is always unavailable.
+    return AnswerResult(
+        question_id=question_id,
+        transcript=transcript,
+        delivery=delivery,
+        content=Content(status="unavailable" if score_content else "skipped"),
+        errors=errors,
+    )
 
 
 @app.post("/api/spike/upload")
