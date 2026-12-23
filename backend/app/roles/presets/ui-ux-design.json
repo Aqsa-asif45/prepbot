@@ -1,0 +1,70 @@
+{
+  "role_id": "preset-ui-ux-design",
+  "title": "UI/UX Design",
+  "source": "preset",
+  "questions": [
+    {
+      "id": "q1",
+      "text": "Walk me through your design process for a new feature.",
+      "key_points": [
+        "user research",
+        "defining the problem",
+        "sketches or prototypes",
+        "testing and iterating"
+      ]
+    },
+    {
+      "id": "q2",
+      "text": "What is the difference between UI and UX?",
+      "key_points": [
+        "UI is the visual interface",
+        "UX is the whole experience",
+        "how they work together"
+      ]
+    },
+    {
+      "id": "q3",
+      "text": "How do you make a design accessible?",
+      "key_points": [
+        "colour contrast",
+        "keyboard and screen reader support",
+        "text size and clear labels",
+        "testing with users or tools"
+      ]
+    },
+    {
+      "id": "q4",
+      "text": "How would you test whether users understand your design?",
+      "key_points": [
+        "realistic tasks",
+        "watching without helping",
+        "a small number of users",
+        "changing the design from findings"
+      ]
+    },
+    {
+      "id": "q5",
+      "text": "Tell me about a time you received critical feedback on your design.",
+      "key_points": [
+        "what the feedback was",
+        "how you responded",
+        "what you changed",
+        "the result"
+      ]
+    }
+  ],
+  "rubric": [
+    {
+      "criterion": "accuracy",
+      "description": "Concepts and terms are used correctly"
+    },
+    {
+      "criterion": "clarity",
+      "description": "Answer is structured and easy to follow"
+    },
+    {
+      "criterion": "completeness",
+      "description": "Covers the question's key points"
+    }
+  ]
+}

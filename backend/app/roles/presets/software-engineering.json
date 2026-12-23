@@ -1,0 +1,69 @@
+{
+  "role_id": "preset-software-engineering",
+  "title": "Software Engineering",
+  "source": "preset",
+  "questions": [
+    {
+      "id": "q1",
+      "text": "Explain the difference between a process and a thread.",
+      "key_points": [
+        "memory isolation",
+        "shared address space",
+        "context switching cost"
+      ]
+    },
+    {
+      "id": "q2",
+      "text": "How would you find the cause of a web page that loads slowly?",
+      "key_points": [
+        "measure before changing anything",
+        "check frontend, network and backend",
+        "fix the biggest delay first",
+        "measure again"
+      ]
+    },
+    {
+      "id": "q3",
+      "text": "When would you use a hash map instead of an array?",
+      "key_points": [
+        "lookup by key",
+        "average constant-time lookup",
+        "extra memory or no index order"
+      ]
+    },
+    {
+      "id": "q4",
+      "text": "What happens between typing a web address and seeing the page?",
+      "key_points": [
+        "DNS lookup",
+        "connection to the server",
+        "HTTP request and response",
+        "browser rendering"
+      ]
+    },
+    {
+      "id": "q5",
+      "text": "Tell me about a difficult bug you fixed.",
+      "key_points": [
+        "what the problem was",
+        "how you found the cause",
+        "the fix",
+        "what you learned"
+      ]
+    }
+  ],
+  "rubric": [
+    {
+      "criterion": "accuracy",
+      "description": "Concepts and terms are used correctly"
+    },
+    {
+      "criterion": "clarity",
+      "description": "Answer is structured and easy to follow"
+    },
+    {
+      "criterion": "completeness",
+      "description": "Covers the question's key points"
+    }
+  ]
+}
