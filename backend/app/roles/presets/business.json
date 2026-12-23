@@ -1,0 +1,70 @@
+{
+  "role_id": "preset-business",
+  "title": "Business",
+  "source": "preset",
+  "questions": [
+    {
+      "id": "q1",
+      "text": "How would you find out why a company's sales are falling?",
+      "key_points": [
+        "break sales down by product, region or customer",
+        "check price and volume",
+        "look at competitors and the market",
+        "suggest a next step"
+      ]
+    },
+    {
+      "id": "q2",
+      "text": "What is the difference between revenue and profit?",
+      "key_points": [
+        "revenue is total income from sales",
+        "profit is what remains after costs",
+        "a company can have high revenue and no profit"
+      ]
+    },
+    {
+      "id": "q3",
+      "text": "How would you decide whether to launch a new product?",
+      "key_points": [
+        "customer need",
+        "market size and competitors",
+        "costs and expected return",
+        "small test before full launch"
+      ]
+    },
+    {
+      "id": "q4",
+      "text": "How do you prioritise when several tasks are urgent?",
+      "key_points": [
+        "compare impact and deadlines",
+        "talk to the people affected",
+        "delegate or renegotiate deadlines",
+        "a real example"
+      ]
+    },
+    {
+      "id": "q5",
+      "text": "Tell me about a time you worked with a difficult team member.",
+      "key_points": [
+        "the situation",
+        "what you did",
+        "staying respectful",
+        "the result"
+      ]
+    }
+  ],
+  "rubric": [
+    {
+      "criterion": "accuracy",
+      "description": "Concepts and terms are used correctly"
+    },
+    {
+      "criterion": "clarity",
+      "description": "Answer is structured and easy to follow"
+    },
+    {
+      "criterion": "completeness",
+      "description": "Covers the question's key points"
+    }
+  ]
+}
