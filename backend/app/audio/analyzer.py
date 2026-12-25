@@ -50,5 +50,5 @@ def analyze_voice(samples: np.ndarray) -> tuple[Transcript, Delivery, list[str]]
                 # Nothing was said, so pauses and pitch would only describe background noise.
                 return transcript, Delivery(), ["No speech was heard in this answer."]
         numbers["long_pauses"] = attempt("Pause count", lambda: metrics.long_pauses(samples))
-        numbers["pitch_variation_st"] = attempt("Pitch", lambda: metrics.pitch_variation(samples))
+        numbers["pitch_variation_st"] = attempt("Pitch", lambda: metrics.pitch_variation(metrics.speech_only(samples)))
     return transcript, Delivery(**numbers), errors

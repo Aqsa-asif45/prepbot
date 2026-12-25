@@ -3,7 +3,7 @@
 import { useSyncExternalStore } from 'react'
 import { analyzeAnswer } from '../api/client.js'
 
-// { role, answers }. Each answer is
+// { role, scoreContent, answers }. Each answer is
 // { question, status: 'skipped' | 'waiting' | 'done' | 'failed' | 'unreadable', url, blob, result }
 let session = null
 let controller = new AbortController()
@@ -22,12 +22,12 @@ function updateAnswer(index, change) {
 // Answers go one at a time, because the backend can only analyse one at a time.
 function analyze(index) {
   const { signal } = controller
-  const { role, answers } = session
+  const { role, scoreContent, answers } = session
   const { question, blob } = answers[index]
   queue = queue.then(async () => {
     if (signal.aborted) return
     try {
-      const result = await analyzeAnswer({ audio: blob, questionId: question.id, role, signal })
+      const result = await analyzeAnswer({ audio: blob, questionId: question.id, role, scoreContent, signal })
       if (!signal.aborted) updateAnswer(index, { status: 'done', result })
     } catch (error) {
       if (!signal.aborted) updateAnswer(index, { status: error.badRecording ? 'unreadable' : 'failed' })
@@ -36,11 +36,11 @@ function analyze(index) {
 }
 
 // Starts a new session and drops the previous one.
-export function startSession(role) {
+export function startSession(role, scoreContent) {
   controller.abort()
   controller = new AbortController()
   session?.answers.forEach((answer) => answer.url && URL.revokeObjectURL(answer.url))
-  update({ role, answers: [] })
+  update({ role, scoreContent, answers: [] })
 }
 
 export function addAnswer(question, blob) {

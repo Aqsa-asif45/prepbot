@@ -12,6 +12,8 @@ from pydantic import Json
 
 from app.audio import analyzer
 from app.audio.decode import BadAudio, decode
+from app.audio.metrics import MIN_WORDS
+from app.nlp.scorer import score_answer
 from app.roles.generator import generate_role
 from app.roles.loader import load_presets
 from app.schemas import AnswerResult, Content, GenerateRoleRequest, RoleConfig, VisionPayload
@@ -61,7 +63,8 @@ def analyze(
     vision: Annotated[Json[VisionPayload] | None, Form()] = None,
     score_content: Annotated[bool, Form()] = True,
 ):
-    if question_id not in {question.id for question in role.questions}:
+    question = next((item for item in role.questions if item.id == question_id), None)
+    if question is None:
         raise HTTPException(422, "This question is not part of the role.")
     data = audio.file.read(MAX_UPLOAD_BYTES + 1)
     if len(data) > MAX_UPLOAD_BYTES:
@@ -73,12 +76,19 @@ def analyze(
 
     transcript, delivery, errors = analyzer.analyze_voice(samples)
     # TODO (B): eye contact and head stability from `vision` (FR-14, FR-15).
-    # TODO (D): content scoring with the role's rubric (FR-17). Until then it is always unavailable.
+    if not score_content:
+        content = Content(status="skipped")  # nothing is sent to the AI (FR-19)
+    elif len(transcript.words) < MIN_WORDS:
+        content = Content(status="unavailable")
+        if transcript.words:
+            errors.append("This answer is too short to score.")
+    else:
+        content = score_answer(question, role.rubric, transcript.text)
     return AnswerResult(
         question_id=question_id,
         transcript=transcript,
         delivery=delivery,
-        content=Content(status="unavailable" if score_content else "skipped"),
+        content=content,
         errors=errors,
     )
 

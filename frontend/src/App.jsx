@@ -1,5 +1,6 @@
 import { Route, Routes } from 'react-router-dom'
 import Layout from './components/Layout.jsx'
+import RequireConsent from './components/RequireConsent.jsx'
 import Splash from './pages/Splash.jsx'
 import Landing from './pages/Landing.jsx'
 import HowItWorks from './pages/HowItWorks.jsx'
@@ -25,8 +26,10 @@ export default function App() {
         <Route path="/privacy" element={<Privacy />} />
         <Route path="/about" element={<About />} />
         <Route path="/tips" element={<Tips />} />
-        <Route path="/setup" element={<Setup />} />
-        <Route path="/session" element={<Session />} />
+        <Route element={<RequireConsent />}>
+          <Route path="/setup" element={<Setup />} />
+          <Route path="/session" element={<Session />} />
+        </Route>
         <Route path="/results" element={<Results />} />
         {/* Phase 0 test pages, not linked from the app */}
         <Route path="/spike/mic" element={<SpikeMic />} />

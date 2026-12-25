@@ -39,7 +39,7 @@ function OptionGroup({ legend, name, options, value, onChange, unit }) {
   )
 }
 
-// Setup page (FR-01, FR-02, FR-04). Passes { role, timeLimit, usedFallback } to the Session page as router state.
+// Setup page (FR-01, FR-02, FR-04). Passes { role, timeLimit, scoreContent, usedFallback } to the Session page as router state.
 export default function Setup() {
   const navigate = useNavigate()
   const [presets, setPresets] = useState(null) // null while loading
@@ -50,6 +50,7 @@ export default function Setup() {
   const [jobDescription, setJobDescription] = useState('')
   const [questionCount, setQuestionCount] = useState(3)
   const [timeLimit, setTimeLimit] = useState(90)
+  const [scoreContent, setScoreContent] = useState(true)
   const [starting, setStarting] = useState(false)
   const [error, setError] = useState('')
 
@@ -102,6 +103,7 @@ export default function Setup() {
       state: {
         role: { ...role, questions: role.questions.slice(0, questionCount) },
         timeLimit,
+        scoreContent,
         // The backend sends the closest preset when the AI is unavailable (FR-03).
         usedFallback: choice === CUSTOM && role.source === 'preset',
       },
@@ -201,6 +203,21 @@ export default function Setup() {
           unit=" s"
         />
       </div>
+
+      <label className="flex cursor-pointer items-start gap-3 text-sm">
+        <input
+          type="checkbox"
+          checked={scoreContent}
+          onChange={(event) => setScoreContent(event.target.checked)}
+          className="mt-0.5 h-4 w-4 shrink-0 accent-indigo-600"
+        />
+        <span>
+          <span className="block font-medium text-slate-900">Score what I say with AI</span>
+          <span className="text-slate-600">
+            Sends the text of your answers to Groq or Google Gemini. Without it, you still get your voice numbers.
+          </span>
+        </span>
+      </label>
 
       {error && (
         <p role="alert" className="text-sm text-red-700">
