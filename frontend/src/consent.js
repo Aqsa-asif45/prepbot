@@ -1,7 +1,7 @@
 // Remembers in this browser that the user agreed to the Privacy page (FR-32, NFR-05).
 // Raise VERSION whenever the page changes what is sent or to whom, so everyone is asked again.
 const KEY = 'prepbot-consent'
-const VERSION = '2'
+const VERSION = '3'
 
 // Used when the browser blocks storage: the agreement then lasts until the tab is refreshed.
 let agreedInThisTab = false

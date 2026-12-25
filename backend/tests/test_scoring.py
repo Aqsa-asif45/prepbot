@@ -11,9 +11,9 @@ from tests.test_analyze import ROLE, analyzer, post, words
 ANSWER = "Um, a process has its own memory, and threads share it."
 
 
-def reply(score=4, evidence="a process has its own memory", **changes):
+def reply(score=4, evidence="a process has its own memory", on_topic=True, **changes):
     judgement = {"score": score, "comment": "You explain memory well.", "evidence": evidence}
-    return json.dumps({"accuracy": judgement, "clarity": judgement, "completeness": judgement} | changes)
+    return json.dumps({"on_topic": on_topic, "accuracy": judgement, "clarity": judgement, "completeness": judgement} | changes)
 
 
 @pytest.fixture(autouse=True)
@@ -31,7 +31,7 @@ def test_scores_an_answer(ai):
     assert [comment["criterion"] for comment in content["comments"]] == ["accuracy", "clarity", "completeness"]
 
 
-@pytest.mark.parametrize("bad", ["{broken", reply(score=6), reply(score=0), reply(score=3.5), reply(clarity=None)])
+@pytest.mark.parametrize("bad", ["{broken", reply(score=6), reply(score=0), reply(score=3.5), reply(clarity=None), reply(on_topic=None)])
 def test_bad_reply_is_retried(ai, bad):
     ai.groq = [bad, reply()]
     assert post().json()["content"]["status"] == "ok"
@@ -43,7 +43,7 @@ def test_uses_gemini_then_gives_up(ai):
     assert post().json()["content"]["status"] == "ok"
     ai.groq, ai.gemini = ["bad", "bad"], ["bad"]
     body = post().json()
-    assert body["content"] == {"status": "unavailable", "scores": {}, "comments": []}
+    assert body["content"] == {"status": "unavailable", "on_topic": True, "scores": {}, "comments": []}
     assert body["delivery"]["wpm"] is not None  # the voice numbers still count
 
 
@@ -60,14 +60,25 @@ def test_opting_out_sends_nothing(ai):
     assert ai.calls == []
 
 
-def test_short_answer_is_not_sent(ai, monkeypatch):
+def test_off_topic_answer_gets_the_lowest_scores(ai):
+    ai.groq = [reply(on_topic=False)]
+    content = post().json()["content"]
+    assert content["on_topic"] is False
+    assert content["scores"] == {"accuracy": 1, "clarity": 1, "completeness": 1}
+    assert content["comments"] == []
+
+
+def test_short_answer_is_only_checked_for_topic(ai, monkeypatch):
     monkeypatch.setattr(
         analyzer.transcribe, "transcribe", lambda samples: Transcript(text="No idea", words=words("No", "idea"))
     )
+    ai.groq = [reply(), reply(on_topic=False)]
     body = post().json()
     assert body["content"]["status"] == "unavailable"
     assert body["errors"] == ["This answer is too short to score."]
-    assert ai.calls == []
+    body = post().json()
+    assert body["content"]["on_topic"] is False
+    assert body["errors"] == []
 
 
 def test_answer_stays_out_of_the_instructions(ai):

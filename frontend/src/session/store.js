@@ -4,7 +4,7 @@ import { useSyncExternalStore } from 'react'
 import { analyzeAnswer } from '../api/client.js'
 
 // { role, scoreContent, answers }. Each answer is
-// { question, status: 'skipped' | 'waiting' | 'done' | 'failed' | 'unreadable', url, blob, result }
+// { question, status: 'skipped' | 'waiting' | 'done' | 'failed' | 'unreadable', url, blob, vision, result }
 let session = null
 let controller = new AbortController()
 let queue = Promise.resolve()
@@ -23,11 +23,11 @@ function updateAnswer(index, change) {
 function analyze(index) {
   const { signal } = controller
   const { role, scoreContent, answers } = session
-  const { question, blob } = answers[index]
+  const { question, blob, vision } = answers[index]
   queue = queue.then(async () => {
     if (signal.aborted) return
     try {
-      const result = await analyzeAnswer({ audio: blob, questionId: question.id, role, scoreContent, signal })
+      const result = await analyzeAnswer({ audio: blob, questionId: question.id, role, scoreContent, vision, signal })
       if (!signal.aborted) updateAnswer(index, { status: 'done', result })
     } catch (error) {
       if (!signal.aborted) updateAnswer(index, { status: error.badRecording ? 'unreadable' : 'failed' })
@@ -43,8 +43,8 @@ export function startSession(role, scoreContent) {
   update({ role, scoreContent, answers: [] })
 }
 
-export function addAnswer(question, blob) {
-  const answer = { question, status: 'waiting', blob, url: URL.createObjectURL(blob) }
+export function addAnswer(question, blob, vision) {
+  const answer = { question, status: 'waiting', blob, vision, url: URL.createObjectURL(blob) }
   update({ ...session, answers: [...session.answers, answer] })
   analyze(session.answers.length - 1)
 }

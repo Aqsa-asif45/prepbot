@@ -21,6 +21,7 @@
   },
   "content": {
     "status": "ok",
+    "on_topic": true,
     "scores": { "accuracy": 4, "clarity": 3, "completeness": 3 },
     "comments": [
       {

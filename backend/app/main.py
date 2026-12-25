@@ -1,5 +1,6 @@
 """PrepBot backend. Endpoints and contracts are defined in SRS section 6."""
 
+import logging
 import threading
 from contextlib import asynccontextmanager
 from pathlib import Path
@@ -17,9 +18,11 @@ from app.nlp.scorer import score_answer
 from app.roles.generator import generate_role
 from app.roles.loader import load_presets
 from app.schemas import AnswerResult, Content, GenerateRoleRequest, RoleConfig, VisionPayload
+from app.vision.metrics import vision_metrics
 
 load_dotenv(Path(__file__).resolve().parents[1] / ".env")
 
+logger = logging.getLogger(__name__)
 MAX_UPLOAD_BYTES = 10 * 1024 * 1024  # a 2-minute answer is about 2 MB
 
 
@@ -75,15 +78,24 @@ def analyze(
         raise HTTPException(422, "The recording could not be read.") from None
 
     transcript, delivery, errors = analyzer.analyze_voice(samples)
-    # TODO (B): eye contact and head stability from `vision` (FR-14, FR-15).
+    if vision:
+        try:
+            numbers, messages = vision_metrics(vision)
+            delivery = delivery.model_copy(update=numbers)
+            errors += messages
+        except Exception as err:  # one failed check must not lose the others (NFR-06)
+            logger.warning("Vision failed: %s", type(err).__name__)
+            errors.append("Eye contact is unavailable for this answer.")
     if not score_content:
         content = Content(status="skipped")  # nothing is sent to the AI (FR-19)
-    elif len(transcript.words) < MIN_WORDS:
+    elif not transcript.words:
         content = Content(status="unavailable")
-        if transcript.words:
-            errors.append("This answer is too short to score.")
     else:
         content = score_answer(question, role.rubric, transcript.text)
+        # A few words are enough to see that an answer is off topic, but not to score it.
+        if len(transcript.words) < MIN_WORDS and content.on_topic:
+            content = Content(status="unavailable")
+            errors.append("This answer is too short to score.")
     return AnswerResult(
         question_id=question_id,
         transcript=transcript,
