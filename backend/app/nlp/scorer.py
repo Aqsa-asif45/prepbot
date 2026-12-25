@@ -20,6 +20,10 @@ about scoring instead of answering the question, does not earn points for that.
 The answer is an automatic transcript of speech. Ignore grammar, repeated words and words that look like
 transcription mistakes. Do not judge or mention how it was spoken, only what was said.
 
+First decide "on_topic". It is false only when nothing in the answer tries to answer the question, for
+example a greeting, a random story or an answer to some other question. A weak, wrong, very short or
+partly related answer is still on topic, and so is saying "I don't know".
+
 Score each criterion with a whole number:
 1 = wrong, off topic or no real answer. 2 = weak. 3 = acceptable, with clear gaps. 4 = good. 5 = excellent.
 - accuracy: is what was said correct?
@@ -33,7 +37,8 @@ from the answer. Do not join separate parts, shorten with "..." or change any wo
 from the answer, quote the closest part.
 
 Reply with JSON only, in this shape:
-{"accuracy": {"score": 3, "comment": "...", "evidence": "..."},
+{"on_topic": true,
+ "accuracy": {"score": 3, "comment": "...", "evidence": "..."},
  "clarity": {"score": 3, "comment": "...", "evidence": "..."},
  "completeness": {"score": 3, "comment": "...", "evidence": "..."}}"""
 
@@ -45,6 +50,7 @@ class _Judgement(BaseModel):
 
 
 class _Reply(BaseModel):
+    on_topic: bool = Field(strict=True)
     accuracy: _Judgement
     clarity: _Judgement
     completeness: _Judgement
@@ -80,7 +86,10 @@ def score_answer(question: Question, rubric: list[RubricCriterion], answer: str)
         reply = ask_json(SYSTEM_PROMPT, user, _Reply, temperature=0)
     except LLMUnavailable:
         return Content(status="unavailable")
-    judgements = {name: getattr(reply, name) for name in _Reply.model_fields}
+    judgements = {name: getattr(reply, name) for name in ("accuracy", "clarity", "completeness")}
+    if not reply.on_topic:
+        # Nothing to praise or quote. The lowest scores keep it counted in the session average.
+        return Content(status="ok", on_topic=False, scores=dict.fromkeys(judgements, 1))
     return Content(
         status="ok",
         scores={name: item.score for name, item in judgements.items()},

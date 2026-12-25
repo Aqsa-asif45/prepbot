@@ -1,12 +1,52 @@
-import PagePlaceholder from '../components/PagePlaceholder.jsx'
+import { Link } from 'react-router-dom'
 
+const STEPS = [
+  {
+    title: 'Choose a role',
+    text: 'Pick a ready-made role, or type your own job title or paste a job description. Then choose 3 to 5 questions and how long you get for each.',
+  },
+  {
+    title: 'Answer out loud',
+    text: 'The interviewer reads one question at a time aloud, and you start when you are ready. You can finish early or skip. When the time runs out, recording stops by itself.',
+  },
+  {
+    title: 'PrepBot listens back',
+    text: 'Your answer is turned into text and your voice is measured while you do the next question. If you leave AI scoring on, the text is scored too.',
+  },
+  {
+    title: 'See your results',
+    text: 'Play back each answer, read what you said with the fillers highlighted, and see your numbers and comments. A new session replaces the old results.',
+  },
+]
+
+// How it works page (FR-31).
+// TODO (A): add an example results screenshot when the Results page is final.
 export default function HowItWorks() {
   return (
-    <PagePlaceholder
-      title="How it works"
-      reqs="FR-31"
-      owner="A"
-      todo={['Steps of a session', 'Example results screenshot (add in Phase 6)']}
-    />
+    <div className="max-w-2xl space-y-8">
+      <h1 className="text-2xl font-semibold text-slate-900">How it works</h1>
+      <ol className="space-y-6">
+        {STEPS.map(({ title, text }, index) => (
+          <li key={title} className="flex gap-4">
+            <span className="w-5 shrink-0 text-xl font-semibold text-indigo-600" aria-hidden>
+              {index + 1}
+            </span>
+            <div className="space-y-1">
+              <h2 className="text-lg font-semibold text-slate-900">{title}</h2>
+              <p className="leading-relaxed text-slate-600">{text}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+      <p className="leading-relaxed text-slate-600">
+        Analysing an answer can take about as long as the answer itself. All numbers are estimates to help you practise.
+      </p>
+      <Link
+        to="/tips"
+        className="inline-block rounded-lg bg-indigo-600 px-5 py-2.5 text-sm font-medium text-white hover:bg-indigo-700"
+      >
+        Start practising
+      </Link>
+    </div>
   )
 }

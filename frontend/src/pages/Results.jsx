@@ -119,12 +119,12 @@ function Answer({ answer, onRetry }) {
           </button>
         </div>
       )}
-      {status === 'done' && <AnswerResult result={result} />}
+      {status === 'done' && <AnswerResult result={result} question={answer.question} />}
     </>
   )
 }
 
-function AnswerResult({ result }) {
+function AnswerResult({ result, question }) {
   const { transcript, delivery, content, errors } = result
   const hasNumbers = Object.values(delivery).some((value) => value != null)
   return (
@@ -134,6 +134,7 @@ function AnswerResult({ result }) {
           {error}
         </p>
       ))}
+      {!content.on_topic && <OffTopic keyPoints={question.key_points} />}
       {hasNumbers && <Metrics delivery={delivery} />}
       {transcript.text && (
         <div className="space-y-1">
@@ -150,6 +151,24 @@ function AnswerResult({ result }) {
       )}
       {transcript.text && <Content content={content} />}
     </>
+  )
+}
+
+function OffTopic({ keyPoints = [] }) {
+  return (
+    <div className="space-y-2 rounded-md bg-amber-50 px-3 py-2 text-sm text-amber-900">
+      <p className="font-medium">This does not seem to answer the question.</p>
+      {keyPoints.length > 0 && (
+        <>
+          <p>A good answer would talk about:</p>
+          <ul className="list-disc space-y-1 pl-5">
+            {keyPoints.map((point) => (
+              <li key={point}>{point}</li>
+            ))}
+          </ul>
+        </>
+      )}
+    </div>
   )
 }
 

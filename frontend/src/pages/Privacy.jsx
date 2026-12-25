@@ -64,6 +64,7 @@ export default function Privacy() {
             Your recorded answers. The server turns them into text and measures your voice, then deletes its copy of
             the recording. PrepBot does not keep the text or the results.
           </li>
+          <li>Numbers about where you look and how your head moves while you answer. No pictures.</li>
           <li>The role and settings you choose.</li>
         </ul>
       </Section>
@@ -95,8 +96,9 @@ export default function Privacy() {
 
       <Section title="Eye contact tracking">
         <p>
-          This is not switched on yet. It will use Google MediaPipe, which runs in your browser and does not send your
-          video, but does send Google usage data about the tool.
+          This uses Google MediaPipe. It runs in your browser and does not send your video, but it is downloaded from
+          Google and sends Google usage data about the tool. To avoid it, block the camera when the browser asks and
+          continue with audio only.
         </p>
       </Section>
 
@@ -126,7 +128,7 @@ export default function Privacy() {
               className="mt-1.5 h-4 w-4 shrink-0 accent-indigo-600"
             />
             <span>
-              I agree that my recorded answers go to the PrepBot server. I also agree that any job title or
+              I agree that my recorded answers and eye contact numbers go to the PrepBot server. I also agree that any job title or
               description I enter, and the text of my answers when AI scoring is on, go to Groq or Google Gemini.
             </span>
           </label>

@@ -40,7 +40,8 @@ class GenerateRoleRequest(BaseModel):
 
 class VisionFrame(BaseModel):
     t: float
-    gaze: Literal["camera", "screen", "away", "untracked"]
+    # None when a face was seen but the user skipped calibration.
+    gaze: Optional[Literal["camera", "screen", "away", "untracked"]] = None
     yaw: Optional[float] = None
     pitch: Optional[float] = None
     roll: Optional[float] = None
@@ -91,6 +92,7 @@ class ContentComment(BaseModel):
 
 class Content(BaseModel):
     status: Literal["ok", "skipped", "unavailable"]
+    on_topic: bool = True  # False when the answer has nothing to do with the question
     scores: dict[str, int] = {}
     comments: list[ContentComment] = []
 

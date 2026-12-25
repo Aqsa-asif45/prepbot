@@ -150,6 +150,14 @@ def test_silences_are_left_out_of_the_pitch(monkeypatch):
     assert metrics.long_pauses(sound) == 1
 
 
+def test_deep_voice_is_measured():
+    """A buzzing 75 Hz sound with some noise, like a low male voice."""
+    t = np.arange(RATE * 3) / RATE
+    buzz = sum(np.sin(2 * np.pi * 75 * n * t) / n for n in range(1, 12))
+    noise = np.random.default_rng(0).normal(0, 0.65, len(t))
+    assert metrics.pitch_variation((0.1 * (buzz + noise)).astype(np.float32)) is not None
+
+
 def test_pitch_variation():
     assert metrics.pitch_variation(tone(200, seconds=3)) < 0.3
     # Two notes 4 semitones apart, equally long, spread 2 semitones around their middle.

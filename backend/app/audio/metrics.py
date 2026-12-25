@@ -63,8 +63,9 @@ def pitch_variation(samples: np.ndarray) -> float | None:
     if len(samples) < SAMPLE_RATE:
         return None
 
+    # 2048 samples (128 ms) hold enough waves of a deep voice. With 1024, a voice at 89 Hz was not measured.
     pitch, _, _ = librosa.pyin(
-        samples, fmin=65, fmax=400, sr=SAMPLE_RATE, frame_length=1024, hop_length=512, resolution=0.2
+        samples, fmin=65, fmax=400, sr=SAMPLE_RATE, frame_length=2048, hop_length=512, resolution=0.2
     )
     pitch = pitch[~np.isnan(pitch)]
     if len(pitch) < MIN_VOICED_FRAMES:

@@ -65,6 +65,8 @@ cd backend
 pytest
 ```
 
+The gaze maths has its own tests: run `npm test` in `frontend`.
+
 ## Team rules
 
 - `main` must always run. Work on a branch (`fe/results-page`, `be/whisper`) and merge through a pull request reviewed by one other member.
@@ -78,7 +80,7 @@ pytest
 | Owner | Spike | How |
 | --- | --- | --- |
 | C | Whisper speed and filler retention | `python spikes/spike_whisper.py <clips>` (clips in `backend/spike_clips/`, ignored by Git) |
-| B | MediaPipe FPS on the weakest laptop | Test page in `frontend/src/vision/` |
+| B | MediaPipe FPS on the weakest laptop | Open `/spike/face` in the running frontend |
 | D | LLM returns valid RoleConfig JSON | `python spikes/spike_llm.py gemini` and `groq` |
 | A | Browser audio reaches the backend | Record with MediaRecorder, POST to `/api/spike/upload` |
 

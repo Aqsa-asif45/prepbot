@@ -36,13 +36,14 @@ export async function generateRole(title, jobDescription) {
 const ANALYZE_TIMEOUT_MS = 5 * 60 * 1000
 
 // POST /api/analyze. Resolves to an AnswerResult for one recorded answer.
-export async function analyzeAnswer({ audio, questionId, role, scoreContent, signal }) {
+export async function analyzeAnswer({ audio, questionId, role, scoreContent, vision, signal }) {
   const form = new FormData()
   form.append('audio', audio, 'answer')
   form.append('question_id', questionId)
   form.append('role', JSON.stringify(role))
   // When false, the transcript is not sent to the AI (FR-19).
   form.append('score_content', String(scoreContent))
+  if (vision) form.append('vision', JSON.stringify(vision))
   const res = await fetch(`${API_BASE}/api/analyze`, {
     method: 'POST',
     body: form,
