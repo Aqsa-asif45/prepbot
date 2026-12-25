@@ -71,6 +71,7 @@ export default function Results() {
         <div className="space-y-3">
           <h2 className="text-lg font-semibold text-slate-900">Average of {measured.length} answers</h2>
           <Metrics delivery={averageDelivery(measured)} />
+          <AverageScores results={measured} />
         </div>
       )}
 
@@ -200,6 +201,27 @@ function Transcript({ transcript: { text, words } }) {
   return [...parts, text.slice(shown)]
 }
 
+function Scores({ scores }) {
+  return (
+    <ul className="flex flex-wrap gap-x-6 gap-y-1 text-sm text-slate-700">
+      {Object.entries(scores).map(([criterion, score]) => (
+        <li key={criterion}>
+          <span className="capitalize">{criterion}</span>: <strong>{round(score)}</strong> of 5
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+function AverageScores({ results }) {
+  const scored = results.filter((result) => result.content.status === 'ok').map((result) => result.content.scores)
+  if (scored.length < 2) return null
+  const averages = Object.fromEntries(
+    Object.keys(scored[0]).map((name) => [name, scored.reduce((sum, scores) => sum + scores[name], 0) / scored.length]),
+  )
+  return <Scores scores={averages} />
+}
+
 function Content({ content }) {
   if (content.status !== 'ok') {
     return (
@@ -212,14 +234,9 @@ function Content({ content }) {
   }
   return (
     <div className="space-y-2 text-sm">
-      <h3 className="font-medium text-slate-900">Content, scored by AI (1 to 5)</h3>
-      <ul className="flex flex-wrap gap-x-6 gap-y-1 text-slate-700">
-        {Object.entries(content.scores).map(([criterion, score]) => (
-          <li key={criterion}>
-            <span className="capitalize">{criterion}</span>: <strong>{score}</strong>
-          </li>
-        ))}
-      </ul>
+      <h3 className="font-medium text-slate-900">What you said, scored by AI</h3>
+      <Scores scores={content.scores} />
+      <p className="text-slate-500">AI can be wrong. Use this as a hint, not a grade.</p>
       {content.comments.map(({ criterion, comment, evidence }) => (
         <p key={criterion + comment} className="text-slate-700">
           <span className="font-medium capitalize">{criterion}:</span> {comment}{' '}

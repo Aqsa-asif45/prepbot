@@ -6,7 +6,6 @@ import pytest
 from fastapi.testclient import TestClient
 
 from app.main import app
-from app.nlp import llm
 
 client = TestClient(app)
 GOOD = json.dumps({
@@ -14,31 +13,6 @@ GOOD = json.dumps({
     "rubric": {"accuracy": "a", "clarity": "b", "completeness": "c"},
 })
 FOUR_QUESTIONS = json.dumps({**json.loads(GOOD), "questions": json.loads(GOOD)["questions"][:4]})
-
-
-@pytest.fixture
-def ai(monkeypatch):
-    """Set ai.groq and ai.gemini to lists of replies; an Exception in the list is raised."""
-
-    class FakeAI:
-        groq, gemini, calls = [], [], []
-
-    fake = FakeAI()
-    fake.calls = []
-
-    def provider(name):
-        def call(system, user):
-            fake.calls.append((name, system, user))
-            reply = getattr(fake, name).pop(0)
-            if isinstance(reply, Exception):
-                raise reply
-            return reply
-
-        return call
-
-    monkeypatch.setattr(llm, "call_groq", provider("groq"))
-    monkeypatch.setattr(llm, "call_gemini", provider("gemini"))
-    return fake
 
 
 def generate(**body):

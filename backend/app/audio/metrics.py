@@ -12,7 +12,8 @@ MIN_WORDS = 5  # fewer words than this give meaningless rates
 MIN_VOICED_FRAMES = 30  # about 1 second of voiced sound
 
 # um, umm, uhm, uh, uhh, erm, hmm. Words like "so" and "like" need the trained detector (FR-16).
-_FILLER = re.compile(r"(uh*m+|uh+|erm+|hm+)", re.IGNORECASE)
+FILLER_PATTERN = r"(?:uh*m+|uh+|erm+|hm+)"
+_FILLER = re.compile(FILLER_PATTERN, re.IGNORECASE)
 
 
 def is_filler(word: str) -> bool:
@@ -34,19 +35,33 @@ def speech_rates(words: list[Word]) -> dict:
     }
 
 
-def long_pauses(samples: np.ndarray) -> int:
-    """Silences over 2 seconds between speech. Uses the sound, because Whisper's word times can hide pauses."""
+def find_speech(samples: np.ndarray) -> list[dict]:
+    """The start and end of each stretch of speech, split wherever there is half a second of silence."""
     from faster_whisper.vad import VadOptions, get_speech_timestamps
 
     options = VadOptions(min_silence_duration_ms=500, speech_pad_ms=0)
-    speech = get_speech_timestamps(samples, options)
+    return get_speech_timestamps(samples, options)
+
+
+def long_pauses(samples: np.ndarray) -> int:
+    """Silences over 2 seconds between speech. Uses the sound, because Whisper's word times can hide pauses."""
+    speech = find_speech(samples)
     gaps = (after["start"] - before["end"] for before, after in zip(speech, speech[1:]))
     return sum(gap > LONG_PAUSE_S * SAMPLE_RATE for gap in gaps)
+
+
+def speech_only(samples: np.ndarray) -> np.ndarray:
+    """Cuts out the silences. Otherwise a quiet fan or mains hum in a pause is measured as if it were the voice."""
+    parts = [samples[part["start"] : part["end"]] for part in find_speech(samples)]
+    return np.concatenate(parts) if parts else samples[:0]
 
 
 def pitch_variation(samples: np.ndarray) -> float | None:
     """Spread of pitch in semitones around the speaker's own median, or None if there is too little voice."""
     import librosa
+
+    if len(samples) < SAMPLE_RATE:
+        return None
 
     pitch, _, _ = librosa.pyin(
         samples, fmin=65, fmax=400, sr=SAMPLE_RATE, frame_length=1024, hop_length=512, resolution=0.2

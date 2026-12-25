@@ -16,6 +16,14 @@ from app.roles.loader import load_presets
 from app.schemas import Transcript, Word
 
 client = TestClient(app)
+
+
+@pytest.fixture(autouse=True)
+def fakes(ai, monkeypatch):
+    """The fake AI fails unless a test gives it replies. All sound counts as speech, because tones are not a voice."""
+    monkeypatch.setattr(metrics, "find_speech", lambda samples: [{"start": 0, "end": len(samples)}])
+
+
 ROLE = load_presets()[0].model_dump_json()
 RATE = 16000
 
@@ -130,6 +138,16 @@ def test_fillers(word):
 @pytest.mark.parametrize("word", ["umbrella", "so", "like", "her", "a", "human"])
 def test_not_fillers(word):
     assert not metrics.is_filler(word)
+
+
+def test_silences_are_left_out_of_the_pitch(monkeypatch):
+    voice, hum = tone(150, seconds=2), tone(300, seconds=3)
+    spans = [{"start": 0, "end": 2 * RATE}, {"start": 5 * RATE, "end": 7 * RATE}]
+    monkeypatch.setattr(metrics, "find_speech", lambda samples: spans)
+    sound = np.concatenate([voice, hum, voice])
+    assert metrics.pitch_variation(sound) > 3
+    assert metrics.pitch_variation(metrics.speech_only(sound)) < 0.5
+    assert metrics.long_pauses(sound) == 1
 
 
 def test_pitch_variation():

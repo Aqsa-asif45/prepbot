@@ -26,7 +26,7 @@ async function openDevices() {
 // TODO (B): gaze calibration (FR-06) after the preview, and the "face not detected" warning (FR-10).
 export default function Session() {
   // Set by the Setup page; empty if this page was opened directly.
-  const { role, timeLimit, usedFallback } = useLocation().state ?? {}
+  const { role, timeLimit, scoreContent = false, usedFallback } = useLocation().state ?? {}
   if (!role) {
     return (
       <section className="space-y-4">
@@ -38,10 +38,10 @@ export default function Session() {
       </section>
     )
   }
-  return <Interview role={role} timeLimit={timeLimit} usedFallback={usedFallback} />
+  return <Interview role={role} timeLimit={timeLimit} scoreContent={scoreContent} usedFallback={usedFallback} />
 }
 
-function Interview({ role, timeLimit, usedFallback }) {
+function Interview({ role, timeLimit, scoreContent, usedFallback }) {
   const navigate = useNavigate()
   const [phase, setPhase] = useState('permission') // permission | question | recording
   const [opening, setOpening] = useState(false)
@@ -92,7 +92,7 @@ function Interview({ role, timeLimit, usedFallback }) {
         camera.onended = () => setHasCamera(false)
       }
       setHasCamera(Boolean(camera))
-      startSession(role)
+      startSession(role, scoreContent)
       setPhase('question')
     } catch (err) {
       setError(
@@ -169,6 +169,7 @@ function Interview({ role, timeLimit, usedFallback }) {
             <li className="flex gap-2">
               <MicIcon className="h-5 w-5 shrink-0 text-indigo-600" aria-hidden />
               Your voice is recorded only while you answer. The backend measures it, then deletes its copy.
+              {scoreContent && ' The text of your answer goes to an AI to be scored.'}
             </li>
           </ul>
           <button type="button" onClick={openPreview} disabled={opening} className={primaryButton}>
