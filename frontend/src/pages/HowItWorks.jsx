@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 const STEPS = [
   {
     title: 'Choose a role',
-    text: 'Pick a ready-made role, or type your own job title or paste a job description. Then choose 3 to 5 questions and how long you get for each.',
+    text: 'Pick a ready-made role, or type your own job title or paste a job description. Then choose 3, 5 or 7 questions and how long you get for each.',
   },
   {
     title: 'Answer out loud',

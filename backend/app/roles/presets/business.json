@@ -4,52 +4,333 @@
   "source": "preset",
   "questions": [
     {
-      "id": "q1",
-      "text": "How would you find out why a company's sales are falling?",
-      "key_points": [
-        "break sales down by product, region or customer",
-        "check price and volume",
-        "look at competitors and the market",
-        "suggest a next step"
-      ]
-    },
-    {
-      "id": "q2",
+      "id": "business-knowledge-01",
+      "kind": "knowledge",
       "text": "What is the difference between revenue and profit?",
       "key_points": [
-        "revenue is total income from sales",
-        "profit is what remains after costs",
-        "a company can have high revenue and no profit"
+        "revenue is all income from sales",
+        "profit is what is left after costs",
+        "gross and net profit",
+        "an example"
       ]
     },
     {
-      "id": "q3",
+      "id": "business-knowledge-02",
+      "kind": "knowledge",
+      "text": "What is a SWOT analysis?",
+      "key_points": [
+        "strengths",
+        "weaknesses",
+        "opportunities",
+        "threats"
+      ]
+    },
+    {
+      "id": "business-knowledge-03",
+      "kind": "knowledge",
+      "text": "What is the difference between fixed and variable costs?",
+      "key_points": [
+        "fixed costs stay the same",
+        "variable costs change with output",
+        "an example of each",
+        "why it matters for pricing"
+      ]
+    },
+    {
+      "id": "business-knowledge-04",
+      "kind": "knowledge",
+      "text": "What is a break-even point?",
+      "key_points": [
+        "income equals total costs",
+        "no profit and no loss",
+        "depends on price and costs",
+        "helps with decisions"
+      ]
+    },
+    {
+      "id": "business-knowledge-05",
+      "kind": "knowledge",
+      "text": "What is a target market, and how do you define one?",
+      "key_points": [
+        "the group most likely to buy",
+        "age, place, needs or behaviour",
+        "based on research",
+        "focus of marketing and product"
+      ]
+    },
+    {
+      "id": "business-knowledge-06",
+      "kind": "knowledge",
+      "text": "What makes a good business plan?",
+      "key_points": [
+        "a clear problem and solution",
+        "the market and competitors",
+        "costs and income",
+        "realistic goals"
+      ]
+    },
+    {
+      "id": "business-knowledge-07",
+      "kind": "knowledge",
+      "text": "What is competitive advantage?",
+      "key_points": [
+        "why customers choose you",
+        "lower cost or something different",
+        "hard to copy",
+        "an example"
+      ]
+    },
+    {
+      "id": "business-knowledge-08",
+      "kind": "knowledge",
+      "text": "What is cash flow, and why can a profitable company run out of cash?",
+      "key_points": [
+        "money coming in and going out",
+        "customers may pay late",
+        "stock and loans use cash",
+        "planning ahead"
+      ]
+    },
+    {
+      "id": "business-knowledge-09",
+      "kind": "knowledge",
+      "text": "What is supply and demand?",
+      "key_points": [
+        "supply is what sellers offer",
+        "demand is what buyers want",
+        "they affect the price",
+        "an example"
+      ]
+    },
+    {
+      "id": "business-knowledge-10",
+      "kind": "knowledge",
+      "text": "What is a stakeholder?",
+      "key_points": [
+        "anyone affected by the business",
+        "examples such as customers and employees",
+        "they have different interests",
+        "communication with them"
+      ]
+    },
+    {
+      "id": "business-knowledge-11",
+      "kind": "knowledge",
+      "text": "How do companies decide the price of a product?",
+      "key_points": [
+        "costs",
+        "what customers will pay",
+        "prices of competitors",
+        "the image of the brand"
+      ]
+    },
+    {
+      "id": "business-knowledge-12",
+      "kind": "knowledge",
+      "text": "What is the difference between a strategy and a plan?",
+      "key_points": [
+        "strategy is the direction and choices",
+        "a plan has steps and dates",
+        "the plan follows the strategy",
+        "an example"
+      ]
+    },
+    {
+      "id": "business-knowledge-13",
+      "kind": "knowledge",
+      "text": "What is market research, and which methods do you know?",
+      "key_points": [
+        "learning about customers and competitors",
+        "surveys and interviews",
+        "existing data",
+        "supports decisions"
+      ]
+    },
+    {
+      "id": "business-knowledge-14",
+      "kind": "knowledge",
+      "text": "What is return on investment?",
+      "key_points": [
+        "gain compared with cost",
+        "how it is calculated",
+        "used to compare options",
+        "its limits"
+      ]
+    },
+    {
+      "id": "business-knowledge-15",
+      "kind": "knowledge",
+      "text": "What is the difference between B2B and B2C?",
+      "key_points": [
+        "selling to companies",
+        "selling to people",
+        "B2B decisions are slower and involve more people",
+        "an example of each"
+      ]
+    },
+    {
+      "id": "business-knowledge-16",
+      "kind": "knowledge",
+      "text": "What are business requirements, and how do you collect them?",
+      "key_points": [
+        "what the business needs",
+        "interviews and workshops",
+        "writing them clearly",
+        "checking them with stakeholders"
+      ]
+    },
+    {
+      "id": "business-knowledge-17",
+      "kind": "knowledge",
+      "text": "What is outsourcing, and what are its risks?",
+      "key_points": [
+        "another company does the work",
+        "lower cost or expert skills",
+        "less control of quality",
+        "data or communication risks"
+      ]
+    },
+    {
+      "id": "business-knowledge-18",
+      "kind": "knowledge",
+      "text": "How do you improve a business process?",
+      "key_points": [
+        "write down how it works now",
+        "find delays and waste",
+        "change one thing",
+        "measure the result"
+      ]
+    },
+    {
+      "id": "business-knowledge-19",
+      "kind": "knowledge",
+      "text": "What is corporate social responsibility?",
+      "key_points": [
+        "a company cares about society and environment",
+        "an example",
+        "good for trust",
+        "it should be real, not only marketing"
+      ]
+    },
+    {
+      "id": "business-knowledge-20",
+      "kind": "knowledge",
+      "text": "What is customer lifetime value?",
+      "key_points": [
+        "total value of a customer over time",
+        "keeping customers costs less than finding new ones",
+        "helps decide marketing budget",
+        "an example"
+      ]
+    },
+    {
+      "id": "business-situation-01",
+      "kind": "situation",
+      "text": "How would you find out why a company's sales are falling?",
+      "key_points": [
+        "look at the data by product and region",
+        "talk to customers",
+        "check competitors and price",
+        "test a solution"
+      ]
+    },
+    {
+      "id": "business-situation-02",
+      "kind": "situation",
       "text": "How would you decide whether to launch a new product?",
       "key_points": [
         "customer need",
         "market size and competitors",
-        "costs and expected return",
-        "small test before full launch"
+        "costs and expected profit",
+        "a small test first"
       ]
     },
     {
-      "id": "q4",
+      "id": "business-situation-03",
+      "kind": "situation",
       "text": "How do you prioritise when several tasks are urgent?",
       "key_points": [
-        "compare impact and deadlines",
-        "talk to the people affected",
-        "delegate or renegotiate deadlines",
-        "a real example"
+        "impact and deadline",
+        "ask what matters most",
+        "tell people about delays",
+        "do one thing at a time"
       ]
     },
     {
-      "id": "q5",
-      "text": "Tell me about a time you worked with a difficult team member.",
+      "id": "business-situation-04",
+      "kind": "situation",
+      "text": "A competitor cuts its price by 30 percent. What would you advise?",
       "key_points": [
-        "the situation",
-        "what you did",
-        "staying respectful",
-        "the result"
+        "do not react too fast",
+        "check the effect on customers",
+        "show the value or improve the offer",
+        "look at your own costs"
+      ]
+    },
+    {
+      "id": "business-situation-05",
+      "kind": "situation",
+      "text": "Your team has to cut costs by 10 percent. Where do you start?",
+      "key_points": [
+        "list all costs",
+        "find waste first",
+        "protect what customers value",
+        "involve the team"
+      ]
+    },
+    {
+      "id": "business-situation-06",
+      "kind": "situation",
+      "text": "A key supplier suddenly stops delivering. What do you do?",
+      "key_points": [
+        "check the stock",
+        "contact other suppliers",
+        "inform customers early",
+        "avoid depending on one supplier in future"
+      ]
+    },
+    {
+      "id": "business-situation-07",
+      "kind": "situation",
+      "text": "You must present a proposal to senior managers in five minutes. How do you prepare?",
+      "key_points": [
+        "start with the main message",
+        "benefits and costs",
+        "one clear request",
+        "prepare for questions"
+      ]
+    },
+    {
+      "id": "business-situation-08",
+      "kind": "situation",
+      "text": "Two departments blame each other for a delay. How would you solve it?",
+      "key_points": [
+        "listen to both",
+        "look at the facts",
+        "focus on the process, not people",
+        "agree on clear responsibilities"
+      ]
+    },
+    {
+      "id": "business-situation-09",
+      "kind": "situation",
+      "text": "A small shop wants to start selling online. What advice would you give?",
+      "key_points": [
+        "know the customers",
+        "start small with a simple shop",
+        "delivery and payment",
+        "marketing and measuring results"
+      ]
+    },
+    {
+      "id": "business-situation-10",
+      "kind": "situation",
+      "text": "You have two good investment ideas but money for only one. How do you choose?",
+      "key_points": [
+        "compare cost and return",
+        "compare the risk",
+        "fit with the strategy",
+        "ask for opinions and decide"
       ]
     }
   ],

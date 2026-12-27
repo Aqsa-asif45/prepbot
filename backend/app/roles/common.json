@@ -1,0 +1,334 @@
+{
+  "questions": [
+    {
+      "id": "opening-01",
+      "kind": "opening",
+      "text": "Tell me a little about yourself and your background.",
+      "key_points": [
+        "short summary of education or work",
+        "relevant skills",
+        "one strength or result",
+        "link to this role"
+      ]
+    },
+    {
+      "id": "opening-02",
+      "kind": "opening",
+      "text": "Why are you interested in this role?",
+      "key_points": [
+        "a real reason",
+        "an experience that led there",
+        "skills that fit",
+        "what you want to learn or achieve"
+      ]
+    },
+    {
+      "id": "opening-03",
+      "kind": "opening",
+      "text": "How would someone who worked with you describe you?",
+      "key_points": [
+        "two or three qualities",
+        "a short example",
+        "relevant to the job",
+        "honest"
+      ]
+    },
+    {
+      "id": "opening-04",
+      "kind": "opening",
+      "text": "What have you done so far that prepared you for this role?",
+      "key_points": [
+        "relevant study, work or project",
+        "what you did yourself",
+        "skills you gained",
+        "link to the role"
+      ]
+    },
+    {
+      "id": "opening-05",
+      "kind": "opening",
+      "text": "What is something you are proud of, and why?",
+      "key_points": [
+        "a clear situation",
+        "what you did",
+        "the result",
+        "why it matters to you"
+      ]
+    },
+    {
+      "id": "opening-06",
+      "kind": "opening",
+      "text": "What do you know about this kind of work, and what attracts you to it?",
+      "key_points": [
+        "main tasks of the role",
+        "what you like about it",
+        "an example or experience",
+        "realistic view"
+      ]
+    },
+    {
+      "id": "behaviour-01",
+      "kind": "behaviour",
+      "text": "Tell me about a time you worked with a difficult team member.",
+      "key_points": [
+        "the situation",
+        "what you did",
+        "staying respectful",
+        "the result"
+      ]
+    },
+    {
+      "id": "behaviour-02",
+      "kind": "behaviour",
+      "text": "Tell me about a mistake you made and what you learned.",
+      "key_points": [
+        "an honest mistake",
+        "taking responsibility",
+        "how you fixed it",
+        "what you changed"
+      ]
+    },
+    {
+      "id": "behaviour-03",
+      "kind": "behaviour",
+      "text": "Tell me about a time you had to meet a tight deadline.",
+      "key_points": [
+        "the situation",
+        "how you planned",
+        "what you did under pressure",
+        "the result"
+      ]
+    },
+    {
+      "id": "behaviour-04",
+      "kind": "behaviour",
+      "text": "Tell me about a time you received critical feedback.",
+      "key_points": [
+        "what the feedback was",
+        "how you reacted",
+        "what you changed",
+        "the result"
+      ]
+    },
+    {
+      "id": "behaviour-05",
+      "kind": "behaviour",
+      "text": "Describe a problem you solved in a creative way.",
+      "key_points": [
+        "the problem",
+        "your idea",
+        "how you did it",
+        "the result"
+      ]
+    },
+    {
+      "id": "behaviour-06",
+      "kind": "behaviour",
+      "text": "Tell me about a time you led a group or took responsibility.",
+      "key_points": [
+        "the situation",
+        "how you led",
+        "a difficulty",
+        "the result"
+      ]
+    },
+    {
+      "id": "behaviour-07",
+      "kind": "behaviour",
+      "text": "Tell me about a time you had to learn something quickly.",
+      "key_points": [
+        "what and why",
+        "how you learned",
+        "how you used it",
+        "the result"
+      ]
+    },
+    {
+      "id": "behaviour-08",
+      "kind": "behaviour",
+      "text": "Describe a time you disagreed with your manager or teacher.",
+      "key_points": [
+        "the topic",
+        "how you said it respectfully",
+        "listening to the other side",
+        "the result"
+      ]
+    },
+    {
+      "id": "behaviour-09",
+      "kind": "behaviour",
+      "text": "Tell me about a goal you did not reach.",
+      "key_points": [
+        "the goal",
+        "why it did not work",
+        "what you learned",
+        "what you do differently now"
+      ]
+    },
+    {
+      "id": "behaviour-10",
+      "kind": "behaviour",
+      "text": "Tell me about a time you helped a colleague or classmate.",
+      "key_points": [
+        "the situation",
+        "what you did",
+        "why you did it",
+        "the result"
+      ]
+    },
+    {
+      "id": "behaviour-11",
+      "kind": "behaviour",
+      "text": "What is your biggest strength? Give me an example.",
+      "key_points": [
+        "one clear strength",
+        "a real example",
+        "the result",
+        "useful for the job"
+      ]
+    },
+    {
+      "id": "behaviour-12",
+      "kind": "behaviour",
+      "text": "What is a weakness you are working on?",
+      "key_points": [
+        "a real weakness",
+        "what you do to improve",
+        "progress so far",
+        "not a hidden strength"
+      ]
+    },
+    {
+      "id": "behaviour-13",
+      "kind": "behaviour",
+      "text": "Tell me about a time you had to change your plan suddenly.",
+      "key_points": [
+        "what changed",
+        "how you reacted",
+        "the new plan",
+        "the result"
+      ]
+    },
+    {
+      "id": "behaviour-14",
+      "kind": "behaviour",
+      "text": "Describe a time you convinced someone of your idea.",
+      "key_points": [
+        "the idea",
+        "understanding the other person",
+        "your arguments",
+        "the result"
+      ]
+    },
+    {
+      "id": "behaviour-15",
+      "kind": "behaviour",
+      "text": "Tell me about a time you had too much work.",
+      "key_points": [
+        "the situation",
+        "how you set priorities",
+        "asking for help or saying no",
+        "the result"
+      ]
+    },
+    {
+      "id": "behaviour-16",
+      "kind": "behaviour",
+      "text": "Describe a decision that was difficult for you.",
+      "key_points": [
+        "the options",
+        "how you compared them",
+        "what you decided",
+        "the result"
+      ]
+    },
+    {
+      "id": "behaviour-17",
+      "kind": "behaviour",
+      "text": "Tell me about a team project that went well.",
+      "key_points": [
+        "the goal",
+        "your own part",
+        "how the team worked together",
+        "the result"
+      ]
+    },
+    {
+      "id": "behaviour-18",
+      "kind": "behaviour",
+      "text": "Describe a time you worked with people very different from you.",
+      "key_points": [
+        "the situation",
+        "the differences",
+        "what you did to work well",
+        "what you learned"
+      ]
+    },
+    {
+      "id": "behaviour-19",
+      "kind": "behaviour",
+      "text": "Tell me about a time you improved something without being asked.",
+      "key_points": [
+        "what you noticed",
+        "what you did",
+        "why you did it",
+        "the result"
+      ]
+    },
+    {
+      "id": "behaviour-20",
+      "kind": "behaviour",
+      "text": "Tell me about a time you had to explain something difficult.",
+      "key_points": [
+        "the topic and the person",
+        "how you made it simple",
+        "checking understanding",
+        "the result"
+      ]
+    },
+    {
+      "id": "behaviour-21",
+      "kind": "behaviour",
+      "text": "Describe a time you stayed calm in a stressful situation.",
+      "key_points": [
+        "the situation",
+        "how you stayed calm",
+        "what you did",
+        "the result"
+      ]
+    },
+    {
+      "id": "behaviour-22",
+      "kind": "behaviour",
+      "text": "Where do you see yourself in a few years?",
+      "key_points": [
+        "a realistic goal",
+        "skills to build",
+        "link to this role",
+        "open to change"
+      ]
+    },
+    {
+      "id": "behaviour-23",
+      "kind": "behaviour",
+      "text": "How do you keep your skills up to date?",
+      "key_points": [
+        "sources you use",
+        "a recent example",
+        "practice, not only reading",
+        "regular time for it"
+      ]
+    },
+    {
+      "id": "behaviour-24",
+      "kind": "behaviour",
+      "text": "Why should we choose you for this job?",
+      "key_points": [
+        "skills that fit",
+        "a proof or example",
+        "motivation",
+        "what you bring to the team"
+      ]
+    }
+  ]
+}

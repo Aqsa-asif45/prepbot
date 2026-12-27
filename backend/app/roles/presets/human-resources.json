@@ -1,0 +1,351 @@
+{
+  "role_id": "preset-human-resources",
+  "title": "Human Resources",
+  "source": "preset",
+  "questions": [
+    {
+      "id": "human-resources-knowledge-01",
+      "kind": "knowledge",
+      "text": "What are the main tasks of a human resources department?",
+      "key_points": [
+        "hiring",
+        "training and development",
+        "pay and contracts",
+        "employee relations and law"
+      ]
+    },
+    {
+      "id": "human-resources-knowledge-02",
+      "kind": "knowledge",
+      "text": "What are the steps of a good hiring process?",
+      "key_points": [
+        "define the job",
+        "advertise and select",
+        "fair interviews",
+        "offer and onboarding"
+      ]
+    },
+    {
+      "id": "human-resources-knowledge-03",
+      "kind": "knowledge",
+      "text": "What is onboarding, and why does it matter?",
+      "key_points": [
+        "helping new employees start",
+        "information, tools and people",
+        "they become productive faster",
+        "fewer people leave early"
+      ]
+    },
+    {
+      "id": "human-resources-knowledge-04",
+      "kind": "knowledge",
+      "text": "How do you make sure that hiring is fair?",
+      "key_points": [
+        "the same questions for everyone",
+        "clear criteria",
+        "more than one interviewer",
+        "watch out for bias"
+      ]
+    },
+    {
+      "id": "human-resources-knowledge-05",
+      "kind": "knowledge",
+      "text": "What is employee turnover, and how do you reduce it?",
+      "key_points": [
+        "how many people leave",
+        "it costs money and knowledge",
+        "find out the reasons",
+        "better pay, growth or management"
+      ]
+    },
+    {
+      "id": "human-resources-knowledge-06",
+      "kind": "knowledge",
+      "text": "What is the difference between recruitment and selection?",
+      "key_points": [
+        "recruitment attracts candidates",
+        "selection chooses among them",
+        "recruitment comes first",
+        "methods for each"
+      ]
+    },
+    {
+      "id": "human-resources-knowledge-07",
+      "kind": "knowledge",
+      "text": "What is a performance review?",
+      "key_points": [
+        "a regular talk about work",
+        "feedback in both directions",
+        "goals for the future",
+        "based on examples"
+      ]
+    },
+    {
+      "id": "human-resources-knowledge-08",
+      "kind": "knowledge",
+      "text": "How do you motivate employees, apart from money?",
+      "key_points": [
+        "recognition",
+        "chances to learn and grow",
+        "trust and responsibility",
+        "good working conditions"
+      ]
+    },
+    {
+      "id": "human-resources-knowledge-09",
+      "kind": "knowledge",
+      "text": "What is company culture?",
+      "key_points": [
+        "shared values and behaviour",
+        "how people work together",
+        "leaders shape it",
+        "affects hiring and staying"
+      ]
+    },
+    {
+      "id": "human-resources-knowledge-10",
+      "kind": "knowledge",
+      "text": "What is a behavioural interview question?",
+      "key_points": [
+        "asks about past experience",
+        "past behaviour shows future behaviour",
+        "an example",
+        "the STAR method"
+      ]
+    },
+    {
+      "id": "human-resources-knowledge-11",
+      "kind": "knowledge",
+      "text": "Why is confidentiality important in HR?",
+      "key_points": [
+        "personal data and problems",
+        "trust of the employees",
+        "legal rules",
+        "share only when it is needed"
+      ]
+    },
+    {
+      "id": "human-resources-knowledge-12",
+      "kind": "knowledge",
+      "text": "What should a good job description contain?",
+      "key_points": [
+        "main tasks",
+        "needed skills",
+        "conditions such as place and hours",
+        "clear and neutral language"
+      ]
+    },
+    {
+      "id": "human-resources-knowledge-13",
+      "kind": "knowledge",
+      "text": "What is a training needs analysis?",
+      "key_points": [
+        "which skills are needed",
+        "which skills people have",
+        "the gap between them",
+        "planning the training"
+      ]
+    },
+    {
+      "id": "human-resources-knowledge-14",
+      "kind": "knowledge",
+      "text": "What is an exit interview?",
+      "key_points": [
+        "a talk with a person who leaves",
+        "honest reasons for leaving",
+        "helps to improve",
+        "should be confidential"
+      ]
+    },
+    {
+      "id": "human-resources-knowledge-15",
+      "kind": "knowledge",
+      "text": "What is diversity and inclusion at work?",
+      "key_points": [
+        "people with different backgrounds",
+        "everyone is respected and heard",
+        "better ideas",
+        "real actions, not only words"
+      ]
+    },
+    {
+      "id": "human-resources-knowledge-16",
+      "kind": "knowledge",
+      "text": "What is an HR information system used for?",
+      "key_points": [
+        "employee data in one place",
+        "leave, pay or attendance",
+        "reports",
+        "data protection"
+      ]
+    },
+    {
+      "id": "human-resources-knowledge-17",
+      "kind": "knowledge",
+      "text": "What is the difference between a fixed-term and a permanent contract?",
+      "key_points": [
+        "a fixed term has an end date",
+        "permanent has no end date",
+        "security and flexibility",
+        "when each is used"
+      ]
+    },
+    {
+      "id": "human-resources-knowledge-18",
+      "kind": "knowledge",
+      "text": "What is employee engagement, and how do you measure it?",
+      "key_points": [
+        "how much people care about their work",
+        "surveys",
+        "turnover and absence",
+        "acting on the results"
+      ]
+    },
+    {
+      "id": "human-resources-knowledge-19",
+      "kind": "knowledge",
+      "text": "What is the difference between coaching and training?",
+      "key_points": [
+        "training teaches a skill to a group or person",
+        "coaching helps one person find solutions",
+        "training is more structured",
+        "when to use each"
+      ]
+    },
+    {
+      "id": "human-resources-knowledge-20",
+      "kind": "knowledge",
+      "text": "How do you decide what salary to offer?",
+      "key_points": [
+        "market data",
+        "skills and experience",
+        "fairness inside the company",
+        "budget"
+      ]
+    },
+    {
+      "id": "human-resources-situation-01",
+      "kind": "situation",
+      "text": "Two employees have a serious conflict. How do you handle it?",
+      "key_points": [
+        "listen to each one alone",
+        "stay neutral",
+        "bring them together",
+        "agree on steps and follow up"
+      ]
+    },
+    {
+      "id": "human-resources-situation-02",
+      "kind": "situation",
+      "text": "An employee reports harassment. What do you do?",
+      "key_points": [
+        "take it seriously",
+        "listen and write it down",
+        "follow the official process",
+        "protect the person and keep it confidential"
+      ]
+    },
+    {
+      "id": "human-resources-situation-03",
+      "kind": "situation",
+      "text": "A good employee wants to leave. What do you do?",
+      "key_points": [
+        "ask about the reasons",
+        "see what can be changed",
+        "respect the decision",
+        "plan the handover"
+      ]
+    },
+    {
+      "id": "human-resources-situation-04",
+      "kind": "situation",
+      "text": "You need to fill a position in two weeks. How do you do it?",
+      "key_points": [
+        "define what is really needed",
+        "look inside the company and network",
+        "use fast channels",
+        "do not lower the standard blindly"
+      ]
+    },
+    {
+      "id": "human-resources-situation-05",
+      "kind": "situation",
+      "text": "An employee is often late. How do you talk about it?",
+      "key_points": [
+        "in private",
+        "use facts",
+        "ask for the reason",
+        "agree on a plan and check it"
+      ]
+    },
+    {
+      "id": "human-resources-situation-06",
+      "kind": "situation",
+      "text": "A manager wants to reject a candidate because of age. What do you say?",
+      "key_points": [
+        "explain that it is unfair and often illegal",
+        "go back to the criteria",
+        "look at the skills",
+        "report it if it continues"
+      ]
+    },
+    {
+      "id": "human-resources-situation-07",
+      "kind": "situation",
+      "text": "You have to tell an employee that they lose their job. How do you do it?",
+      "key_points": [
+        "prepare well",
+        "be clear and respectful",
+        "explain the next steps",
+        "offer support"
+      ]
+    },
+    {
+      "id": "human-resources-situation-08",
+      "kind": "situation",
+      "text": "Many employees say that they are stressed. What would you do?",
+      "key_points": [
+        "find out the causes",
+        "talk to managers",
+        "change workload or hours",
+        "check whether it gets better"
+      ]
+    },
+    {
+      "id": "human-resources-situation-09",
+      "kind": "situation",
+      "text": "A candidate was perfect in the interview, but the references are bad. What do you do?",
+      "key_points": [
+        "check the details",
+        "ask the candidate",
+        "compare with other evidence",
+        "decide fairly"
+      ]
+    },
+    {
+      "id": "human-resources-situation-10",
+      "kind": "situation",
+      "text": "Employees are against a new rule about working in the office. How do you respond?",
+      "key_points": [
+        "listen to the concerns",
+        "explain the reason",
+        "look for a compromise",
+        "share feedback with management"
+      ]
+    }
+  ],
+  "rubric": [
+    {
+      "criterion": "accuracy",
+      "description": "Concepts and terms are used correctly"
+    },
+    {
+      "criterion": "clarity",
+      "description": "Answer is structured and easy to follow"
+    },
+    {
+      "criterion": "completeness",
+      "description": "Covers the question's key points"
+    }
+  ]
+}

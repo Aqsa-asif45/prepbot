@@ -32,6 +32,22 @@ export async function generateRole(title, jobDescription) {
   return res.json()
 }
 
+// POST /api/roles/{id}/fresh. Resolves to `count` new questions for a preset that are not in `avoid`, or to [] if that is slow or fails:
+// the question bank can always fill in.
+export async function getFreshQuestions(roleId, count, avoid) {
+  try {
+    const res = await fetch(`${API_BASE}/api/roles/${encodeURIComponent(roleId)}/fresh`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ count, avoid }),
+      signal: AbortSignal.timeout(8000),
+    })
+    return res.ok ? await res.json() : []
+  } catch {
+    return []
+  }
+}
+
 // Long, because the first answer after the backend starts also waits for the models to load.
 const ANALYZE_TIMEOUT_MS = 5 * 60 * 1000
 

@@ -24,7 +24,10 @@ def test_custom_role(ai):
     role = generate(title="Nurse").json()
     assert role["title"] == "Nurse"
     assert role["source"] == "custom"
-    assert [q["id"] for q in role["questions"]] == ["q1", "q2", "q3", "q4", "q5"]
+    assert [(q["id"], q["kind"]) for q in role["questions"][:5]] == [
+        ("q1", "knowledge"), ("q2", "knowledge"), ("q3", "knowledge"), ("q4", "situation"), ("q5", "situation"),
+    ]
+    assert {q["kind"] for q in role["questions"][5:]} == {"opening", "behaviour"}
     assert [r["criterion"] for r in role["rubric"]] == ["accuracy", "clarity", "completeness"]
     assert len(ai.calls) == 1
 
@@ -48,6 +51,9 @@ def test_then_uses_gemini(ai):
         ("Junior Python Developer", None, "preset-software-engineering"),
         ("Graphic Designer", "Work with our software engineers and web developers", "preset-ui-ux-design"),
         ("Role from job description", "You will build wireframes in Figma", "preset-ui-ux-design"),
+        ("Junior Data Scientist", None, "preset-data-analyst"),
+        ("Tax Accountant", None, "preset-accounting-finance"),
+        ("HR Assistant", None, "preset-human-resources"),
         ("Nurse", None, "preset-business"),
     ],
 )
@@ -77,4 +83,29 @@ def test_job_description_stays_out_of_the_instructions(ai):
 def test_rejects_bad_input(ai):
     assert generate(title="").status_code == 422
     assert generate(title="Nurse", job_description="x" * 4001).status_code == 422
+    assert ai.calls == []
+
+
+def fresh(role_id="preset-marketing", **body):
+    return client.post(f"/api/roles/{role_id}/fresh", json=body)
+
+
+def test_fresh_questions(ai):
+    ai.groq = [json.dumps({"questions": json.loads(GOOD)["questions"][:3]})]
+    questions = fresh(count=2, avoid=["What is guerrilla marketing?"]).json()
+    assert [q["text"] for q in questions] == ["Question 1?", "Question 2?"]
+    assert questions[0]["id"] != questions[1]["id"]
+    for known in ("What are the four Ps of marketing?", "What is guerrilla marketing?"):
+        assert known in ai.calls[0][2]
+
+
+def test_fresh_questions_are_empty_without_ai(ai):
+    ai.groq, ai.gemini = ["bad", "bad"], ["bad"]
+    assert fresh().json() == []
+
+
+def test_fresh_questions_reject_bad_input(ai):
+    assert fresh("preset-pilot").status_code == 404
+    assert fresh(count=3).status_code == 422
+    assert fresh(avoid=["x"] * 31).status_code == 422
     assert ai.calls == []

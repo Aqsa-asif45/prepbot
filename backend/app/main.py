@@ -15,9 +15,9 @@ from app.audio import analyzer
 from app.audio.decode import BadAudio, decode
 from app.audio.metrics import MIN_WORDS
 from app.nlp.scorer import score_answer
-from app.roles.generator import generate_role
+from app.roles.generator import fresh_questions, generate_role
 from app.roles.loader import load_presets
-from app.schemas import AnswerResult, Content, GenerateRoleRequest, RoleConfig, VisionPayload
+from app.schemas import AnswerResult, Content, FreshQuestionsRequest, GenerateRoleRequest, Question, RoleConfig, VisionPayload
 from app.vision.metrics import vision_metrics
 
 load_dotenv(Path(__file__).resolve().parents[1] / ".env")
@@ -56,6 +56,15 @@ def role_presets():
 @app.post("/api/roles/generate", response_model=RoleConfig)
 def role_generate(request: GenerateRoleRequest):
     return generate_role(request)
+
+
+@app.post("/api/roles/{role_id}/fresh", response_model=list[Question])
+def role_fresh_questions(role_id: str, request: FreshQuestionsRequest):
+    """New questions for a preset, so a session is never only the bank. Empty when the AI is unavailable."""
+    role = next((preset for preset in load_presets() if preset.role_id == role_id), None)
+    if role is None:
+        raise HTTPException(404, "Unknown role.")
+    return fresh_questions(role, request.count, request.avoid)
 
 
 @app.post("/api/analyze", response_model=AnswerResult)

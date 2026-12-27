@@ -1,0 +1,351 @@
+{
+  "role_id": "preset-accounting-finance",
+  "title": "Accounting and Finance",
+  "source": "preset",
+  "questions": [
+    {
+      "id": "accounting-finance-knowledge-01",
+      "kind": "knowledge",
+      "text": "What are the three main financial statements?",
+      "key_points": [
+        "income statement",
+        "balance sheet",
+        "cash flow statement",
+        "what each one shows"
+      ]
+    },
+    {
+      "id": "accounting-finance-knowledge-02",
+      "kind": "knowledge",
+      "text": "What is the accounting equation?",
+      "key_points": [
+        "assets equal liabilities plus equity",
+        "it always balances",
+        "base of the balance sheet",
+        "an example"
+      ]
+    },
+    {
+      "id": "accounting-finance-knowledge-03",
+      "kind": "knowledge",
+      "text": "What is double-entry bookkeeping?",
+      "key_points": [
+        "each transaction affects two accounts",
+        "debit and credit",
+        "totals must be equal",
+        "helps to find mistakes"
+      ]
+    },
+    {
+      "id": "accounting-finance-knowledge-04",
+      "kind": "knowledge",
+      "text": "What is the difference between accounts payable and accounts receivable?",
+      "key_points": [
+        "payable is money we owe",
+        "receivable is money owed to us",
+        "one is a liability, the other an asset",
+        "both affect cash flow"
+      ]
+    },
+    {
+      "id": "accounting-finance-knowledge-05",
+      "kind": "knowledge",
+      "text": "What is depreciation?",
+      "key_points": [
+        "cost of an asset spread over its life",
+        "an example such as a machine",
+        "lowers the profit",
+        "no cash leaves at that time"
+      ]
+    },
+    {
+      "id": "accounting-finance-knowledge-06",
+      "kind": "knowledge",
+      "text": "What is the difference between cash and accrual accounting?",
+      "key_points": [
+        "cash records when money moves",
+        "accrual records when it is earned or owed",
+        "accrual gives a fuller picture",
+        "an example"
+      ]
+    },
+    {
+      "id": "accounting-finance-knowledge-07",
+      "kind": "knowledge",
+      "text": "What is a bank reconciliation?",
+      "key_points": [
+        "compares the company books with the bank statement",
+        "finds differences",
+        "reasons such as timing or errors",
+        "done regularly"
+      ]
+    },
+    {
+      "id": "accounting-finance-knowledge-08",
+      "kind": "knowledge",
+      "text": "What is working capital?",
+      "key_points": [
+        "current assets minus current liabilities",
+        "money for daily business",
+        "negative can be a warning",
+        "ways to improve it"
+      ]
+    },
+    {
+      "id": "accounting-finance-knowledge-09",
+      "kind": "knowledge",
+      "text": "What is the difference between gross profit and net profit?",
+      "key_points": [
+        "gross is sales minus cost of goods",
+        "net is after all costs",
+        "what each one tells you",
+        "an example"
+      ]
+    },
+    {
+      "id": "accounting-finance-knowledge-10",
+      "kind": "knowledge",
+      "text": "What is a budget, and why does a company need one?",
+      "key_points": [
+        "a plan for income and costs",
+        "helps to control spending",
+        "compare plan and reality",
+        "supports decisions"
+      ]
+    },
+    {
+      "id": "accounting-finance-knowledge-11",
+      "kind": "knowledge",
+      "text": "What is an audit?",
+      "key_points": [
+        "an independent check of the accounts",
+        "internal or external",
+        "builds trust",
+        "finds errors or fraud"
+      ]
+    },
+    {
+      "id": "accounting-finance-knowledge-12",
+      "kind": "knowledge",
+      "text": "What is the difference between an asset and a liability?",
+      "key_points": [
+        "an asset has value for the company",
+        "a liability is a debt",
+        "an example of each",
+        "both are on the balance sheet"
+      ]
+    },
+    {
+      "id": "accounting-finance-knowledge-13",
+      "kind": "knowledge",
+      "text": "What is liquidity?",
+      "key_points": [
+        "ability to pay short-term debts",
+        "cash and assets that sell quickly",
+        "current ratio",
+        "why it matters"
+      ]
+    },
+    {
+      "id": "accounting-finance-knowledge-14",
+      "kind": "knowledge",
+      "text": "What is the time value of money?",
+      "key_points": [
+        "money today is worth more than later",
+        "it can earn interest",
+        "inflation",
+        "used to compare investments"
+      ]
+    },
+    {
+      "id": "accounting-finance-knowledge-15",
+      "kind": "knowledge",
+      "text": "What are internal controls?",
+      "key_points": [
+        "rules that prevent errors and fraud",
+        "two people for payments",
+        "checks and records",
+        "an example"
+      ]
+    },
+    {
+      "id": "accounting-finance-knowledge-16",
+      "kind": "knowledge",
+      "text": "What does the debt-to-equity ratio show?",
+      "key_points": [
+        "how a company is financed",
+        "debt compared with owners' money",
+        "high means more risk",
+        "compare within the same industry"
+      ]
+    },
+    {
+      "id": "accounting-finance-knowledge-17",
+      "kind": "knowledge",
+      "text": "What is an accrued expense?",
+      "key_points": [
+        "a cost that happened but is not paid yet",
+        "an example such as wages",
+        "recorded as a liability",
+        "matches costs with the right period"
+      ]
+    },
+    {
+      "id": "accounting-finance-knowledge-18",
+      "kind": "knowledge",
+      "text": "What is variance analysis?",
+      "key_points": [
+        "difference between plan and result",
+        "find the reasons",
+        "good or bad for profit",
+        "action afterwards"
+      ]
+    },
+    {
+      "id": "accounting-finance-knowledge-19",
+      "kind": "knowledge",
+      "text": "What is the difference between financial and management accounting?",
+      "key_points": [
+        "financial is for people outside",
+        "management is for decisions inside",
+        "rules and standards",
+        "past compared with future"
+      ]
+    },
+    {
+      "id": "accounting-finance-knowledge-20",
+      "kind": "knowledge",
+      "text": "How do you use Excel in accounting work?",
+      "key_points": [
+        "formulas such as SUMIF or lookups",
+        "pivot tables",
+        "checks to avoid mistakes",
+        "reports and charts"
+      ]
+    },
+    {
+      "id": "accounting-finance-situation-01",
+      "kind": "situation",
+      "text": "The balance sheet does not balance. How do you find the mistake?",
+      "key_points": [
+        "check the totals",
+        "look for one-sided entries",
+        "look for switched numbers",
+        "go back to the last correct date"
+      ]
+    },
+    {
+      "id": "accounting-finance-situation-02",
+      "kind": "situation",
+      "text": "A manager asks you to record a cost in the wrong month. What do you do?",
+      "key_points": [
+        "say no politely",
+        "explain the rules",
+        "offer a correct way",
+        "report it if needed"
+      ]
+    },
+    {
+      "id": "accounting-finance-situation-03",
+      "kind": "situation",
+      "text": "A customer has not paid for ninety days. What steps do you take?",
+      "key_points": [
+        "check the invoice",
+        "send a friendly reminder",
+        "call and agree on a plan",
+        "next steps such as stopping delivery"
+      ]
+    },
+    {
+      "id": "accounting-finance-situation-04",
+      "kind": "situation",
+      "text": "You find a payment that looks like fraud. What do you do?",
+      "key_points": [
+        "do not accuse anyone",
+        "keep the evidence",
+        "report it to the right person",
+        "keep it confidential"
+      ]
+    },
+    {
+      "id": "accounting-finance-situation-05",
+      "kind": "situation",
+      "text": "The month-end closing is always late. How would you improve it?",
+      "key_points": [
+        "list the steps",
+        "find where time is lost",
+        "use a checklist and automation",
+        "do some work before month end"
+      ]
+    },
+    {
+      "id": "accounting-finance-situation-06",
+      "kind": "situation",
+      "text": "You have to explain financial results to people outside finance. How do you do it?",
+      "key_points": [
+        "main message first",
+        "simple words",
+        "one or two charts",
+        "what it means for them"
+      ]
+    },
+    {
+      "id": "accounting-finance-situation-07",
+      "kind": "situation",
+      "text": "A department spends more than its budget. How do you handle it?",
+      "key_points": [
+        "check the numbers",
+        "talk to the manager",
+        "find the reason",
+        "agree on actions"
+      ]
+    },
+    {
+      "id": "accounting-finance-situation-08",
+      "kind": "situation",
+      "text": "You notice your own mistake in a report that was already sent. What now?",
+      "key_points": [
+        "tell your manager at once",
+        "correct it",
+        "explain the effect",
+        "add a check for the future"
+      ]
+    },
+    {
+      "id": "accounting-finance-situation-09",
+      "kind": "situation",
+      "text": "The company must choose between buying and leasing a machine. What do you compare?",
+      "key_points": [
+        "total cost",
+        "effect on cash",
+        "time of use and repairs",
+        "flexibility"
+      ]
+    },
+    {
+      "id": "accounting-finance-situation-10",
+      "kind": "situation",
+      "text": "You have three deadlines on the same day. How do you manage them?",
+      "key_points": [
+        "check which is legally or financially most important",
+        "start early and plan",
+        "ask for help",
+        "tell people about delays"
+      ]
+    }
+  ],
+  "rubric": [
+    {
+      "criterion": "accuracy",
+      "description": "Concepts and terms are used correctly"
+    },
+    {
+      "criterion": "clarity",
+      "description": "Answer is structured and easy to follow"
+    },
+    {
+      "criterion": "completeness",
+      "description": "Covers the question's key points"
+    }
+  ]
+}

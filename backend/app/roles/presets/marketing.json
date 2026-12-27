@@ -1,0 +1,351 @@
+{
+  "role_id": "preset-marketing",
+  "title": "Marketing",
+  "source": "preset",
+  "questions": [
+    {
+      "id": "marketing-knowledge-01",
+      "kind": "knowledge",
+      "text": "What are the four Ps of marketing?",
+      "key_points": [
+        "product",
+        "price",
+        "place",
+        "promotion"
+      ]
+    },
+    {
+      "id": "marketing-knowledge-02",
+      "kind": "knowledge",
+      "text": "What is the difference between marketing and sales?",
+      "key_points": [
+        "marketing creates interest",
+        "sales closes the deal",
+        "marketing speaks to many",
+        "they work together"
+      ]
+    },
+    {
+      "id": "marketing-knowledge-03",
+      "kind": "knowledge",
+      "text": "What is SEO, and why does it matter?",
+      "key_points": [
+        "improving the position in search results",
+        "useful content and keywords",
+        "free visitors over time",
+        "it takes time"
+      ]
+    },
+    {
+      "id": "marketing-knowledge-04",
+      "kind": "knowledge",
+      "text": "What is a marketing funnel?",
+      "key_points": [
+        "awareness",
+        "interest",
+        "decision and purchase",
+        "keeping customers"
+      ]
+    },
+    {
+      "id": "marketing-knowledge-05",
+      "kind": "knowledge",
+      "text": "How do you measure the success of a campaign?",
+      "key_points": [
+        "set a goal first",
+        "metrics such as reach, clicks or conversion",
+        "cost per customer",
+        "compare with earlier campaigns"
+      ]
+    },
+    {
+      "id": "marketing-knowledge-06",
+      "kind": "knowledge",
+      "text": "What is the difference between organic and paid reach?",
+      "key_points": [
+        "organic is free",
+        "paid means ads",
+        "paid is faster",
+        "organic builds trust over time"
+      ]
+    },
+    {
+      "id": "marketing-knowledge-07",
+      "kind": "knowledge",
+      "text": "What is a brand, beyond the logo?",
+      "key_points": [
+        "what people think and feel",
+        "values and promise",
+        "consistent voice and look",
+        "trust"
+      ]
+    },
+    {
+      "id": "marketing-knowledge-08",
+      "kind": "knowledge",
+      "text": "What is content marketing?",
+      "key_points": [
+        "useful content for the audience",
+        "not direct selling",
+        "examples such as blogs or videos",
+        "builds trust"
+      ]
+    },
+    {
+      "id": "marketing-knowledge-09",
+      "kind": "knowledge",
+      "text": "What is a buyer persona?",
+      "key_points": [
+        "a profile of the ideal customer",
+        "based on real data",
+        "needs and problems",
+        "helps choose the message"
+      ]
+    },
+    {
+      "id": "marketing-knowledge-10",
+      "kind": "knowledge",
+      "text": "What is conversion rate?",
+      "key_points": [
+        "share of people who take an action",
+        "how it is calculated",
+        "an example",
+        "ways to improve it"
+      ]
+    },
+    {
+      "id": "marketing-knowledge-11",
+      "kind": "knowledge",
+      "text": "What is market segmentation?",
+      "key_points": [
+        "dividing customers into groups",
+        "by age, place, behaviour or needs",
+        "a different message for each",
+        "better use of budget"
+      ]
+    },
+    {
+      "id": "marketing-knowledge-12",
+      "kind": "knowledge",
+      "text": "Which social media platform would you choose for a business, and why?",
+      "key_points": [
+        "where the audience is",
+        "type of content",
+        "the goal",
+        "an example"
+      ]
+    },
+    {
+      "id": "marketing-knowledge-13",
+      "kind": "knowledge",
+      "text": "What makes a good email campaign?",
+      "key_points": [
+        "a clear subject line",
+        "the right audience",
+        "one clear action",
+        "permission and testing"
+      ]
+    },
+    {
+      "id": "marketing-knowledge-14",
+      "kind": "knowledge",
+      "text": "What is influencer marketing, and what are its risks?",
+      "key_points": [
+        "people with an audience promote a product",
+        "the right fit matters",
+        "fake followers or bad image",
+        "measuring results"
+      ]
+    },
+    {
+      "id": "marketing-knowledge-15",
+      "kind": "knowledge",
+      "text": "What is a call to action?",
+      "key_points": [
+        "tells people what to do next",
+        "short and clear",
+        "one main action",
+        "an example"
+      ]
+    },
+    {
+      "id": "marketing-knowledge-16",
+      "kind": "knowledge",
+      "text": "What is a unique selling point?",
+      "key_points": [
+        "what makes the product different",
+        "matters to the customer",
+        "clear and simple",
+        "an example"
+      ]
+    },
+    {
+      "id": "marketing-knowledge-17",
+      "kind": "knowledge",
+      "text": "What is the difference between B2B and B2C marketing?",
+      "key_points": [
+        "companies or people as customers",
+        "longer decisions in B2B",
+        "different channels",
+        "more emotion in B2C"
+      ]
+    },
+    {
+      "id": "marketing-knowledge-18",
+      "kind": "knowledge",
+      "text": "What is customer acquisition cost?",
+      "key_points": [
+        "cost to win one customer",
+        "how it is calculated",
+        "compare with customer value",
+        "ways to lower it"
+      ]
+    },
+    {
+      "id": "marketing-knowledge-19",
+      "kind": "knowledge",
+      "text": "How do you do a competitor analysis?",
+      "key_points": [
+        "who the competitors are",
+        "their product, price and message",
+        "strengths and weaknesses",
+        "find a gap"
+      ]
+    },
+    {
+      "id": "marketing-knowledge-20",
+      "kind": "knowledge",
+      "text": "What is retargeting?",
+      "key_points": [
+        "ads for people who visited before",
+        "reminds them",
+        "often converts better",
+        "not too often, and respect privacy"
+      ]
+    },
+    {
+      "id": "marketing-situation-01",
+      "kind": "situation",
+      "text": "How would you promote a new product with a very small budget?",
+      "key_points": [
+        "know the audience",
+        "use free channels and content",
+        "partners or word of mouth",
+        "measure and focus on what works"
+      ]
+    },
+    {
+      "id": "marketing-situation-02",
+      "kind": "situation",
+      "text": "A campaign gets many clicks but few sales. What do you check?",
+      "key_points": [
+        "whether the right people click",
+        "the landing page",
+        "the price and offer",
+        "test changes"
+      ]
+    },
+    {
+      "id": "marketing-situation-03",
+      "kind": "situation",
+      "text": "Your brand gets angry comments online. How do you respond?",
+      "key_points": [
+        "react quickly and calmly",
+        "find the facts",
+        "say sorry if it was a mistake",
+        "move to private messages and learn"
+      ]
+    },
+    {
+      "id": "marketing-situation-04",
+      "kind": "situation",
+      "text": "How would you bring young customers to an old brand?",
+      "key_points": [
+        "research what they want",
+        "choose the right channels",
+        "keep the core of the brand",
+        "test small ideas first"
+      ]
+    },
+    {
+      "id": "marketing-situation-05",
+      "kind": "situation",
+      "text": "How would you plan the launch of a mobile app?",
+      "key_points": [
+        "the target group and message",
+        "activity before the launch",
+        "launch channels",
+        "measuring and improving"
+      ]
+    },
+    {
+      "id": "marketing-situation-06",
+      "kind": "situation",
+      "text": "Your best channel suddenly becomes much more expensive. What do you do?",
+      "key_points": [
+        "check the numbers",
+        "improve the ads or audience",
+        "test other channels",
+        "build your own audience"
+      ]
+    },
+    {
+      "id": "marketing-situation-07",
+      "kind": "situation",
+      "text": "Your manager wants to be on every social media platform. What is your advice?",
+      "key_points": [
+        "ask about the goal",
+        "focus on where customers are",
+        "quality needs time",
+        "start with one or two"
+      ]
+    },
+    {
+      "id": "marketing-situation-08",
+      "kind": "situation",
+      "text": "A campaign failed. How do you explain it to your team?",
+      "key_points": [
+        "be honest with numbers",
+        "what we expected and what happened",
+        "the reasons",
+        "what to change next time"
+      ]
+    },
+    {
+      "id": "marketing-situation-09",
+      "kind": "situation",
+      "text": "How would you find out why customers do not come back?",
+      "key_points": [
+        "ask them",
+        "look at purchase data",
+        "check product and service",
+        "try a loyalty or email idea"
+      ]
+    },
+    {
+      "id": "marketing-situation-10",
+      "kind": "situation",
+      "text": "You have to write one advert for our company today. How do you start?",
+      "key_points": [
+        "who it is for",
+        "the main benefit",
+        "a short clear message",
+        "a call to action"
+      ]
+    }
+  ],
+  "rubric": [
+    {
+      "criterion": "accuracy",
+      "description": "Concepts and terms are used correctly"
+    },
+    {
+      "criterion": "clarity",
+      "description": "Answer is structured and easy to follow"
+    },
+    {
+      "criterion": "completeness",
+      "description": "Covers the question's key points"
+    }
+  ]
+}

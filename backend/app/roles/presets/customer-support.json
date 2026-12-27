@@ -1,0 +1,351 @@
+{
+  "role_id": "preset-customer-support",
+  "title": "Customer Support",
+  "source": "preset",
+  "questions": [
+    {
+      "id": "customer-support-knowledge-01",
+      "kind": "knowledge",
+      "text": "What does good customer service mean to you?",
+      "key_points": [
+        "solving the problem",
+        "being friendly and patient",
+        "quick and clear answers",
+        "following up"
+      ]
+    },
+    {
+      "id": "customer-support-knowledge-02",
+      "kind": "knowledge",
+      "text": "Why is empathy important in customer support?",
+      "key_points": [
+        "the customer feels heard",
+        "calms the situation",
+        "shown by listening and words",
+        "leads to a better solution"
+      ]
+    },
+    {
+      "id": "customer-support-knowledge-03",
+      "kind": "knowledge",
+      "text": "What is the difference between a complaint and feedback?",
+      "key_points": [
+        "a complaint needs a solution",
+        "feedback is an opinion or idea",
+        "both help to improve",
+        "both need a thank you"
+      ]
+    },
+    {
+      "id": "customer-support-knowledge-04",
+      "kind": "knowledge",
+      "text": "Which numbers show the quality of customer support?",
+      "key_points": [
+        "customer satisfaction",
+        "first response time",
+        "solved at first contact",
+        "time to solve"
+      ]
+    },
+    {
+      "id": "customer-support-knowledge-05",
+      "kind": "knowledge",
+      "text": "What is active listening?",
+      "key_points": [
+        "full attention",
+        "not interrupting",
+        "repeating the problem in your words",
+        "asking questions"
+      ]
+    },
+    {
+      "id": "customer-support-knowledge-06",
+      "kind": "knowledge",
+      "text": "How do you explain something technical to a person who is not technical?",
+      "key_points": [
+        "simple words",
+        "one step at a time",
+        "an example or comparison",
+        "check that they understand"
+      ]
+    },
+    {
+      "id": "customer-support-knowledge-07",
+      "kind": "knowledge",
+      "text": "What is a ticket system, and why is it useful?",
+      "key_points": [
+        "every request is recorded",
+        "shows status and owner",
+        "nothing is forgotten",
+        "shows common problems"
+      ]
+    },
+    {
+      "id": "customer-support-knowledge-08",
+      "kind": "knowledge",
+      "text": "When should you pass a problem to someone else?",
+      "key_points": [
+        "you cannot solve it or are not allowed to",
+        "it is urgent or serious",
+        "pass on all information",
+        "tell the customer"
+      ]
+    },
+    {
+      "id": "customer-support-knowledge-09",
+      "kind": "knowledge",
+      "text": "How is support by chat different from support by phone?",
+      "key_points": [
+        "writing or speaking",
+        "several chats at once",
+        "tone is harder in text",
+        "phone is better for complex problems"
+      ]
+    },
+    {
+      "id": "customer-support-knowledge-10",
+      "kind": "knowledge",
+      "text": "What is a service level agreement?",
+      "key_points": [
+        "a promise about service",
+        "response or solving time",
+        "helps set priorities",
+        "what happens if it is missed"
+      ]
+    },
+    {
+      "id": "customer-support-knowledge-11",
+      "kind": "knowledge",
+      "text": "How do you say no to a customer politely?",
+      "key_points": [
+        "show understanding",
+        "explain the reason",
+        "offer an alternative",
+        "stay friendly and clear"
+      ]
+    },
+    {
+      "id": "customer-support-knowledge-12",
+      "kind": "knowledge",
+      "text": "What is a knowledge base?",
+      "key_points": [
+        "articles with answers",
+        "customers can help themselves",
+        "saves time for the team",
+        "must be up to date"
+      ]
+    },
+    {
+      "id": "customer-support-knowledge-13",
+      "kind": "knowledge",
+      "text": "How do you stay calm on a stressful day?",
+      "key_points": [
+        "breathe or take a short break",
+        "do not take it personally",
+        "one customer at a time",
+        "ask the team for help"
+      ]
+    },
+    {
+      "id": "customer-support-knowledge-14",
+      "kind": "knowledge",
+      "text": "Why is it important to write good notes about each case?",
+      "key_points": [
+        "colleagues can continue",
+        "the customer does not repeat everything",
+        "shows patterns",
+        "helps when there is a dispute"
+      ]
+    },
+    {
+      "id": "customer-support-knowledge-15",
+      "kind": "knowledge",
+      "text": "How do you protect customer data?",
+      "key_points": [
+        "check who you are talking to",
+        "share only what is needed",
+        "never ask for passwords",
+        "follow the company rules"
+      ]
+    },
+    {
+      "id": "customer-support-knowledge-16",
+      "kind": "knowledge",
+      "text": "What is the difference between customer support and customer success?",
+      "key_points": [
+        "support reacts to problems",
+        "success helps customers reach goals",
+        "support is short term",
+        "both keep customers"
+      ]
+    },
+    {
+      "id": "customer-support-knowledge-17",
+      "kind": "knowledge",
+      "text": "How do you decide which request to answer first?",
+      "key_points": [
+        "how urgent",
+        "how many people are affected",
+        "waiting time",
+        "agreements with the customer"
+      ]
+    },
+    {
+      "id": "customer-support-knowledge-18",
+      "kind": "knowledge",
+      "text": "What tone do you use in a written answer?",
+      "key_points": [
+        "friendly and polite",
+        "clear and short",
+        "use the name",
+        "fit the situation"
+      ]
+    },
+    {
+      "id": "customer-support-knowledge-19",
+      "kind": "knowledge",
+      "text": "How can support help to improve a product?",
+      "key_points": [
+        "collect common problems",
+        "share them with the product team",
+        "give examples and numbers",
+        "tell customers about changes"
+      ]
+    },
+    {
+      "id": "customer-support-knowledge-20",
+      "kind": "knowledge",
+      "text": "What makes a good apology to a customer?",
+      "key_points": [
+        "say sorry clearly",
+        "name what went wrong",
+        "no excuses",
+        "explain the solution"
+      ]
+    },
+    {
+      "id": "customer-support-situation-01",
+      "kind": "situation",
+      "text": "A customer is shouting at you on the phone. What do you do?",
+      "key_points": [
+        "stay calm and listen",
+        "show understanding",
+        "focus on the solution",
+        "set a polite limit if needed"
+      ]
+    },
+    {
+      "id": "customer-support-situation-02",
+      "kind": "situation",
+      "text": "A customer asks something, and you do not know the answer. What do you say?",
+      "key_points": [
+        "be honest",
+        "promise to find out",
+        "say when you will reply",
+        "keep the promise"
+      ]
+    },
+    {
+      "id": "customer-support-situation-03",
+      "kind": "situation",
+      "text": "A customer wants a refund, but the rules do not allow it. How do you handle it?",
+      "key_points": [
+        "listen to the reason",
+        "explain the rule kindly",
+        "offer another solution",
+        "ask a manager for special cases"
+      ]
+    },
+    {
+      "id": "customer-support-situation-04",
+      "kind": "situation",
+      "text": "Many customers report the same problem at once. What do you do?",
+      "key_points": [
+        "tell the technical team quickly",
+        "use one clear message for all",
+        "update customers",
+        "check after it is solved"
+      ]
+    },
+    {
+      "id": "customer-support-situation-05",
+      "kind": "situation",
+      "text": "A customer contacts you for the third time about the same problem. How do you respond?",
+      "key_points": [
+        "apologise",
+        "read the history",
+        "take responsibility until it is solved",
+        "find the real cause"
+      ]
+    },
+    {
+      "id": "customer-support-situation-06",
+      "kind": "situation",
+      "text": "You gave a customer the wrong information. What now?",
+      "key_points": [
+        "contact them quickly",
+        "admit the mistake",
+        "give the correct information",
+        "fix any damage"
+      ]
+    },
+    {
+      "id": "customer-support-situation-07",
+      "kind": "situation",
+      "text": "A chat customer writes very little and seems annoyed. How do you continue?",
+      "key_points": [
+        "ask short clear questions",
+        "be friendly",
+        "offer a call",
+        "solve it in few steps"
+      ]
+    },
+    {
+      "id": "customer-support-situation-08",
+      "kind": "situation",
+      "text": "A customer threatens to write a bad review. What do you do?",
+      "key_points": [
+        "stay calm",
+        "focus on the problem",
+        "offer a fair solution",
+        "do not argue or give in to anything unfair"
+      ]
+    },
+    {
+      "id": "customer-support-situation-09",
+      "kind": "situation",
+      "text": "Your queue is full, and a customer wants to talk for a long time. How do you handle it?",
+      "key_points": [
+        "stay polite",
+        "bring the talk back to the problem",
+        "summarise the solution",
+        "offer another contact or time"
+      ]
+    },
+    {
+      "id": "customer-support-situation-10",
+      "kind": "situation",
+      "text": "A customer does not speak your language well. How do you help?",
+      "key_points": [
+        "speak slowly and simply",
+        "use pictures or written steps",
+        "check understanding",
+        "find a colleague or tool that can translate"
+      ]
+    }
+  ],
+  "rubric": [
+    {
+      "criterion": "accuracy",
+      "description": "Concepts and terms are used correctly"
+    },
+    {
+      "criterion": "clarity",
+      "description": "Answer is structured and easy to follow"
+    },
+    {
+      "criterion": "completeness",
+      "description": "Covers the question's key points"
+    }
+  ]
+}
