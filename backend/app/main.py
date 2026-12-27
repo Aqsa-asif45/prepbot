@@ -11,13 +11,24 @@ from fastapi import FastAPI, File, Form, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import Json
 
-from app.audio import analyzer
+from app.audio import analyzer, transcribe
 from app.audio.decode import BadAudio, decode
 from app.audio.metrics import MIN_WORDS
+from app.nlp import llm
+from app.nlp.interviewer import reply_to
 from app.nlp.scorer import score_answer
 from app.roles.generator import fresh_questions, generate_role
 from app.roles.loader import load_presets
-from app.schemas import AnswerResult, Content, FreshQuestionsRequest, GenerateRoleRequest, Question, RoleConfig, VisionPayload
+from app.schemas import (
+    AnswerResult,
+    Content,
+    FreshQuestionsRequest,
+    GenerateRoleRequest,
+    InterviewerReply,
+    Question,
+    RoleConfig,
+    VisionPayload,
+)
 from app.vision.metrics import vision_metrics
 
 load_dotenv(Path(__file__).resolve().parents[1] / ".env")
@@ -26,10 +37,18 @@ logger = logging.getLogger(__name__)
 MAX_UPLOAD_BYTES = 10 * 1024 * 1024  # a 2-minute answer is about 2 MB
 
 
+def warm_up() -> None:
+    try:
+        llm.groq_client()  # the first reply in an interview should not wait for this
+    except Exception as err:  # no key, for example: the app also works without AI
+        logger.warning("AI is not ready: %s", type(err).__name__)
+    analyzer.warm_up()
+
+
 @asynccontextmanager
 async def lifespan(_: FastAPI):
     # In the background, so /api/health answers while the models load.
-    threading.Thread(target=analyzer.warm_up, daemon=True).start()
+    threading.Thread(target=warm_up, daemon=True).start()
     yield
 
 
@@ -67,6 +86,29 @@ def role_fresh_questions(role_id: str, request: FreshQuestionsRequest):
     return fresh_questions(role, request.count, request.avoid)
 
 
+def read_audio(audio: UploadFile):
+    data = audio.file.read(MAX_UPLOAD_BYTES + 1)
+    if len(data) > MAX_UPLOAD_BYTES:
+        raise HTTPException(413, "The recording is too large.")
+    try:
+        return decode(data)
+    except BadAudio:
+        raise HTTPException(422, "The recording could not be read.") from None
+
+
+@app.post("/api/reply", response_model=InterviewerReply)
+def interviewer_reply(
+    audio: Annotated[UploadFile, File()],
+    question: Annotated[Json[Question], Form()],
+    role_title: Annotated[str, Form(max_length=120)],
+    can_follow_up: Annotated[bool, Form()] = False,
+    can_repeat: Annotated[bool, Form()] = False,
+):
+    """What the interviewer says to an answer. Quick and rough; /api/analyze measures the answer properly."""
+    text = transcribe.quick_text(read_audio(audio))
+    return reply_to(question, role_title, text, can_follow_up, can_repeat)
+
+
 @app.post("/api/analyze", response_model=AnswerResult)
 def analyze(
     audio: Annotated[UploadFile, File()],
@@ -78,14 +120,7 @@ def analyze(
     question = next((item for item in role.questions if item.id == question_id), None)
     if question is None:
         raise HTTPException(422, "This question is not part of the role.")
-    data = audio.file.read(MAX_UPLOAD_BYTES + 1)
-    if len(data) > MAX_UPLOAD_BYTES:
-        raise HTTPException(413, "The recording is too large.")
-    try:
-        samples = decode(data)
-    except BadAudio:
-        raise HTTPException(422, "The recording could not be read.") from None
-
+    samples = read_audio(audio)
     transcript, delivery, pauses, errors = analyzer.analyze_voice(samples)
     if vision:
         try:

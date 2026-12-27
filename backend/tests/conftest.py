@@ -16,7 +16,7 @@ def ai(monkeypatch):
     fake.calls = []
 
     def provider(name):
-        def call(system, user, temperature):
+        def call(system, user, temperature, quick=False):
             fake.calls.append((name, system, user))
             reply = getattr(fake, name).pop(0)
             if isinstance(reply, Exception):

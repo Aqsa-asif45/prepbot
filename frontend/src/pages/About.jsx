@@ -25,7 +25,7 @@ export default function About() {
           <li>Whisper (small) turns your speech into text.</li>
           <li>librosa measures the pitch of your voice.</li>
           <li>Google MediaPipe finds your eyes and head position in your browser.</li>
-          <li>GPT-OSS 120B on Groq writes questions and scores answers. Google Gemini is the backup.</li>
+          <li>GPT-OSS 120B on Groq writes questions, replies to you as the interviewer and scores answers. Google Gemini is the backup.</li>
         </ul>
       </Section>
 

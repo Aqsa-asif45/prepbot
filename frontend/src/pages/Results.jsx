@@ -3,7 +3,7 @@ import { Link, useLocation } from 'react-router-dom'
 import { EyeContactIcon, FillersIcon, HeadStabilityIcon, PaceIcon, PausesIcon, PitchIcon } from '../components/icons.js'
 import TryComparison from '../components/TryComparison.jsx'
 import AnswerTimeline from '../components/AnswerTimeline.jsx'
-import { findFocus } from '../results/analysis.js'
+import { findFocus, labelAnswers } from '../results/analysis.js'
 import { useAnswerPlayer } from '../results/useAnswerPlayer.js'
 import { retryAnswer, useSession } from '../session/store.js'
 
@@ -61,6 +61,7 @@ export default function Results() {
   }
 
   const { role, answers } = session
+  const labels = labelAnswers(answers)
   const waiting = answers.filter((answer) => answer.status === 'waiting').length
   const measured = answers
     .filter((answer) => answer.status === 'done' && answer.result.transcript.words.length > 0)
@@ -94,7 +95,7 @@ export default function Results() {
         {answers.map((answer, index) => (
           <li key={answer.question.id} id={`answer-${index + 1}`} className="scroll-mt-4 space-y-4 rounded-lg border border-slate-300 bg-white p-5">
             <h2 className="font-semibold text-slate-900">
-              {index + 1}. {answer.question.text}
+              {labels[index]}. {answer.question.text}
             </h2>
             <Answer answer={answer} onAnalyseAgain={() => retryAnswer(index)} />
             {['done', 'unreadable', 'skipped'].includes(answer.status) && (
@@ -274,6 +275,7 @@ function Focus({ focus, children }) {
 
 // The most important point of the whole session.
 function SessionFocus({ answers }) {
+  const labels = labelAnswers(answers)
   const all = answers.flatMap(({ status, result, vision }, index) => {
     const focus = status === 'done' && findFocus(result, vision)
     return focus ? [{ ...focus, number: index + 1 }] : []
@@ -293,7 +295,7 @@ function SessionFocus({ answers }) {
         onClick={() => document.getElementById(`answer-${focus.number}`).scrollIntoView()}
         className={focusAction}
       >
-        Go to question {focus.number}
+        Go to question {labels[focus.number - 1]}
       </button>
     </Focus>
   )

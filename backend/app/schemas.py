@@ -17,7 +17,7 @@ class Question(BaseModel):
     text: str
     key_points: list[str] = []
     # Where it fits in an interview. The Setup page mixes the kinds.
-    kind: Literal["opening", "knowledge", "situation", "behaviour"] = "knowledge"
+    kind: Literal["opening", "knowledge", "situation", "behaviour", "follow_up"] = "knowledge"
 
 
 class RubricCriterion(BaseModel):
@@ -42,6 +42,15 @@ class FreshQuestionsRequest(BaseModel):
     count: int = Field(default=1, ge=1, le=2)
     # New questions this user already had, so the AI does not write them again.
     avoid: list[Annotated[str, Field(max_length=400)]] = Field(default=[], max_length=30)
+
+
+# ---------- InterviewerReply (backend -> browser) ----------
+
+class InterviewerReply(BaseModel):
+    action: Literal["next", "follow_up", "repeat"]
+    say: str = ""  # empty when the AI is unavailable
+    # follow_up: a new question. repeat: the same question, maybe in simpler words.
+    question: Optional[Question] = None
 
 
 # ---------- Vision payload (browser -> backend) ----------

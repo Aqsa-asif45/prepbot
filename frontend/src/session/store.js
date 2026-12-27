@@ -23,8 +23,9 @@ function updateAnswer(index, change) {
 // Answers go one at a time, because the backend can only analyse one at a time.
 function analyze(index) {
   const { signal } = controller
-  const { role, scoreContent, answers } = session
+  const { scoreContent, answers } = session
   const { question, blob, vision } = answers[index]
+  const role = { ...session.role, questions: [question] } // a follow-up is not in the list of the role
   // False once the user started a new session or answered this question again.
   const isCurrent = () => !signal.aborted && session.answers[index].blob === blob
   queue = queue.then(async () => {

@@ -13,6 +13,8 @@ FILLER_PROMPT = "Umm, so, uh, I think, like, you know, I mean, hmm."
 
 _model: WhisperModel | None = None
 _lock = threading.Lock()
+_quick_model: WhisperModel | None = None
+_quick_lock = threading.Lock()
 
 
 def get_model() -> WhisperModel:
@@ -22,6 +24,23 @@ def get_model() -> WhisperModel:
         if _model is None:
             _model = WhisperModel("small", device="cpu", compute_type="int8")
         return _model
+
+
+def get_quick_model() -> WhisperModel:
+    """A tiny model, good enough for the interviewer to react to an answer (about 75 MB)."""
+    global _quick_model
+    with _quick_lock:
+        if _quick_model is None:
+            _quick_model = WhisperModel("tiny.en", device="cpu", compute_type="int8")
+        return _quick_model
+
+
+def quick_text(samples: np.ndarray) -> str:
+    """Only the text, about 2 seconds for a 40-second answer. Results always use transcribe()."""
+    segments, _ = get_quick_model().transcribe(
+        samples, language="en", beam_size=1, vad_filter=True, condition_on_previous_text=False
+    )
+    return " ".join(segment.text.strip() for segment in segments).strip()
 
 
 def is_loaded() -> bool:

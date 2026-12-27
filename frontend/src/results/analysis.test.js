@@ -1,7 +1,7 @@
 // Run with: npm test
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { compareTries, eyeContactOverTime, findFocus, formatTime, paceOverTime } from './analysis.js'
+import { compareTries, labelAnswers, eyeContactOverTime, findFocus, formatTime, paceOverTime } from './analysis.js'
 
 const speech = (seconds, perSecond, start = 0) =>
   Array.from({ length: seconds * perSecond }, (_, i) => ({ w: 'a', start: start + i / perSecond, end: start + (i + 1) / perSecond, filler: false }))
@@ -92,4 +92,9 @@ test('missing numbers and scores are not compared', () => {
 
 test('times', () => {
   assert.equal(formatTime(65.9), '1:05')
+})
+
+test('a follow-up shares the number of its question', () => {
+  const answers = ['opening', 'follow_up', 'knowledge', 'knowledge', 'follow_up'].map((kind) => ({ question: { kind } }))
+  assert.deepEqual(labelAnswers(answers), ['1', '1 follow-up', '2', '3', '3 follow-up'])
 })

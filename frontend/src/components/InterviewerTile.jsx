@@ -1,6 +1,6 @@
-const LABELS = { speaking: 'Speaking', listening: 'Listening to you', waiting: 'Waiting for you' }
+const LABELS = { speaking: 'Speaking', listening: 'Listening to you', thinking: 'Thinking', waiting: 'Waiting for you' }
 
-// The interviewer's side of the call: a drawn person who talks, listens (nods) or waits.
+// The interviewer's side of the call: a drawn person who talks, listens (nods), thinks or waits.
 // The movements are in index.css, and stay off for people who turned animations off.
 export default function InterviewerTile({ state }) {
   return (

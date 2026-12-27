@@ -48,6 +48,28 @@ export async function getFreshQuestions(roleId, count, avoid) {
   }
 }
 
+// POST /api/reply. Resolves to what the interviewer says to an answer: { action, say, question }.
+// If that is slow or fails, or the user leaves, the interview simply goes on.
+export async function getReply({ audio, question, roleTitle, canFollowUp, canRepeat, signal }) {
+  const form = new FormData()
+  form.append('audio', audio, 'answer')
+  form.append('question', JSON.stringify(question))
+  form.append('role_title', roleTitle)
+  form.append('can_follow_up', String(canFollowUp))
+  form.append('can_repeat', String(canRepeat))
+  try {
+    const res = await fetch(`${API_BASE}/api/reply`, {
+      method: 'POST',
+      body: form,
+      signal: AbortSignal.any([signal, AbortSignal.timeout(15000)]),
+    })
+    if (res.ok) return await res.json()
+  } catch {
+    // Same as a failed reply.
+  }
+  return { action: 'next', say: '' }
+}
+
 // Long, because the first answer after the backend starts also waits for the models to load.
 const ANALYZE_TIMEOUT_MS = 5 * 60 * 1000
 

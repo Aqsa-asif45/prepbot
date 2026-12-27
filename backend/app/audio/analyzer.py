@@ -21,6 +21,7 @@ def warm_up() -> None:
     try:
         metrics.pitch_variation(np.zeros(SAMPLE_RATE, dtype=np.float32))
         _pitch_ready = True
+        transcribe.get_quick_model()
         transcribe.get_model()
     except Exception as err:
         logger.warning("Warm-up failed: %s", type(err).__name__)

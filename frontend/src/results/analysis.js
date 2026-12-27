@@ -140,3 +140,9 @@ export function compareTries(first, latest) {
     ...row('Words said', first.transcript.words.length, latest.transcript.words.length, null),
   ]
 }
+
+// Numbers for the answers of a session. A follow-up belongs to the question before it: 1, 1 follow-up, 2.
+export function labelAnswers(answers) {
+  let number = 0
+  return answers.map(({ question }) => (question.kind === 'follow_up' ? `${number} follow-up` : String((number += 1))))
+}

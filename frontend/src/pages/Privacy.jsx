@@ -78,7 +78,7 @@ export default function Privacy() {
             new questions. That happens only when AI is switched on.
           </li>
           <li>
-            To score what you say, the text of your answers goes to the same companies, never your voice or video.
+            To score what you say and let the interviewer reply to it, the text of your answers goes to the same companies, never your voice or video.
             You can switch this off on the setup page before each session.
           </li>
         </ul>
