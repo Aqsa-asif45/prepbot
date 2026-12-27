@@ -5,3 +5,47 @@
 body {
   @apply bg-slate-50 text-slate-800 antialiased;
 }
+
+/* The interviewer in the interview room (InterviewerTile.jsx). */
+.interviewer-head,
+.interviewer-eyes,
+.interviewer-mouth {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .interviewer-eyes {
+    animation: interviewer-blink 4.5s infinite;
+  }
+  .interviewer-mouth {
+    animation: interviewer-talk 0.9s infinite;
+  }
+  .interviewer-speaking .interviewer-head {
+    animation: interviewer-sway 3s ease-in-out infinite;
+  }
+  .interviewer-listening .interviewer-head {
+    animation: interviewer-nod 6s ease-in-out infinite;
+  }
+}
+
+@keyframes interviewer-blink {
+  0%, 95%, 100% { transform: scaleY(1); }
+  97.5% { transform: scaleY(0.1); }
+}
+@keyframes interviewer-talk {
+  0%, 100% { transform: scale(1, 0.4); }
+  15% { transform: scale(0.9, 1.1); }
+  30% { transform: scale(1.1, 0.5); }
+  50% { transform: scale(0.8, 1.2); }
+  65% { transform: scale(1, 0.3); }
+  80% { transform: scale(1.1, 0.9); }
+}
+@keyframes interviewer-sway {
+  0%, 100% { transform: rotate(-1.5deg); }
+  50% { transform: rotate(1.5deg) translateY(1px); }
+}
+@keyframes interviewer-nod {
+  0%, 70%, 82%, 94%, 100% { transform: translateY(0); }
+  76%, 88% { transform: translateY(4px); }
+}

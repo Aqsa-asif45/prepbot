@@ -2,10 +2,16 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 
 const synth = window.speechSynthesis
 
+// The interviewer is drawn as a woman (InterviewerTile.jsx), so her voice should match.
+// Browsers do not say if a voice is male or female, so these are the names on Windows, Mac and iPhone.
+const FEMALE = /\b(zira|jenny|aria|michelle|hazel|susan|libby|sonia|heera|neerja|catherine|linda|samantha|karen|moira|tessa|female)\b/i
+
 // Only voices installed on this device: the others send the text to the browser's maker.
 function pickVoice() {
   const voices = synth?.getVoices().filter((voice) => voice.localService && voice.lang.startsWith('en')) ?? []
-  return voices.find((voice) => voice.lang.replace('_', '-') === 'en-US') ?? voices[0] ?? null
+  const isAmerican = (voice) => voice.lang.replace('_', '-') === 'en-US'
+  const female = voices.filter((voice) => FEMALE.test(voice.name))
+  return female.find(isAmerican) ?? female[0] ?? voices.find(isAmerican) ?? voices[0] ?? null
 }
 
 // Reads text aloud with the browser's own free voice. voice is null when this device has no English voice.
