@@ -57,7 +57,9 @@ function recordVision(subscribe, calibration) {
       unsubscribe()
       const duration = seconds()
       if (!frames.length) return null
-      return { fps: round(frames.length / duration), duration_s: round(duration), calibration, frames }
+      // The backend takes only these two. calibration.features stays in the browser.
+      const sent = calibration && { camera: calibration.camera, screen: calibration.screen }
+      return { fps: round(frames.length / duration), duration_s: round(duration), calibration: sent, frames }
     },
   }
 }

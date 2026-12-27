@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { makeCalibration } from '../vision/gaze.js'
+import { makeCalibration, medianFeatures } from '../vision/gaze.js'
 
 const SETTLE_MS = 700 // time for the eyes to move before frames count
 const MEASURE_MS = 1800 // with SETTLE_MS, twice, this makes the 5 seconds of FR-06
@@ -12,8 +12,9 @@ const secondaryButton =
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
 
 // Learns how this user looks at the camera and at the screen (FR-06).
-// Calls onDone with { camera, screen }, or null if the user continues without it.
-export default function Calibration({ status, subscribe, onDone }) {
+// Calls onDone with { camera, screen, features }, or null if the user continues without it.
+// With `required`, there is no way to continue without it (used by the gaze recording page).
+export default function Calibration({ status, subscribe, onDone, required = false }) {
   const [target, setTarget] = useState(null) // null | camera | screen
   const [error, setError] = useState('')
   const mountedRef = useRef(true)
@@ -28,11 +29,11 @@ export default function Calibration({ status, subscribe, onDone }) {
   async function measure(name) {
     setTarget(name)
     await wait(SETTLE_MS)
-    const gaze = []
-    const unsubscribe = subscribe((face) => face && gaze.push(face.gaze))
+    const faces = []
+    const unsubscribe = subscribe((face) => face && faces.push(face))
     await wait(MEASURE_MS)
     unsubscribe()
-    return gaze
+    return faces
   }
 
   async function run() {
@@ -46,8 +47,11 @@ export default function Calibration({ status, subscribe, onDone }) {
       setError('Your face was not seen clearly. Put more light on it, sit in the middle of the picture and try again.')
       return
     }
-    const calibration = makeCalibration(camera, screen)
-    if (calibration) onDone(calibration)
+    const calibration = makeCalibration(
+      camera.map((face) => face.gaze),
+      screen.map((face) => face.gaze),
+    )
+    if (calibration) onDone({ ...calibration, features: { camera: medianFeatures(camera), screen: medianFeatures(screen) } })
     else setError('Looking at the camera and at the dot seemed the same. Move your eyes to each one and try again.')
   }
 
@@ -77,8 +81,9 @@ export default function Calibration({ status, subscribe, onDone }) {
       <h1 className="text-2xl font-semibold text-slate-900">Set up eye contact</h1>
       {status === 'failed' ? (
         <p role="alert" className="text-sm text-red-700">
-          Face tracking could not start on this browser. You can continue, but eye contact and head movement will not be
-          measured.
+          {required
+            ? 'Face tracking could not start on this browser, so nothing can be recorded here.'
+            : 'Face tracking could not start on this browser. You can continue, but eye contact and head movement will not be measured.'}
         </p>
       ) : (
         <p className="max-w-prose text-slate-600">
@@ -102,9 +107,11 @@ export default function Calibration({ status, subscribe, onDone }) {
             {status === 'ready' ? (error ? 'Try again' : 'Start') : 'Loading face tracking…'}
           </button>
         )}
-        <button type="button" onClick={() => onDone(null)} className={secondaryButton}>
-          Continue without eye contact
-        </button>
+        {!required && (
+          <button type="button" onClick={() => onDone(null)} className={secondaryButton}>
+            Continue without eye contact
+          </button>
+        )}
       </div>
     </div>
   )
