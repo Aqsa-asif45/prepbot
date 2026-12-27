@@ -1,10 +1,11 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import Calibration from '../components/Calibration.jsx'
 import InterviewerTile from '../components/InterviewerTile.jsx'
 import MicMeter from '../components/MicMeter.jsx'
 import { CameraIcon, MicIcon, WarningIcon } from '../components/icons.js'
-import { addAnswer, skipQuestion, startSession } from '../session/store.js'
+import { findFocus } from '../results/analysis.js'
+import { addAnswer, redoAnswer, skipQuestion, startSession, useSession } from '../session/store.js'
 import { useInterviewerVoice } from '../session/useInterviewerVoice.js'
 import { labelGaze } from '../vision/gaze.js'
 import { useFaceTracking } from '../vision/useFaceTracking.js'
@@ -64,23 +65,41 @@ function recordVision(subscribe, calibration) {
 // Session page (FR-05 to FR-10).
 // Only audio is recorded. Each answer is analysed in the background during the next question.
 export default function Session() {
-  // Set by the Setup page; empty if this page was opened directly.
-  const { role, timeLimit, scoreContent = false, usedFallback } = useLocation().state ?? {}
-  if (!role) {
-    return (
-      <section className="space-y-4">
-        <h1 className="text-2xl font-semibold text-slate-900">No role chosen yet</h1>
-        <p className="text-sm text-slate-600">Choose a role and settings before you start a session.</p>
-        <Link to="/setup" className={`inline-block ${primaryButton}`}>
-          Go to setup
-        </Link>
-      </section>
-    )
-  }
+  // Set by the Setup page, or { retry: index } by the Results page. Empty if this page was opened directly.
+  const { role, timeLimit, scoreContent = false, usedFallback, retry } = useLocation().state ?? {}
+  if (retry != null) return <Retry index={retry} />
+  if (!role) return <NoRole />
   return <Interview role={role} timeLimit={timeLimit} scoreContent={scoreContent} usedFallback={usedFallback} />
 }
 
-function Interview({ role, timeLimit, scoreContent, usedFallback }) {
+function NoRole() {
+  return (
+    <section className="space-y-4">
+      <h1 className="text-2xl font-semibold text-slate-900">No role chosen yet</h1>
+      <p className="text-sm text-slate-600">Choose a role and settings before you start a session.</p>
+      <Link to="/setup" className={`inline-block ${primaryButton}`}>
+        Go to setup
+      </Link>
+    </section>
+  )
+}
+
+// Asks one question of the current session again.
+function Retry({ index }) {
+  const session = useSession() // empty after a refresh
+  const answer = session?.answers[index]
+  const role = useMemo(
+    () => answer && { ...session.role, questions: [answer.question] },
+    [session?.role, answer?.question], // eslint-disable-line react-hooks/exhaustive-deps -- a new role repeats the question aloud
+  )
+  if (!role) return <NoRole />
+  const tip = answer.status === 'done' ? findFocus(answer.result, answer.vision) : null
+  return <Interview role={role} timeLimit={session.timeLimit} scoreContent={session.scoreContent} retry={index} tip={tip} />
+}
+
+// With `retry`, the index of an answer, it asks only that question and replaces the answer.
+function Interview({ role, timeLimit, scoreContent, usedFallback, retry, tip }) {
+  const retrying = retry != null
   const navigate = useNavigate()
   const [phase, setPhase] = useState('permission') // permission | calibration | question | countdown | recording
   const [opening, setOpening] = useState(false)
@@ -104,13 +123,12 @@ function Interview({ role, timeLimit, scoreContent, usedFallback }) {
   // The interviewer asks each question aloud. It goes quiet when the answer starts, so the mic does not hear it.
   useEffect(() => {
     if (phase !== 'question' || !voiceOn) return undefined
-    const opening =
-      index === 0
-        ? `Hello, and welcome to your ${role.title} interview. Here is the first question.`
-        : 'Thank you. Next question.'
+    let opening = 'Thank you. Next question.'
+    if (retrying) opening = 'Let us try this question again.'
+    else if (index === 0) opening = `Hello, and welcome to your ${role.title} interview. Here is the first question.`
     say(`${opening} ${role.questions[index].text}`)
     return stopVoice
-  }, [phase, index, voiceOn, role, say, stopVoice])
+  }, [phase, index, voiceOn, role, retrying, say, stopVoice])
 
   // Turn the camera and mic off when the user leaves.
   useEffect(() => {
@@ -162,7 +180,7 @@ function Interview({ role, timeLimit, scoreContent, usedFallback }) {
         }
       }
       setHasCamera(Boolean(camera))
-      startSession(role, scoreContent)
+      if (!retrying) startSession(role, scoreContent, timeLimit)
       setPhase(camera ? 'calibration' : 'question')
     } catch (err) {
       setError(
@@ -191,7 +209,9 @@ function Interview({ role, timeLimit, scoreContent, usedFallback }) {
       recorder.onstop = () => {
         const visionPayload = vision.finish()
         if (!mountedRef.current) return
-        addAnswer(role.questions[index], new Blob(chunks, { type: recorder.mimeType }), visionPayload)
+        const audio = new Blob(chunks, { type: recorder.mimeType })
+        if (retrying) redoAnswer(retry, audio, visionPayload)
+        else addAnswer(role.questions[index], audio, visionPayload)
         goToNext()
       }
       recorder.start()
@@ -210,7 +230,7 @@ function Interview({ role, timeLimit, scoreContent, usedFallback }) {
   }
 
   function skip() {
-    skipQuestion(role.questions[index])
+    if (!retrying) skipQuestion(role.questions[index])
     goToNext()
   }
 
@@ -220,7 +240,7 @@ function Interview({ role, timeLimit, scoreContent, usedFallback }) {
       setSecondsLeft(timeLimit)
       setPhase('question')
     } else {
-      navigate('/results', { replace: true })
+      navigate('/results', { replace: true, state: { show: retry } })
     }
   }
 
@@ -238,9 +258,11 @@ function Interview({ role, timeLimit, scoreContent, usedFallback }) {
 
       {phase === 'permission' && (
         <div className="max-w-2xl space-y-4">
-          <h1 className="text-2xl font-semibold text-slate-900">{role.title} interview</h1>
+          <h1 className="text-2xl font-semibold text-slate-900">{retrying ? 'Try this question again' : `${role.title} interview`}</h1>
           <p className="text-sm text-slate-600">
-            {role.questions.length} questions, up to {timeLimit} seconds each. You start each answer when you are ready.
+            {retrying
+              ? `${role.questions[0].text} You have up to ${timeLimit} seconds.`
+              : `${role.questions.length} questions, up to ${timeLimit} seconds each. You start each answer when you are ready.`}
           </p>
           <ul className="space-y-2 text-sm text-slate-700">
             <li className="flex gap-2">
@@ -261,7 +283,7 @@ function Interview({ role, timeLimit, scoreContent, usedFallback }) {
 
       {inCall && (
         <p className="text-sm text-slate-500">
-          {role.title} interview · Question {index + 1} of {role.questions.length}
+          {role.title} interview · {retrying ? `Question ${retry + 1} again` : `Question ${index + 1} of ${role.questions.length}`}
         </p>
       )}
 
@@ -326,6 +348,11 @@ function Interview({ role, timeLimit, scoreContent, usedFallback }) {
       {inCall && (
         <div className="space-y-4">
           <h1 className="text-2xl font-semibold text-slate-900">{role.questions[index].text}</h1>
+          {tip && !recording && (
+            <p className="max-w-prose text-sm text-slate-700">
+              <span className="font-semibold text-slate-900">This time, work on: {tip.title}.</span> {tip.text}
+            </p>
+          )}
           <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
             <p
               className={`text-4xl font-semibold tabular-nums ${recording && secondsLeft <= 10 ? 'text-red-600' : 'text-slate-900'}`}
@@ -343,7 +370,7 @@ function Interview({ role, timeLimit, scoreContent, usedFallback }) {
                 </button>
                 {!countingDown && (
                   <button type="button" onClick={skip} className={secondaryButton}>
-                    Skip question
+                    {retrying ? 'Back to results' : 'Skip question'}
                   </button>
                 )}
               </>

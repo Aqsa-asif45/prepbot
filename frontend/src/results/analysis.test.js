@@ -1,7 +1,7 @@
 // Run with: npm test
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { eyeContactOverTime, findFocus, formatTime, paceOverTime } from './analysis.js'
+import { compareTries, eyeContactOverTime, findFocus, formatTime, paceOverTime } from './analysis.js'
 
 const speech = (seconds, perSecond, start = 0) =>
   Array.from({ length: seconds * perSecond }, (_, i) => ({ w: 'a', start: start + i / perSecond, end: start + (i + 1) / perSecond, filler: false }))
@@ -63,6 +63,31 @@ test('the focus points at the longest pause, also without AI scores', () => {
 test('missing numbers are not a problem to work on', () => {
   const delivery = { wpm: null, fillers_per_min: null, filler_count: 1, eye_contact_pct: null }
   assert.equal(findFocus(answer({ delivery })), null)
+})
+
+test('two tries are compared only where the direction is clear', () => {
+  const first = answer({ delivery: { wpm: 100, fillers_per_min: 9, long_pauses: 1, eye_contact_pct: 60 } })
+  const latest = answer({
+    delivery: { wpm: 150, fillers_per_min: 4, long_pauses: 2, eye_contact_pct: 63 },
+    content: { ...first.content, scores: { accuracy: 5, clarity: 2 } },
+  })
+  const changes = Object.fromEntries(compareTries(first, latest).map(({ label, change }) => [label, change]))
+  assert.deepEqual(changes, {
+    'Accuracy (of 5)': 'same',
+    'Clarity (of 5)': 'worse',
+    'Fillers per minute': 'better',
+    'Long pauses': 'worse',
+    'Eye contact %': 'same',
+    'Words per minute': null,
+    'Words said': null,
+  })
+})
+
+test('missing numbers and scores are not compared', () => {
+  const noCamera = answer({ delivery: { wpm: 100, eye_contact_pct: null }, content: { status: 'skipped', scores: {} } })
+  assert.deepEqual(compareTries(noCamera, answer()).map(({ label }) => label), ['Words per minute', 'Words said'])
+  const silent = answer({ transcript: { text: '', words: [] } })
+  assert.deepEqual(compareTries(answer(), silent), [])
 })
 
 test('times', () => {
