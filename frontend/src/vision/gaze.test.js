@@ -1,7 +1,7 @@
 // Run with: npm test
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { labelGaze, makeCalibration, measureFace } from './gaze.js'
+import { labelGaze, makeCalibration, measureFace, medianFeatures } from './gaze.js'
 
 // A face looking straight ahead, with each iris moved by (dx, dy) eye widths.
 function face(dx = 0, dy = 0) {
@@ -59,4 +59,25 @@ test('calibration uses the middle value, so one bad frame does not matter', () =
 
 test('calibration fails when both targets look the same', () => {
   assert.equal(makeCalibration([[0, 0]], [[1, -1]]), null)
+})
+
+test('reads each iris offset and how open each eye is', () => {
+  const points = face(0.1, -0.05)
+  points[159] = { x: 0.35, y: 0.485 } // upper and lower lid of the first eye
+  points[145] = { x: 0.35, y: 0.515 }
+  const { iris, openness } = measureFace(points, pose(), 1)
+  near(iris[0].right, 0.1)
+  near(iris[1].down, -0.05)
+  near(openness[0], 0.3)
+  near(openness[1], 0)
+})
+
+test('calibration features keep the middle value of every number', () => {
+  const faces = [0, 0.02, 0.9].map((dx) => measureFace(face(dx), pose(dx * 100), 1))
+  const features = medianFeatures(faces)
+  near(features.yaw, 2)
+  near(features.iris[0].right, 0.02)
+  near(features.iris[1].right, 0.02)
+  assert.equal(features.gaze.length, 2)
+  assert.equal(features.openness.length, 2)
 })
