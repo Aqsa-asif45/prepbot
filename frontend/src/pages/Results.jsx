@@ -1,5 +1,7 @@
-import { Link } from 'react-router-dom'
+import { useEffect } from 'react'
+import { Link, useLocation } from 'react-router-dom'
 import { EyeContactIcon, FillersIcon, HeadStabilityIcon, PaceIcon, PausesIcon, PitchIcon } from '../components/icons.js'
+import TryComparison from '../components/TryComparison.jsx'
 import AnswerTimeline from '../components/AnswerTimeline.jsx'
 import { findFocus } from '../results/analysis.js'
 import { useAnswerPlayer } from '../results/useAnswerPlayer.js'
@@ -7,6 +9,9 @@ import { retryAnswer, useSession } from '../session/store.js'
 
 const primaryButton =
   'inline-block rounded-lg bg-indigo-600 px-5 py-2.5 text-sm font-medium text-white hover:bg-indigo-700'
+
+const secondaryButton =
+  'inline-block rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50'
 
 // TODO: guide ranges (FR-22) once the team agrees on them.
 const METRICS = [
@@ -36,6 +41,11 @@ function averageDelivery(results) {
 // Results page (FR-20, FR-23).
 export default function Results() {
   const session = useSession()
+  const show = useLocation().state?.show // the answer that was just tried again
+  useEffect(() => {
+    if (show != null) document.getElementById(`answer-${show + 1}`)?.scrollIntoView()
+  }, [show])
+
   if (!session?.answers.length) {
     return (
       <section className="space-y-4">
@@ -86,7 +96,12 @@ export default function Results() {
             <h2 className="font-semibold text-slate-900">
               {index + 1}. {answer.question.text}
             </h2>
-            <Answer answer={answer} onRetry={() => retryAnswer(index)} />
+            <Answer answer={answer} onAnalyseAgain={() => retryAnswer(index)} />
+            {['done', 'unreadable', 'skipped'].includes(answer.status) && (
+              <Link to="/session" state={{ retry: index }} className={secondaryButton}>
+                {answer.status === 'skipped' ? 'Answer this question' : 'Try this question again'}
+              </Link>
+            )}
           </li>
         ))}
       </ol>
@@ -98,12 +113,14 @@ export default function Results() {
   )
 }
 
-function Answer({ answer, onRetry }) {
-  const { status, url, result } = answer
+function Answer({ answer, onAnalyseAgain }) {
+  const { status, url, result, first, tries } = answer
   const player = useAnswerPlayer()
   if (status === 'skipped') return <p className="text-sm text-slate-500">Skipped</p>
   return (
     <>
+      {first && status === 'done' && <TryComparison first={first} latest={result} />}
+      {first && <h3 className="text-sm font-medium text-slate-900">Your latest try (number {tries})</h3>}
       <audio controls src={url} className="w-full" {...player.audioProps} />
       {status === 'waiting' && <p className="text-sm text-slate-600">Analysing your answer…</p>}
       {status === 'unreadable' && (
@@ -118,10 +135,10 @@ function Answer({ answer, onRetry }) {
           </p>
           <button
             type="button"
-            onClick={onRetry}
-            className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
+            onClick={onAnalyseAgain}
+            className={secondaryButton}
           >
-            Try again
+            Analyse again
           </button>
         </div>
       )}

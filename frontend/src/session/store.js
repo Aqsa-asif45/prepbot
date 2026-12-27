@@ -3,8 +3,9 @@
 import { useSyncExternalStore } from 'react'
 import { analyzeAnswer } from '../api/client.js'
 
-// { role, scoreContent, answers }. Each answer is
-// { question, status: 'skipped' | 'waiting' | 'done' | 'failed' | 'unreadable', url, blob, vision, result }
+// { role, scoreContent, timeLimit, answers }. Each answer is the latest try at a question:
+// { question, status: 'skipped' | 'waiting' | 'done' | 'failed' | 'unreadable', url, blob, vision, result, tries, first }
+// first is { url, result } of the first try that was analysed, once there is a newer one.
 let session = null
 let controller = new AbortController()
 let queue = Promise.resolve()
@@ -24,29 +25,48 @@ function analyze(index) {
   const { signal } = controller
   const { role, scoreContent, answers } = session
   const { question, blob, vision } = answers[index]
+  // False once the user started a new session or answered this question again.
+  const isCurrent = () => !signal.aborted && session.answers[index].blob === blob
   queue = queue.then(async () => {
-    if (signal.aborted) return
+    if (!isCurrent()) return
     try {
       const result = await analyzeAnswer({ audio: blob, questionId: question.id, role, scoreContent, vision, signal })
-      if (!signal.aborted) updateAnswer(index, { status: 'done', result })
+      if (isCurrent()) updateAnswer(index, { status: 'done', result })
     } catch (error) {
-      if (!signal.aborted) updateAnswer(index, { status: error.badRecording ? 'unreadable' : 'failed' })
+      if (isCurrent()) updateAnswer(index, { status: error.badRecording ? 'unreadable' : 'failed' })
     }
   })
 }
 
 // Starts a new session and drops the previous one.
-export function startSession(role, scoreContent) {
+export function startSession(role, scoreContent, timeLimit) {
   controller.abort()
   controller = new AbortController()
-  session?.answers.forEach((answer) => answer.url && URL.revokeObjectURL(answer.url))
-  update({ role, scoreContent, answers: [] })
+  session?.answers.flatMap(({ url, first }) => [url, first?.url]).forEach((url) => url && URL.revokeObjectURL(url))
+  update({ role, scoreContent, timeLimit, answers: [] })
 }
 
 export function addAnswer(question, blob, vision) {
-  const answer = { question, status: 'waiting', blob, vision, url: URL.createObjectURL(blob) }
+  const answer = { question, status: 'waiting', blob, vision, url: URL.createObjectURL(blob), tries: 1 }
   update({ ...session, answers: [...session.answers, answer] })
   analyze(session.answers.length - 1)
+}
+
+// Replaces the answer to a question with a new try, and keeps the first one to compare with.
+export function redoAnswer(index, blob, vision) {
+  const { status, url, result, tries = 0, first } = session.answers[index]
+  const keepAsFirst = !first && status === 'done' && result.transcript.words.length > 0
+  if (url && !keepAsFirst) URL.revokeObjectURL(url)
+  updateAnswer(index, {
+    status: 'waiting',
+    blob,
+    vision,
+    url: URL.createObjectURL(blob),
+    result: undefined,
+    tries: tries + 1,
+    first: keepAsFirst ? { url, result } : first,
+  })
+  analyze(index)
 }
 
 export function skipQuestion(question) {

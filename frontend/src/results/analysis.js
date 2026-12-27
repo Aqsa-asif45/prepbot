@@ -107,3 +107,36 @@ export function formatTime(seconds) {
   const whole = Math.floor(seconds)
   return `${Math.floor(whole / 60)}:${String(whole % 60).padStart(2, '0')}`
 }
+
+// What to compare between two tries. `better` is the direction that is clearly good, or null where neither is.
+// `least` is the smallest change worth mentioning: anything less can be chance.
+const COMPARED = [
+  { key: 'fillers_per_min', label: 'Fillers per minute', better: 'lower', least: 1 },
+  { key: 'long_pauses', label: 'Long pauses', better: 'lower', least: 1 },
+  { key: 'eye_contact_pct', label: 'Eye contact %', better: 'higher', least: 5 },
+  { key: 'wpm', label: 'Words per minute', better: null },
+]
+
+// The same recording, scored 3 times, got 5, 4 and 4 for accuracy. So 1 point is not a real change.
+const SCORE_LEAST = 2
+
+// Rows of { label, before, after, change }, where change is better | worse | same, or null if there is no clear good direction.
+// Numbers that are missing in one of the tries are left out. Empty if one try has no speech.
+export function compareTries(first, latest) {
+  if (!first.transcript.words.length || !latest.transcript.words.length) return []
+  const row = (label, before, after, better, least) => {
+    if (before == null || after == null) return []
+    const gain = better === 'lower' ? before - after : after - before
+    const change = !better ? null : Math.abs(gain) < least ? 'same' : gain > 0 ? 'better' : 'worse'
+    return [{ label, before, after, change }]
+  }
+  const bothScored = first.content.status === 'ok' && latest.content.status === 'ok'
+  return [
+    ...(bothScored ? Object.keys(first.content.scores) : []).flatMap((name) =>
+      row(`${name[0].toUpperCase()}${name.slice(1)} (of 5)`, first.content.scores[name], latest.content.scores[name], 'higher', SCORE_LEAST),
+    ),
+    ...COMPARED.flatMap(({ key, label, better, least }) => row(label, first.delivery[key], latest.delivery[key], better, least)),
+    // Shows when one try is much shorter, which makes the other numbers less comparable.
+    ...row('Words said', first.transcript.words.length, latest.transcript.words.length, null),
+  ]
+}
