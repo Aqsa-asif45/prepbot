@@ -147,7 +147,7 @@ def test_silences_are_left_out_of_the_pitch(monkeypatch):
     sound = np.concatenate([voice, hum, voice])
     assert metrics.pitch_variation(sound) > 3
     assert metrics.pitch_variation(metrics.speech_only(sound)) < 0.5
-    assert metrics.long_pauses(sound) == 1
+    assert metrics.long_pauses(sound) == [metrics.Pause(start=2, end=5)]
 
 
 def test_deep_voice_is_measured():

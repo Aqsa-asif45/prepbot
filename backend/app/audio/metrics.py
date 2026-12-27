@@ -5,7 +5,7 @@ import re
 import numpy as np
 
 from app.audio.decode import SAMPLE_RATE
-from app.schemas import Word
+from app.schemas import Pause, Word
 
 LONG_PAUSE_S = 2.0
 MIN_WORDS = 5  # fewer words than this give meaningless rates
@@ -43,11 +43,11 @@ def find_speech(samples: np.ndarray) -> list[dict]:
     return get_speech_timestamps(samples, options)
 
 
-def long_pauses(samples: np.ndarray) -> int:
-    """Silences over 2 seconds between speech. Uses the sound, because Whisper's word times can hide pauses."""
+def long_pauses(samples: np.ndarray) -> list[Pause]:
+    """Silences over 2 seconds between speech, in seconds from the start of the recording. Uses the sound, because Whisper's word times can hide pauses."""
     speech = find_speech(samples)
-    gaps = (after["start"] - before["end"] for before, after in zip(speech, speech[1:]))
-    return sum(gap > LONG_PAUSE_S * SAMPLE_RATE for gap in gaps)
+    gaps = ((before["end"] / SAMPLE_RATE, after["start"] / SAMPLE_RATE) for before, after in zip(speech, speech[1:]))
+    return [Pause(start=round(start, 2), end=round(end, 2)) for start, end in gaps if end - start > LONG_PAUSE_S]
 
 
 def speech_only(samples: np.ndarray) -> np.ndarray:

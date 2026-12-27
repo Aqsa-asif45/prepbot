@@ -19,6 +19,10 @@
     "tracked_pct": 94,
     "head_stability": 0.82
   },
+  "pauses": [
+    { "start": 12.4, "end": 15.1 },
+    { "start": 31.0, "end": 33.6 }
+  ],
   "content": {
     "status": "ok",
     "on_topic": true,
