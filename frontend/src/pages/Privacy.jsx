@@ -54,6 +54,7 @@ export default function Privacy() {
       <Section title="Stays in your browser">
         <ul className="list-disc space-y-1 pl-5">
           <li>Your camera video. It is shown to you, but never recorded or uploaded.</li>
+          <li>Which questions you already had, so that you get new ones next time.</li>
           <li>Your results and the recordings you can play back. Refreshing or closing the tab clears them.</li>
         </ul>
       </Section>
@@ -73,7 +74,8 @@ export default function Privacy() {
         <ul className="list-disc space-y-1 pl-5">
           <li>
             If you choose &ldquo;My own role&rdquo;, the job title and description go to Groq, or to Google Gemini if
-            Groq is not working, to write your questions. Ready-made roles are not sent.
+            Groq is not working, to write your questions. For a ready-made role, only its name and our own questions are sent, to get
+            new questions. That happens only when AI is switched on.
           </li>
           <li>
             To score what you say, the text of your answers goes to the same companies, never your voice or video.

@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { generateRole, getPresets } from '../api/client.js'
+import { generateRole, getFreshQuestions, getPresets } from '../api/client.js'
+import { SEEN_FRESH, loadSeen, pickQuestions, saveSeen } from '../session/pickQuestions.js'
 
 const MAX_JOB_DESCRIPTION = 4000
 const MAX_TITLE = 120
-const QUESTION_COUNTS = [3, 4, 5]
+const QUESTION_COUNTS = [3, 5, 7]
 const TIME_LIMITS = [60, 90, 120]
 const CUSTOM = 'custom'
 
@@ -99,9 +100,18 @@ export default function Setup() {
       setError('Choose a role first.')
       return
     }
+    // New questions from the AI, only if the user allows AI in this session.
+    let fresh = []
+    if (role.source === 'preset' && scoreContent) {
+      setStarting(true)
+      fresh = await getFreshQuestions(role.role_id, questionCount === 7 ? 2 : 1, loadSeen(SEEN_FRESH))
+    }
+    const seen = loadSeen()
+    const questions = pickQuestions(role.questions, questionCount, { seen, fresh })
+    saveSeen(questions)
     navigate('/session', {
       state: {
-        role: { ...role, questions: role.questions.slice(0, questionCount) },
+        role: { ...role, questions },
         timeLimit,
         scoreContent,
         // The backend sends the closest preset when the AI is unavailable (FR-03).
@@ -149,7 +159,7 @@ export default function Setup() {
               <span>
                 <span className="block font-medium text-slate-900">{option.title}</span>
                 <span className="text-slate-500">
-                  {option.role_id === CUSTOM ? 'Type a title or paste a job description' : 'Ready-made questions'}
+                  {option.role_id === CUSTOM ? 'Type a title or paste a job description' : 'Different questions every time'}
                 </span>
               </span>
             </label>
@@ -212,9 +222,10 @@ export default function Setup() {
           className="mt-0.5 h-4 w-4 shrink-0 accent-indigo-600"
         />
         <span>
-          <span className="block font-medium text-slate-900">Score what I say with AI</span>
+          <span className="block font-medium text-slate-900">Use AI to score what I say</span>
           <span className="text-slate-600">
-            Sends the text of your answers to Groq or Google Gemini. Without it, you still get your voice numbers.
+            Sends the text of your answers to Groq or Google Gemini, which can also add new questions. Without it, you still
+            get your voice numbers.
           </span>
         </span>
       </label>

@@ -4,7 +4,19 @@
   "source": "preset",
   "questions": [
     {
-      "id": "q1",
+      "id": "ui-ux-design-knowledge-01",
+      "kind": "knowledge",
+      "text": "What is the difference between UI and UX?",
+      "key_points": [
+        "UI is the visual interface",
+        "UX is the whole experience",
+        "how they work together",
+        "an example"
+      ]
+    },
+    {
+      "id": "ui-ux-design-knowledge-02",
+      "kind": "knowledge",
       "text": "Walk me through your design process for a new feature.",
       "key_points": [
         "user research",
@@ -14,16 +26,8 @@
       ]
     },
     {
-      "id": "q2",
-      "text": "What is the difference between UI and UX?",
-      "key_points": [
-        "UI is the visual interface",
-        "UX is the whole experience",
-        "how they work together"
-      ]
-    },
-    {
-      "id": "q3",
+      "id": "ui-ux-design-knowledge-03",
+      "kind": "knowledge",
       "text": "How do you make a design accessible?",
       "key_points": [
         "colour contrast",
@@ -33,7 +37,195 @@
       ]
     },
     {
-      "id": "q4",
+      "id": "ui-ux-design-knowledge-04",
+      "kind": "knowledge",
+      "text": "What is a user persona, and when is it useful?",
+      "key_points": [
+        "a profile of a typical user",
+        "based on research",
+        "keeps the team focused",
+        "its limits"
+      ]
+    },
+    {
+      "id": "ui-ux-design-knowledge-05",
+      "kind": "knowledge",
+      "text": "What is the difference between a wireframe, a mockup and a prototype?",
+      "key_points": [
+        "wireframe shows structure",
+        "mockup shows visual style",
+        "prototype can be clicked",
+        "when to use each"
+      ]
+    },
+    {
+      "id": "ui-ux-design-knowledge-06",
+      "kind": "knowledge",
+      "text": "What is a design system, and why do teams use one?",
+      "key_points": [
+        "shared components and rules",
+        "consistent look",
+        "faster work",
+        "easier teamwork with developers"
+      ]
+    },
+    {
+      "id": "ui-ux-design-knowledge-07",
+      "kind": "knowledge",
+      "text": "What is visual hierarchy, and how do you create it?",
+      "key_points": [
+        "guides the eye to what matters",
+        "size and weight",
+        "colour and contrast",
+        "spacing and position"
+      ]
+    },
+    {
+      "id": "ui-ux-design-knowledge-08",
+      "kind": "knowledge",
+      "text": "Which usability principles do you use most?",
+      "key_points": [
+        "clear feedback",
+        "consistency",
+        "preventing errors",
+        "simple and familiar patterns"
+      ]
+    },
+    {
+      "id": "ui-ux-design-knowledge-09",
+      "kind": "knowledge",
+      "text": "How do you do user research with a small budget?",
+      "key_points": [
+        "a few short interviews",
+        "quick surveys",
+        "testing with five or so people",
+        "using data and reviews you already have"
+      ]
+    },
+    {
+      "id": "ui-ux-design-knowledge-10",
+      "kind": "knowledge",
+      "text": "What is information architecture?",
+      "key_points": [
+        "how content is organised",
+        "clear labels and navigation",
+        "card sorting",
+        "helps users find things"
+      ]
+    },
+    {
+      "id": "ui-ux-design-knowledge-11",
+      "kind": "knowledge",
+      "text": "How do you choose colours for an interface?",
+      "key_points": [
+        "brand and mood",
+        "enough contrast",
+        "a small palette",
+        "colour is not the only signal"
+      ]
+    },
+    {
+      "id": "ui-ux-design-knowledge-12",
+      "kind": "knowledge",
+      "text": "What is responsive design?",
+      "key_points": [
+        "layouts that adapt to screen size",
+        "flexible grids and images",
+        "start with small screens",
+        "testing on real devices"
+      ]
+    },
+    {
+      "id": "ui-ux-design-knowledge-13",
+      "kind": "knowledge",
+      "text": "What makes a form easy to fill in?",
+      "key_points": [
+        "ask only what is needed",
+        "clear labels",
+        "helpful error messages",
+        "a logical order"
+      ]
+    },
+    {
+      "id": "ui-ux-design-knowledge-14",
+      "kind": "knowledge",
+      "text": "What is the difference between qualitative and quantitative research?",
+      "key_points": [
+        "qualitative explains why",
+        "quantitative shows how many",
+        "examples of methods",
+        "using both together"
+      ]
+    },
+    {
+      "id": "ui-ux-design-knowledge-15",
+      "kind": "knowledge",
+      "text": "How do you choose fonts and text sizes?",
+      "key_points": [
+        "easy to read",
+        "a clear size scale",
+        "one or two font families",
+        "line height and length"
+      ]
+    },
+    {
+      "id": "ui-ux-design-knowledge-16",
+      "kind": "knowledge",
+      "text": "What is a user journey map?",
+      "key_points": [
+        "the steps a user takes",
+        "feelings and problems at each step",
+        "shows where to improve",
+        "based on research"
+      ]
+    },
+    {
+      "id": "ui-ux-design-knowledge-17",
+      "kind": "knowledge",
+      "text": "How do you hand over a design to developers?",
+      "key_points": [
+        "organised files",
+        "states and edge cases",
+        "sizes, colours and components",
+        "staying available for questions"
+      ]
+    },
+    {
+      "id": "ui-ux-design-knowledge-18",
+      "kind": "knowledge",
+      "text": "What is a dark pattern, and why should designers avoid it?",
+      "key_points": [
+        "a design that tricks users",
+        "an example",
+        "it harms trust",
+        "honest design is better in the long term"
+      ]
+    },
+    {
+      "id": "ui-ux-design-knowledge-19",
+      "kind": "knowledge",
+      "text": "How do you decide what goes on a mobile screen first?",
+      "key_points": [
+        "the main task of the user",
+        "the most important content",
+        "easy to reach with a thumb",
+        "remove what is not needed"
+      ]
+    },
+    {
+      "id": "ui-ux-design-knowledge-20",
+      "kind": "knowledge",
+      "text": "How do you measure whether a design is good?",
+      "key_points": [
+        "task success and time",
+        "errors",
+        "user satisfaction",
+        "numbers such as conversion or drop-off"
+      ]
+    },
+    {
+      "id": "ui-ux-design-situation-01",
+      "kind": "situation",
       "text": "How would you test whether users understand your design?",
       "key_points": [
         "realistic tasks",
@@ -43,13 +235,102 @@
       ]
     },
     {
-      "id": "q5",
-      "text": "Tell me about a time you received critical feedback on your design.",
+      "id": "ui-ux-design-situation-02",
+      "kind": "situation",
+      "text": "A developer says your design cannot be built in time. What do you do?",
       "key_points": [
-        "what the feedback was",
-        "how you responded",
-        "what you changed",
-        "the result"
+        "understand the problem",
+        "find the most important part",
+        "offer a simpler version",
+        "plan the rest for later"
+      ]
+    },
+    {
+      "id": "ui-ux-design-situation-03",
+      "kind": "situation",
+      "text": "Many users leave the sign-up page without finishing. How do you improve it?",
+      "key_points": [
+        "look at the data to see where they leave",
+        "talk to or test with users",
+        "ask for less information",
+        "test the new version"
+      ]
+    },
+    {
+      "id": "ui-ux-design-situation-04",
+      "kind": "situation",
+      "text": "A client wants a design that you think is bad for users. How do you handle it?",
+      "key_points": [
+        "ask about the goal",
+        "show evidence from users",
+        "offer an alternative",
+        "respect the final decision"
+      ]
+    },
+    {
+      "id": "ui-ux-design-situation-05",
+      "kind": "situation",
+      "text": "You have to design for users who are very different from you. How do you start?",
+      "key_points": [
+        "talk to them",
+        "watch how they work now",
+        "do not assume",
+        "test early with them"
+      ]
+    },
+    {
+      "id": "ui-ux-design-situation-06",
+      "kind": "situation",
+      "text": "How would you redesign an app that you use every day?",
+      "key_points": [
+        "choose one real problem",
+        "who has the problem",
+        "a simple idea to solve it",
+        "how to test it"
+      ]
+    },
+    {
+      "id": "ui-ux-design-situation-07",
+      "kind": "situation",
+      "text": "Two people in the team want different designs. How do you decide?",
+      "key_points": [
+        "go back to the user goal",
+        "compare the pros and cons",
+        "test both quickly",
+        "decide with evidence"
+      ]
+    },
+    {
+      "id": "ui-ux-design-situation-08",
+      "kind": "situation",
+      "text": "You have only one day to design a new screen. What do you do?",
+      "key_points": [
+        "make the goal clear",
+        "use existing components",
+        "sketch before details",
+        "get quick feedback"
+      ]
+    },
+    {
+      "id": "ui-ux-design-situation-09",
+      "kind": "situation",
+      "text": "Users say that they cannot find an important button. What are your next steps?",
+      "key_points": [
+        "watch where they look",
+        "check size, contrast and position",
+        "check the label",
+        "test a change"
+      ]
+    },
+    {
+      "id": "ui-ux-design-situation-10",
+      "kind": "situation",
+      "text": "You join a project in the middle, and the design is inconsistent. What do you do first?",
+      "key_points": [
+        "make a list of the differences",
+        "agree on what matters most",
+        "define shared components",
+        "fix it step by step"
       ]
     }
   ],

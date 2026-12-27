@@ -1,0 +1,351 @@
+{
+  "role_id": "preset-data-analyst",
+  "title": "Data Analyst",
+  "source": "preset",
+  "questions": [
+    {
+      "id": "data-analyst-knowledge-01",
+      "kind": "knowledge",
+      "text": "What steps do you follow when you start a new data analysis?",
+      "key_points": [
+        "understand the question",
+        "collect and clean the data",
+        "explore and analyse",
+        "share the result"
+      ]
+    },
+    {
+      "id": "data-analyst-knowledge-02",
+      "kind": "knowledge",
+      "text": "How do you handle missing values in a dataset?",
+      "key_points": [
+        "find out why they are missing",
+        "remove rows when it is safe",
+        "fill them with a sensible value",
+        "say what you did"
+      ]
+    },
+    {
+      "id": "data-analyst-knowledge-03",
+      "kind": "knowledge",
+      "text": "What is the difference between the mean and the median, and when do you use each?",
+      "key_points": [
+        "mean is the average",
+        "median is the middle value",
+        "median is better with outliers",
+        "an example such as income"
+      ]
+    },
+    {
+      "id": "data-analyst-knowledge-04",
+      "kind": "knowledge",
+      "text": "What is the difference between an inner join and a left join in SQL?",
+      "key_points": [
+        "inner join keeps only matching rows",
+        "left join keeps all rows of the left table",
+        "missing matches become null",
+        "an example"
+      ]
+    },
+    {
+      "id": "data-analyst-knowledge-05",
+      "kind": "knowledge",
+      "text": "What is the difference between WHERE and HAVING in SQL?",
+      "key_points": [
+        "WHERE filters rows before grouping",
+        "HAVING filters groups",
+        "HAVING works with aggregates",
+        "an example"
+      ]
+    },
+    {
+      "id": "data-analyst-knowledge-06",
+      "kind": "knowledge",
+      "text": "What does it mean that correlation is not causation?",
+      "key_points": [
+        "two things can move together",
+        "a third factor can cause both",
+        "it may be chance",
+        "an experiment is needed to show cause"
+      ]
+    },
+    {
+      "id": "data-analyst-knowledge-07",
+      "kind": "knowledge",
+      "text": "How do you find outliers, and what do you do with them?",
+      "key_points": [
+        "plots or simple statistics",
+        "check if it is an error",
+        "keep real values",
+        "explain the decision"
+      ]
+    },
+    {
+      "id": "data-analyst-knowledge-08",
+      "kind": "knowledge",
+      "text": "What is an A/B test?",
+      "key_points": [
+        "two versions shown to random groups",
+        "one clear metric",
+        "enough users",
+        "check if the difference is significant"
+      ]
+    },
+    {
+      "id": "data-analyst-knowledge-09",
+      "kind": "knowledge",
+      "text": "What does a p-value tell you?",
+      "key_points": [
+        "how surprising the data is if there is no real effect",
+        "a small value is evidence against no effect",
+        "it is not the chance of being right",
+        "the size of the effect also matters"
+      ]
+    },
+    {
+      "id": "data-analyst-knowledge-10",
+      "kind": "knowledge",
+      "text": "How do you choose the right chart for your data?",
+      "key_points": [
+        "bars to compare",
+        "lines for change over time",
+        "scatter plots for relationships",
+        "keep it simple for the audience"
+      ]
+    },
+    {
+      "id": "data-analyst-knowledge-11",
+      "kind": "knowledge",
+      "text": "What makes a good dashboard?",
+      "key_points": [
+        "answers clear questions",
+        "shows a few key numbers",
+        "simple layout",
+        "up-to-date data"
+      ]
+    },
+    {
+      "id": "data-analyst-knowledge-12",
+      "kind": "knowledge",
+      "text": "What is the difference between a primary key and a foreign key?",
+      "key_points": [
+        "a primary key identifies each row",
+        "it is unique",
+        "a foreign key points to another table",
+        "together they link tables"
+      ]
+    },
+    {
+      "id": "data-analyst-knowledge-13",
+      "kind": "knowledge",
+      "text": "What is data normalisation in a database?",
+      "key_points": [
+        "splits data into related tables",
+        "less repeated data",
+        "fewer update errors",
+        "may need more joins"
+      ]
+    },
+    {
+      "id": "data-analyst-knowledge-14",
+      "kind": "knowledge",
+      "text": "When would you use Excel, and when SQL or Python?",
+      "key_points": [
+        "Excel for small quick work",
+        "SQL for data in databases",
+        "Python for large or repeated analysis",
+        "ease of repeating the work"
+      ]
+    },
+    {
+      "id": "data-analyst-knowledge-15",
+      "kind": "knowledge",
+      "text": "What is the difference between structured and unstructured data?",
+      "key_points": [
+        "structured data fits rows and columns",
+        "unstructured data is text, images or audio",
+        "examples of both",
+        "unstructured data needs more processing"
+      ]
+    },
+    {
+      "id": "data-analyst-knowledge-16",
+      "kind": "knowledge",
+      "text": "What is a KPI, and what makes a good one?",
+      "key_points": [
+        "a key number that shows progress",
+        "linked to a goal",
+        "measurable",
+        "clear and easy to act on"
+      ]
+    },
+    {
+      "id": "data-analyst-knowledge-17",
+      "kind": "knowledge",
+      "text": "What is standard deviation, in simple words?",
+      "key_points": [
+        "how spread out values are",
+        "small means close to the average",
+        "large means far from it",
+        "an example"
+      ]
+    },
+    {
+      "id": "data-analyst-knowledge-18",
+      "kind": "knowledge",
+      "text": "What is a window function in SQL, and when is it useful?",
+      "key_points": [
+        "calculates over related rows",
+        "keeps every row",
+        "ranking or running totals",
+        "how it differs from GROUP BY"
+      ]
+    },
+    {
+      "id": "data-analyst-knowledge-19",
+      "kind": "knowledge",
+      "text": "How do you check that your data is correct?",
+      "key_points": [
+        "compare totals with another source",
+        "look for duplicates and missing values",
+        "check ranges and types",
+        "ask people who know the data"
+      ]
+    },
+    {
+      "id": "data-analyst-knowledge-20",
+      "kind": "knowledge",
+      "text": "What is the difference between regression and classification?",
+      "key_points": [
+        "regression predicts a number",
+        "classification predicts a category",
+        "an example of each",
+        "different ways to measure quality"
+      ]
+    },
+    {
+      "id": "data-analyst-situation-01",
+      "kind": "situation",
+      "text": "Sales dropped by 20 percent last month. How would you investigate?",
+      "key_points": [
+        "check that the data is right",
+        "split by product, region or customer",
+        "compare with earlier periods",
+        "look for outside causes"
+      ]
+    },
+    {
+      "id": "data-analyst-situation-02",
+      "kind": "situation",
+      "text": "Two reports show different numbers for the same metric. What do you do?",
+      "key_points": [
+        "compare the definitions",
+        "check the date range and filters",
+        "trace the source",
+        "agree on one definition"
+      ]
+    },
+    {
+      "id": "data-analyst-situation-03",
+      "kind": "situation",
+      "text": "A manager wants a result today, but the data is messy. How do you respond?",
+      "key_points": [
+        "ask what decision it is for",
+        "clean the most important part",
+        "share a first result with its limits",
+        "plan a complete version"
+      ]
+    },
+    {
+      "id": "data-analyst-situation-04",
+      "kind": "situation",
+      "text": "How would you explain a complex analysis to someone with no technical background?",
+      "key_points": [
+        "start with the main message",
+        "use simple words",
+        "use one clear chart",
+        "say what to do next"
+      ]
+    },
+    {
+      "id": "data-analyst-situation-05",
+      "kind": "situation",
+      "text": "Your analysis shows the opposite of what your manager expected. What do you do?",
+      "key_points": [
+        "check your work again",
+        "show the evidence calmly",
+        "be open about limits",
+        "suggest a next step"
+      ]
+    },
+    {
+      "id": "data-analyst-situation-06",
+      "kind": "situation",
+      "text": "You find a mistake in a report that you already sent. What do you do?",
+      "key_points": [
+        "tell people quickly",
+        "send the corrected version",
+        "explain what changed",
+        "add a check for next time"
+      ]
+    },
+    {
+      "id": "data-analyst-situation-07",
+      "kind": "situation",
+      "text": "How would you measure whether a new app feature is successful?",
+      "key_points": [
+        "define the goal",
+        "choose one or two metrics",
+        "compare before and after or run a test",
+        "look at different user groups"
+      ]
+    },
+    {
+      "id": "data-analyst-situation-08",
+      "kind": "situation",
+      "text": "A dataset has thousands of duplicate customers. How do you clean it?",
+      "key_points": [
+        "decide what makes a duplicate",
+        "match on email, phone or name",
+        "keep a backup",
+        "check a sample by hand"
+      ]
+    },
+    {
+      "id": "data-analyst-situation-09",
+      "kind": "situation",
+      "text": "You are asked to use personal customer data for an analysis. What do you consider?",
+      "key_points": [
+        "permission and privacy rules",
+        "use only what is needed",
+        "remove names where possible",
+        "store it safely"
+      ]
+    },
+    {
+      "id": "data-analyst-situation-10",
+      "kind": "situation",
+      "text": "A dashboard you built is not used by anyone. What do you do?",
+      "key_points": [
+        "ask users why",
+        "find out what they need",
+        "make it simpler",
+        "show how it helps a decision"
+      ]
+    }
+  ],
+  "rubric": [
+    {
+      "criterion": "accuracy",
+      "description": "Concepts and terms are used correctly"
+    },
+    {
+      "criterion": "clarity",
+      "description": "Answer is structured and easy to follow"
+    },
+    {
+      "criterion": "completeness",
+      "description": "Covers the question's key points"
+    }
+  ]
+}

@@ -1,0 +1,351 @@
+{
+  "role_id": "preset-project-management",
+  "title": "Project Management",
+  "source": "preset",
+  "questions": [
+    {
+      "id": "project-management-knowledge-01",
+      "kind": "knowledge",
+      "text": "What are the main phases of a project?",
+      "key_points": [
+        "starting",
+        "planning",
+        "doing and tracking",
+        "closing and learning"
+      ]
+    },
+    {
+      "id": "project-management-knowledge-02",
+      "kind": "knowledge",
+      "text": "What is the difference between Agile and Waterfall?",
+      "key_points": [
+        "Waterfall plans everything first",
+        "Agile works in short cycles",
+        "Agile handles change better",
+        "when to use each"
+      ]
+    },
+    {
+      "id": "project-management-knowledge-03",
+      "kind": "knowledge",
+      "text": "What is the project triangle of scope, time and cost?",
+      "key_points": [
+        "three limits of a project",
+        "changing one affects the others",
+        "quality is affected",
+        "how to balance them"
+      ]
+    },
+    {
+      "id": "project-management-knowledge-04",
+      "kind": "knowledge",
+      "text": "What is scope creep, and how do you prevent it?",
+      "key_points": [
+        "extra work added without control",
+        "a clear scope at the start",
+        "a change process",
+        "saying what it costs"
+      ]
+    },
+    {
+      "id": "project-management-knowledge-05",
+      "kind": "knowledge",
+      "text": "What is a critical path?",
+      "key_points": [
+        "the longest chain of dependent tasks",
+        "decides the shortest project time",
+        "a delay there delays the project",
+        "focus attention on it"
+      ]
+    },
+    {
+      "id": "project-management-knowledge-06",
+      "kind": "knowledge",
+      "text": "What happens in a daily stand-up meeting?",
+      "key_points": [
+        "a short meeting",
+        "progress since yesterday",
+        "plan for today",
+        "problems that block work"
+      ]
+    },
+    {
+      "id": "project-management-knowledge-07",
+      "kind": "knowledge",
+      "text": "What is a risk register?",
+      "key_points": [
+        "a list of possible risks",
+        "how likely and how serious",
+        "a plan for each",
+        "an owner, and regular updates"
+      ]
+    },
+    {
+      "id": "project-management-knowledge-08",
+      "kind": "knowledge",
+      "text": "What is the role of a Scrum Master?",
+      "key_points": [
+        "supports the team",
+        "removes obstacles",
+        "protects the Scrum process",
+        "is not a boss who gives out tasks"
+      ]
+    },
+    {
+      "id": "project-management-knowledge-09",
+      "kind": "knowledge",
+      "text": "What is a sprint?",
+      "key_points": [
+        "a short fixed period of work",
+        "a clear goal",
+        "ends with something usable",
+        "review and planning"
+      ]
+    },
+    {
+      "id": "project-management-knowledge-10",
+      "kind": "knowledge",
+      "text": "How do you estimate how long a task will take?",
+      "key_points": [
+        "break it into small parts",
+        "ask the people who do it",
+        "use past experience",
+        "add time for risks"
+      ]
+    },
+    {
+      "id": "project-management-knowledge-11",
+      "kind": "knowledge",
+      "text": "What is a stakeholder analysis?",
+      "key_points": [
+        "who is affected",
+        "their interest and influence",
+        "how to communicate with each",
+        "update it during the project"
+      ]
+    },
+    {
+      "id": "project-management-knowledge-12",
+      "kind": "knowledge",
+      "text": "What is a milestone?",
+      "key_points": [
+        "an important point in the project",
+        "has a date",
+        "shows progress",
+        "an example"
+      ]
+    },
+    {
+      "id": "project-management-knowledge-13",
+      "kind": "knowledge",
+      "text": "What is the difference between a risk and an issue?",
+      "key_points": [
+        "a risk may happen",
+        "an issue has happened",
+        "risks need a plan",
+        "issues need action now"
+      ]
+    },
+    {
+      "id": "project-management-knowledge-14",
+      "kind": "knowledge",
+      "text": "What should a project charter contain?",
+      "key_points": [
+        "goal and reason",
+        "scope",
+        "people and responsibilities",
+        "main dates and budget"
+      ]
+    },
+    {
+      "id": "project-management-knowledge-15",
+      "kind": "knowledge",
+      "text": "What is a Gantt chart good for?",
+      "key_points": [
+        "tasks shown over time",
+        "dependencies",
+        "easy to see delays",
+        "less useful when plans change often"
+      ]
+    },
+    {
+      "id": "project-management-knowledge-16",
+      "kind": "knowledge",
+      "text": "How do you know whether a project was successful?",
+      "key_points": [
+        "goals were reached",
+        "on time and in budget",
+        "quality and happy users",
+        "lessons learned"
+      ]
+    },
+    {
+      "id": "project-management-knowledge-17",
+      "kind": "knowledge",
+      "text": "What is a retrospective?",
+      "key_points": [
+        "the team looks back",
+        "what went well",
+        "what to improve",
+        "one or two clear actions"
+      ]
+    },
+    {
+      "id": "project-management-knowledge-18",
+      "kind": "knowledge",
+      "text": "What is a product backlog?",
+      "key_points": [
+        "an ordered list of work",
+        "the most valuable first",
+        "managed by the product owner",
+        "changes over time"
+      ]
+    },
+    {
+      "id": "project-management-knowledge-19",
+      "kind": "knowledge",
+      "text": "Which tools do you use to manage projects, and why?",
+      "key_points": [
+        "an example such as Jira or Trello",
+        "seeing tasks and status",
+        "sharing with the team",
+        "the tool does not replace talking"
+      ]
+    },
+    {
+      "id": "project-management-knowledge-20",
+      "kind": "knowledge",
+      "text": "What is change management in a project?",
+      "key_points": [
+        "a clear way to handle requests",
+        "check the effect on time and cost",
+        "approval by the right person",
+        "tell the team"
+      ]
+    },
+    {
+      "id": "project-management-situation-01",
+      "kind": "situation",
+      "text": "Your project is two weeks behind. What do you do?",
+      "key_points": [
+        "find the cause",
+        "check the critical path",
+        "reduce scope or add help",
+        "tell stakeholders early"
+      ]
+    },
+    {
+      "id": "project-management-situation-02",
+      "kind": "situation",
+      "text": "A team member often misses deadlines. How do you handle it?",
+      "key_points": [
+        "talk in private",
+        "find the reason",
+        "offer help and agree on clear goals",
+        "follow up"
+      ]
+    },
+    {
+      "id": "project-management-situation-03",
+      "kind": "situation",
+      "text": "A client asks for a big change in the middle of the project. How do you respond?",
+      "key_points": [
+        "understand why",
+        "check the effect on time and cost",
+        "offer options",
+        "get approval in writing"
+      ]
+    },
+    {
+      "id": "project-management-situation-04",
+      "kind": "situation",
+      "text": "Two important stakeholders want opposite things. What do you do?",
+      "key_points": [
+        "understand both needs",
+        "go back to the project goal",
+        "show the options and effects",
+        "get a decision"
+      ]
+    },
+    {
+      "id": "project-management-situation-05",
+      "kind": "situation",
+      "text": "Half of your team is ill in a critical week. How do you react?",
+      "key_points": [
+        "check the most important tasks",
+        "move work or dates",
+        "tell stakeholders",
+        "do not overload the others"
+      ]
+    },
+    {
+      "id": "project-management-situation-06",
+      "kind": "situation",
+      "text": "Your budget is cut by a quarter. What happens next?",
+      "key_points": [
+        "review the scope",
+        "protect what gives most value",
+        "agree on a new plan",
+        "explain what will be missing"
+      ]
+    },
+    {
+      "id": "project-management-situation-07",
+      "kind": "situation",
+      "text": "How do you lead a team whose members work in different countries?",
+      "key_points": [
+        "clear written communication",
+        "meeting times that are fair",
+        "clear responsibilities",
+        "building trust"
+      ]
+    },
+    {
+      "id": "project-management-situation-08",
+      "kind": "situation",
+      "text": "You take over a project that is failing. What are your first steps?",
+      "key_points": [
+        "listen to the team and client",
+        "find the real status",
+        "choose the biggest problems",
+        "make a realistic new plan"
+      ]
+    },
+    {
+      "id": "project-management-situation-09",
+      "kind": "situation",
+      "text": "A team member has a conflict with another one, and the work suffers. What do you do?",
+      "key_points": [
+        "talk to each person",
+        "bring them together",
+        "focus on the work",
+        "agree on next steps and follow up"
+      ]
+    },
+    {
+      "id": "project-management-situation-10",
+      "kind": "situation",
+      "text": "Your manager gives you a deadline that you think is impossible. What do you say?",
+      "key_points": [
+        "show the facts and estimate",
+        "explain the risks",
+        "offer options",
+        "agree on priorities"
+      ]
+    }
+  ],
+  "rubric": [
+    {
+      "criterion": "accuracy",
+      "description": "Concepts and terms are used correctly"
+    },
+    {
+      "criterion": "clarity",
+      "description": "Answer is structured and easy to follow"
+    },
+    {
+      "criterion": "completeness",
+      "description": "Covers the question's key points"
+    }
+  ]
+}

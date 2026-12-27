@@ -1,0 +1,351 @@
+{
+  "role_id": "preset-sales",
+  "title": "Sales",
+  "source": "preset",
+  "questions": [
+    {
+      "id": "sales-knowledge-01",
+      "kind": "knowledge",
+      "text": "What are the steps of a sales process?",
+      "key_points": [
+        "finding customers",
+        "understanding their needs",
+        "presenting and handling objections",
+        "closing and follow-up"
+      ]
+    },
+    {
+      "id": "sales-knowledge-02",
+      "kind": "knowledge",
+      "text": "What is the difference between a feature and a benefit?",
+      "key_points": [
+        "a feature is what it has",
+        "a benefit is how it helps",
+        "customers buy benefits",
+        "an example"
+      ]
+    },
+    {
+      "id": "sales-knowledge-03",
+      "kind": "knowledge",
+      "text": "How do you prepare for a first meeting with a customer?",
+      "key_points": [
+        "research the company",
+        "know their possible needs",
+        "prepare questions",
+        "set a goal for the meeting"
+      ]
+    },
+    {
+      "id": "sales-knowledge-04",
+      "kind": "knowledge",
+      "text": "What is a qualified lead?",
+      "key_points": [
+        "has a need",
+        "has a budget",
+        "can make the decision",
+        "the right time to buy"
+      ]
+    },
+    {
+      "id": "sales-knowledge-05",
+      "kind": "knowledge",
+      "text": "What is cold calling, and how do you make it work?",
+      "key_points": [
+        "contacting people who do not know you",
+        "research first",
+        "a short clear opening",
+        "aim for the next step"
+      ]
+    },
+    {
+      "id": "sales-knowledge-06",
+      "kind": "knowledge",
+      "text": "What is the difference between upselling and cross-selling?",
+      "key_points": [
+        "upselling offers a better version",
+        "cross-selling offers related products",
+        "an example",
+        "it must help the customer"
+      ]
+    },
+    {
+      "id": "sales-knowledge-07",
+      "kind": "knowledge",
+      "text": "What is consultative selling?",
+      "key_points": [
+        "asking and listening first",
+        "understanding the problem",
+        "offering a fitting solution",
+        "long-term trust"
+      ]
+    },
+    {
+      "id": "sales-knowledge-08",
+      "kind": "knowledge",
+      "text": "Which sales numbers do you watch most closely?",
+      "key_points": [
+        "conversion rate",
+        "number of new leads",
+        "average deal size",
+        "reaching the target"
+      ]
+    },
+    {
+      "id": "sales-knowledge-09",
+      "kind": "knowledge",
+      "text": "What is a CRM system, and how do you use it?",
+      "key_points": [
+        "keeps customer information",
+        "tracks deals and next steps",
+        "reminds you to follow up",
+        "the data must be up to date"
+      ]
+    },
+    {
+      "id": "sales-knowledge-10",
+      "kind": "knowledge",
+      "text": "How do you ask for the sale?",
+      "key_points": [
+        "notice buying signals",
+        "summarise the benefits",
+        "ask directly and politely",
+        "agree on the next step"
+      ]
+    },
+    {
+      "id": "sales-knowledge-11",
+      "kind": "knowledge",
+      "text": "What is a sales pipeline?",
+      "key_points": [
+        "all open deals by stage",
+        "shows future income",
+        "shows where deals stop",
+        "needs regular updates"
+      ]
+    },
+    {
+      "id": "sales-knowledge-12",
+      "kind": "knowledge",
+      "text": "Why is follow-up important in sales?",
+      "key_points": [
+        "most customers do not buy at once",
+        "shows you care",
+        "add something useful each time",
+        "not too pushy"
+      ]
+    },
+    {
+      "id": "sales-knowledge-13",
+      "kind": "knowledge",
+      "text": "What makes a good sales presentation?",
+      "key_points": [
+        "about the customer, not only the product",
+        "clear benefits",
+        "proof or an example",
+        "time for questions"
+      ]
+    },
+    {
+      "id": "sales-knowledge-14",
+      "kind": "knowledge",
+      "text": "How do you build trust with a customer?",
+      "key_points": [
+        "listen",
+        "be honest about limits",
+        "keep promises",
+        "stay in contact after the sale"
+      ]
+    },
+    {
+      "id": "sales-knowledge-15",
+      "kind": "knowledge",
+      "text": "What open questions would you ask a new customer?",
+      "key_points": [
+        "about their goals",
+        "about their problems",
+        "about what they use now",
+        "about how they decide"
+      ]
+    },
+    {
+      "id": "sales-knowledge-16",
+      "kind": "knowledge",
+      "text": "How do you set sales goals for yourself?",
+      "key_points": [
+        "specific and measurable",
+        "break them into weekly activity",
+        "track progress",
+        "adjust when needed"
+      ]
+    },
+    {
+      "id": "sales-knowledge-17",
+      "kind": "knowledge",
+      "text": "What is the difference between inside sales and field sales?",
+      "key_points": [
+        "inside sales by phone or online",
+        "field sales in person",
+        "different cost and speed",
+        "when each works better"
+      ]
+    },
+    {
+      "id": "sales-knowledge-18",
+      "kind": "knowledge",
+      "text": "How do you negotiate without only lowering the price?",
+      "key_points": [
+        "understand what matters to them",
+        "show the value",
+        "trade, such as longer contract for a discount",
+        "know your limit"
+      ]
+    },
+    {
+      "id": "sales-knowledge-19",
+      "kind": "knowledge",
+      "text": "What is customer retention?",
+      "key_points": [
+        "keeping existing customers",
+        "cheaper than finding new ones",
+        "good service and contact",
+        "more sales over time"
+      ]
+    },
+    {
+      "id": "sales-knowledge-20",
+      "kind": "knowledge",
+      "text": "How do you learn about a new product quickly?",
+      "key_points": [
+        "use it yourself",
+        "read and ask experts",
+        "learn the main benefits and problems",
+        "practise explaining it"
+      ]
+    },
+    {
+      "id": "sales-situation-01",
+      "kind": "situation",
+      "text": "Sell me this pen.",
+      "key_points": [
+        "ask about my needs first",
+        "link the pen to the need",
+        "show a benefit",
+        "ask for the sale"
+      ]
+    },
+    {
+      "id": "sales-situation-02",
+      "kind": "situation",
+      "text": "A customer says, \"Your product is too expensive.\" What do you answer?",
+      "key_points": [
+        "ask compared with what",
+        "show the value",
+        "offer options",
+        "do not cut the price at once"
+      ]
+    },
+    {
+      "id": "sales-situation-03",
+      "kind": "situation",
+      "text": "A customer is happy with your competitor. How do you continue?",
+      "key_points": [
+        "respect their choice",
+        "ask what could be better",
+        "show one clear difference",
+        "stay in contact"
+      ]
+    },
+    {
+      "id": "sales-situation-04",
+      "kind": "situation",
+      "text": "You have not reached your target, and the month ends in a week. What do you do?",
+      "key_points": [
+        "look at the pipeline",
+        "focus on deals that are close",
+        "contact earlier customers",
+        "do not pressure people"
+      ]
+    },
+    {
+      "id": "sales-situation-05",
+      "kind": "situation",
+      "text": "A big customer wants to cancel the contract. How do you react?",
+      "key_points": [
+        "listen and find the reason",
+        "act fast",
+        "offer a solution",
+        "learn from it even if they leave"
+      ]
+    },
+    {
+      "id": "sales-situation-06",
+      "kind": "situation",
+      "text": "A colleague promised a customer something that is not possible. What do you do?",
+      "key_points": [
+        "check the facts",
+        "be honest with the customer",
+        "offer an alternative",
+        "talk to the colleague privately"
+      ]
+    },
+    {
+      "id": "sales-situation-07",
+      "kind": "situation",
+      "text": "A customer does not reply to your messages anymore. What now?",
+      "key_points": [
+        "wait and choose another channel",
+        "add something useful",
+        "ask if it is still a topic",
+        "move on politely"
+      ]
+    },
+    {
+      "id": "sales-situation-08",
+      "kind": "situation",
+      "text": "You have one hundred leads and time for only twenty calls. How do you choose?",
+      "key_points": [
+        "check need and budget",
+        "size of the possible deal",
+        "signs of interest",
+        "order them and start at the top"
+      ]
+    },
+    {
+      "id": "sales-situation-09",
+      "kind": "situation",
+      "text": "A customer asks for a feature your product does not have. What do you say?",
+      "key_points": [
+        "be honest",
+        "ask why they need it",
+        "offer another way",
+        "pass it to the product team"
+      ]
+    },
+    {
+      "id": "sales-situation-10",
+      "kind": "situation",
+      "text": "You notice that a product is wrong for the customer. Do you still sell it?",
+      "key_points": [
+        "no, be honest",
+        "explain why",
+        "suggest something better",
+        "trust brings later sales"
+      ]
+    }
+  ],
+  "rubric": [
+    {
+      "criterion": "accuracy",
+      "description": "Concepts and terms are used correctly"
+    },
+    {
+      "criterion": "clarity",
+      "description": "Answer is structured and easy to follow"
+    },
+    {
+      "criterion": "completeness",
+      "description": "Covers the question's key points"
+    }
+  ]
+}

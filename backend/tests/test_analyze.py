@@ -25,6 +25,7 @@ def fakes(ai, monkeypatch):
 
 
 ROLE = load_presets()[0].model_dump_json()
+QUESTION_ID = load_presets()[0].questions[0].id
 RATE = 16000
 
 
@@ -56,14 +57,14 @@ def fake_transcript(monkeypatch, heard):
 
 
 def post(audio=None, **fields):
-    data = {"question_id": "q1", "role": ROLE, **fields}
+    data = {"question_id": QUESTION_ID, "role": ROLE, **fields}
     return client.post("/api/analyze", data=data, files={"audio": ("answer.webm", audio or wav(tone(150, 200)))})
 
 
 def test_full_answer(monkeypatch):
     fake_transcript(monkeypatch, words("Um", "a", "process", "has", "uh", "memory"))
     body = post().json()
-    assert body["question_id"] == "q1"
+    assert body["question_id"] == QUESTION_ID
     assert body["delivery"]["filler_count"] == 2
     assert body["delivery"]["fillers_per_min"] == 40  # 2 fillers in 3 seconds
     assert body["delivery"]["wpm"] == 80  # 4 real words in 3 seconds

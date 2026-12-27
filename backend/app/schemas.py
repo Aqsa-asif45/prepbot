@@ -5,7 +5,7 @@ any change needs agreement from the whole team, and the frontend mock JSON in
 frontend/src/api/mock/ must be updated to match (tests/test_contracts.py checks this).
 """
 
-from typing import Literal, Optional
+from typing import Annotated, Literal, Optional
 
 from pydantic import BaseModel, Field
 
@@ -16,6 +16,8 @@ class Question(BaseModel):
     id: str
     text: str
     key_points: list[str] = []
+    # Where it fits in an interview. The Setup page mixes the kinds.
+    kind: Literal["opening", "knowledge", "situation", "behaviour"] = "knowledge"
 
 
 class RubricCriterion(BaseModel):
@@ -34,6 +36,12 @@ class RoleConfig(BaseModel):
 class GenerateRoleRequest(BaseModel):
     title: str = Field(min_length=1, max_length=120)
     job_description: Optional[str] = Field(default=None, max_length=4000)
+
+
+class FreshQuestionsRequest(BaseModel):
+    count: int = Field(default=1, ge=1, le=2)
+    # New questions this user already had, so the AI does not write them again.
+    avoid: list[Annotated[str, Field(max_length=400)]] = Field(default=[], max_length=30)
 
 
 # ---------- Vision payload (browser -> backend) ----------

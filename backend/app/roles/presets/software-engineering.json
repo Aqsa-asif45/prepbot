@@ -4,51 +4,333 @@
   "source": "preset",
   "questions": [
     {
-      "id": "q1",
-      "text": "Explain the difference between a process and a thread.",
+      "id": "software-engineering-knowledge-01",
+      "kind": "knowledge",
+      "text": "What is the difference between a process and a thread?",
       "key_points": [
-        "memory isolation",
-        "shared address space",
-        "context switching cost"
+        "a process has its own memory",
+        "threads share memory in one process",
+        "threads are lighter",
+        "shared data needs protection"
       ]
     },
     {
-      "id": "q2",
-      "text": "How would you find the cause of a web page that loads slowly?",
-      "key_points": [
-        "measure before changing anything",
-        "check frontend, network and backend",
-        "fix the biggest delay first",
-        "measure again"
-      ]
-    },
-    {
-      "id": "q3",
+      "id": "software-engineering-knowledge-02",
+      "kind": "knowledge",
       "text": "When would you use a hash map instead of an array?",
       "key_points": [
-        "lookup by key",
-        "average constant-time lookup",
-        "extra memory or no index order"
+        "fast lookup by key",
+        "arrays use an index and keep order",
+        "hash maps use more memory",
+        "an example"
       ]
     },
     {
-      "id": "q4",
+      "id": "software-engineering-knowledge-03",
+      "kind": "knowledge",
       "text": "What happens between typing a web address and seeing the page?",
       "key_points": [
-        "DNS lookup",
-        "connection to the server",
-        "HTTP request and response",
-        "browser rendering"
+        "DNS finds the server",
+        "a connection and an HTTP request",
+        "the server sends a response",
+        "the browser renders the page"
       ]
     },
     {
-      "id": "q5",
-      "text": "Tell me about a difficult bug you fixed.",
+      "id": "software-engineering-knowledge-04",
+      "kind": "knowledge",
+      "text": "What are the main ideas of object-oriented programming?",
       "key_points": [
-        "what the problem was",
-        "how you found the cause",
-        "the fix",
-        "what you learned"
+        "encapsulation",
+        "inheritance",
+        "polymorphism",
+        "abstraction"
+      ]
+    },
+    {
+      "id": "software-engineering-knowledge-05",
+      "kind": "knowledge",
+      "text": "What is the difference between SQL and NoSQL databases?",
+      "key_points": [
+        "tables with a fixed structure",
+        "flexible documents or key-value data",
+        "relations and transactions",
+        "when to choose each"
+      ]
+    },
+    {
+      "id": "software-engineering-knowledge-06",
+      "kind": "knowledge",
+      "text": "How does a database index work, and what does it cost?",
+      "key_points": [
+        "finds rows without reading the whole table",
+        "faster reads",
+        "slower writes",
+        "extra storage"
+      ]
+    },
+    {
+      "id": "software-engineering-knowledge-07",
+      "kind": "knowledge",
+      "text": "What makes an API a good REST API?",
+      "key_points": [
+        "resources with clear URLs",
+        "correct HTTP methods",
+        "status codes",
+        "no session state on the server"
+      ]
+    },
+    {
+      "id": "software-engineering-knowledge-08",
+      "kind": "knowledge",
+      "text": "What is the difference between unit tests and integration tests?",
+      "key_points": [
+        "unit tests check one small part",
+        "integration tests check parts together",
+        "unit tests are faster",
+        "why both are needed"
+      ]
+    },
+    {
+      "id": "software-engineering-knowledge-09",
+      "kind": "knowledge",
+      "text": "How do you use Git when you work in a team?",
+      "key_points": [
+        "branches",
+        "small clear commits",
+        "pull requests and review",
+        "solving merge conflicts"
+      ]
+    },
+    {
+      "id": "software-engineering-knowledge-10",
+      "kind": "knowledge",
+      "text": "What does the time complexity of an algorithm tell you?",
+      "key_points": [
+        "how the work grows with input size",
+        "big O notation",
+        "an example such as linear or logarithmic",
+        "choosing between solutions"
+      ]
+    },
+    {
+      "id": "software-engineering-knowledge-11",
+      "kind": "knowledge",
+      "text": "What is recursion, and when would you avoid it?",
+      "key_points": [
+        "a function that calls itself",
+        "a base case that stops it",
+        "deep recursion can overflow the stack",
+        "a loop as an alternative"
+      ]
+    },
+    {
+      "id": "software-engineering-knowledge-12",
+      "kind": "knowledge",
+      "text": "What is a race condition, and how do you prevent it?",
+      "key_points": [
+        "the result depends on timing",
+        "two threads change shared data",
+        "locks or atomic operations",
+        "avoiding shared state"
+      ]
+    },
+    {
+      "id": "software-engineering-knowledge-13",
+      "kind": "knowledge",
+      "text": "How do you keep passwords safe in an application?",
+      "key_points": [
+        "never store plain text",
+        "a slow hash such as bcrypt",
+        "a salt for each password",
+        "HTTPS"
+      ]
+    },
+    {
+      "id": "software-engineering-knowledge-14",
+      "kind": "knowledge",
+      "text": "What is the difference between authentication and authorisation?",
+      "key_points": [
+        "authentication checks who you are",
+        "authorisation checks what you may do",
+        "authentication comes first",
+        "an example"
+      ]
+    },
+    {
+      "id": "software-engineering-knowledge-15",
+      "kind": "knowledge",
+      "text": "What is dependency injection, and why is it useful?",
+      "key_points": [
+        "dependencies are passed in from outside",
+        "loose coupling",
+        "easier testing",
+        "easier to swap parts"
+      ]
+    },
+    {
+      "id": "software-engineering-knowledge-16",
+      "kind": "knowledge",
+      "text": "How does caching make an application faster?",
+      "key_points": [
+        "keeps results that are used often",
+        "fewer slow calls",
+        "old data must be cleared or expire",
+        "where to cache, such as browser or server"
+      ]
+    },
+    {
+      "id": "software-engineering-knowledge-17",
+      "kind": "knowledge",
+      "text": "What is the difference between a stack and a queue?",
+      "key_points": [
+        "a stack is last in, first out",
+        "a queue is first in, first out",
+        "an example of a stack",
+        "an example of a queue"
+      ]
+    },
+    {
+      "id": "software-engineering-knowledge-18",
+      "kind": "knowledge",
+      "text": "What is continuous integration, and why do teams use it?",
+      "key_points": [
+        "code is merged often",
+        "automatic builds and tests",
+        "problems are found early",
+        "safer releases"
+      ]
+    },
+    {
+      "id": "software-engineering-knowledge-19",
+      "kind": "knowledge",
+      "text": "What are microservices, and what are their downsides?",
+      "key_points": [
+        "small services released separately",
+        "each can scale alone",
+        "network calls and failures",
+        "harder to test and watch"
+      ]
+    },
+    {
+      "id": "software-engineering-knowledge-20",
+      "kind": "knowledge",
+      "text": "What makes code easy to maintain?",
+      "key_points": [
+        "clear names",
+        "small functions with one job",
+        "tests",
+        "no repeated code"
+      ]
+    },
+    {
+      "id": "software-engineering-situation-01",
+      "kind": "situation",
+      "text": "How would you find the cause of a web page that loads slowly?",
+      "key_points": [
+        "measure first",
+        "browser network and performance tools",
+        "check server and database time",
+        "fix one thing and measure again"
+      ]
+    },
+    {
+      "id": "software-engineering-situation-02",
+      "kind": "situation",
+      "text": "A user reports a bug that you cannot reproduce. What do you do?",
+      "key_points": [
+        "ask for exact steps and details",
+        "check logs",
+        "compare the environments",
+        "add logging or try the same data"
+      ]
+    },
+    {
+      "id": "software-engineering-situation-03",
+      "kind": "situation",
+      "text": "Your change broke the live system. What are your first steps?",
+      "key_points": [
+        "roll back or limit the damage",
+        "tell the team",
+        "find the cause",
+        "prevent it from happening again"
+      ]
+    },
+    {
+      "id": "software-engineering-situation-04",
+      "kind": "situation",
+      "text": "You inherit a large codebase with no documentation. How do you start?",
+      "key_points": [
+        "run it and use it",
+        "follow one feature from start to end",
+        "read tests and history",
+        "make small changes and write notes"
+      ]
+    },
+    {
+      "id": "software-engineering-situation-05",
+      "kind": "situation",
+      "text": "A deadline is close and there is no time to write every test. What do you do?",
+      "key_points": [
+        "test the riskiest parts first",
+        "talk about the scope",
+        "be open about the risk",
+        "add the missing tests later"
+      ]
+    },
+    {
+      "id": "software-engineering-situation-06",
+      "kind": "situation",
+      "text": "A teammate's pull request works, but the code is hard to read. How do you review it?",
+      "key_points": [
+        "be polite and specific",
+        "explain why it matters",
+        "suggest a clearer version",
+        "separate must-fix from nice-to-have"
+      ]
+    },
+    {
+      "id": "software-engineering-situation-07",
+      "kind": "situation",
+      "text": "How would you design a service that shortens long web addresses?",
+      "key_points": [
+        "make a unique short code",
+        "store the short and long address",
+        "redirect quickly",
+        "handle growth with caching"
+      ]
+    },
+    {
+      "id": "software-engineering-situation-08",
+      "kind": "situation",
+      "text": "An API that you depend on keeps failing. How do you handle it in your code?",
+      "key_points": [
+        "timeouts",
+        "retries with waiting time",
+        "a fallback for the user",
+        "logging and alerts"
+      ]
+    },
+    {
+      "id": "software-engineering-situation-09",
+      "kind": "situation",
+      "text": "The product manager asks for a feature that you think is technically risky. What do you say?",
+      "key_points": [
+        "understand the goal",
+        "explain the risk simply",
+        "offer an alternative",
+        "agree on a small first version"
+      ]
+    },
+    {
+      "id": "software-engineering-situation-10",
+      "kind": "situation",
+      "text": "How would you move a live database to a new structure without losing data?",
+      "key_points": [
+        "make a backup",
+        "test on a copy",
+        "change in small steps that work with old code",
+        "have a way back"
       ]
     }
   ],
