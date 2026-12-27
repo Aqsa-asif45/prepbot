@@ -222,10 +222,10 @@ export default function Setup() {
           className="mt-0.5 h-4 w-4 shrink-0 accent-indigo-600"
         />
         <span>
-          <span className="block font-medium text-slate-900">Use AI to score what I say</span>
+          <span className="block font-medium text-slate-900">Use AI for the conversation and the scores</span>
           <span className="text-slate-600">
-            Sends the text of your answers to Groq or Google Gemini, which can also add new questions. Without it, you still
-            get your voice numbers.
+            Sends the text of your answers to Groq or Google Gemini, so the interviewer can reply and ask follow-ups. Without
+            it, you get only the planned questions and your voice numbers.
           </span>
         </span>
       </label>

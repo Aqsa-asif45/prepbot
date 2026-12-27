@@ -4,7 +4,9 @@ import Calibration from '../components/Calibration.jsx'
 import InterviewerTile from '../components/InterviewerTile.jsx'
 import MicMeter from '../components/MicMeter.jsx'
 import { CameraIcon, MicIcon, WarningIcon } from '../components/icons.js'
-import { findFocus } from '../results/analysis.js'
+import { findFocus, labelAnswers } from '../results/analysis.js'
+import { getReply } from '../api/client.js'
+import { closing, greeting, moveOn, skipped } from '../session/interviewer.js'
 import { addAnswer, redoAnswer, skipQuestion, startSession, useSession } from '../session/store.js'
 import { useInterviewerVoice } from '../session/useInterviewerVoice.js'
 import { labelGaze } from '../vision/gaze.js'
@@ -17,7 +19,7 @@ const secondaryButton =
 
 const textButton = 'text-sm font-medium text-indigo-600 underline hover:text-indigo-800'
 
-const COUNT_FROM = 3 // seconds to get ready before the recording starts
+const MAX_REPEATS = 2 // for each question, so a broken microphone cannot trap the user
 
 function formatTime(seconds) {
   return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`
@@ -96,20 +98,36 @@ function Retry({ index }) {
   )
   if (!role) return <NoRole />
   const tip = answer.status === 'done' ? findFocus(answer.result, answer.vision) : null
-  return <Interview role={role} timeLimit={session.timeLimit} scoreContent={session.scoreContent} retry={index} tip={tip} />
+  const label = labelAnswers(session.answers)[index]
+  return (
+    <Interview
+      role={role}
+      timeLimit={session.timeLimit}
+      scoreContent={session.scoreContent}
+      retry={index}
+      retryLabel={label}
+      tip={tip}
+    />
+  )
 }
 
 // With `retry`, the index of an answer, it asks only that question and replaces the answer.
-function Interview({ role, timeLimit, scoreContent, usedFallback, retry, tip }) {
+function Interview({ role, timeLimit, scoreContent, usedFallback, retry, retryLabel, tip }) {
   const retrying = retry != null
   const navigate = useNavigate()
-  const [phase, setPhase] = useState('permission') // permission | calibration | question | countdown | recording
+  const [phase, setPhase] = useState('permission') // permission | calibration | question | recording | thinking | closing
   const [opening, setOpening] = useState(false)
   const [hasCamera, setHasCamera] = useState(false)
   const [error, setError] = useState('')
-  const [index, setIndex] = useState(0)
+  const [index, setIndex] = useState(0) // of the main question; a follow-up keeps it
+  // What the interviewer says now: `lead` first, then the question. `text` can be simpler words for the same question.
+  const [turn, setTurn] = useState(() => ({
+    lead: retrying ? 'Let us try this question again.' : greeting(role.title),
+    question: role.questions[0],
+    text: role.questions[0].text,
+    repeats: 0,
+  }))
   const [secondsLeft, setSecondsLeft] = useState(timeLimit)
-  const [count, setCount] = useState(COUNT_FROM)
   const [stream, setStream] = useState(null) // for the mic bars
 
   const [calibration, setCalibration] = useState(null) // { camera, screen }, or null if skipped
@@ -118,37 +136,29 @@ function Interview({ role, timeLimit, scoreContent, usedFallback, retry, tip }) 
   const streamRef = useRef(null)
   const videoRef = useRef(null)
   const recorderRef = useRef(null)
+  const leaveRef = useRef(null) // aborts the wait for a reply
+  const followUpsRef = useRef(0)
   const face = useFaceTracking(videoRef, hasCamera)
   const [voiceOn, setVoiceOn] = useState(true)
   const { voice, speaking, say, stop: stopVoice } = useInterviewerVoice()
 
   // The interviewer asks each question aloud. It goes quiet when the answer starts, so the mic does not hear it.
   useEffect(() => {
-    if (phase !== 'question' || !voiceOn) return undefined
-    let opening = 'Thank you. Next question.'
-    if (retrying) opening = 'Let us try this question again.'
-    else if (index === 0) opening = `Hello, and welcome to your ${role.title} interview. Here is the first question.`
-    say(`${opening} ${role.questions[index].text}`)
+    if ((phase !== 'question' && phase !== 'closing') || !voiceOn) return undefined
+    say(`${turn.lead} ${turn.text}`)
     return stopVoice
-  }, [phase, index, voiceOn, role, retrying, say, stopVoice])
+  }, [phase, turn, voiceOn, say, stopVoice])
 
   // Turn the camera and mic off when the user leaves.
   useEffect(() => {
     mountedRef.current = true
+    leaveRef.current = new AbortController()
     return () => {
       mountedRef.current = false
+      leaveRef.current.abort()
       streamRef.current?.getTracks().forEach((track) => track.stop())
     }
   }, [])
-
-  // 3, 2, 1 before the recording starts.
-  useEffect(() => {
-    if (phase !== 'countdown') return undefined
-    const timer = setTimeout(() => (count > 1 ? setCount(count - 1) : startRecording()), 1000)
-    return () => clearTimeout(timer)
-    // startRecording is new on every render, so listing it would restart the second again and again.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [phase, count])
 
   // Time left for the answer. It uses the clock, so a slow or hidden tab cannot stretch the time limit.
   useEffect(() => {
@@ -194,12 +204,6 @@ function Interview({ role, timeLimit, scoreContent, usedFallback, retry, tip }) 
     setOpening(false)
   }
 
-  function startCountdown() {
-    setError('')
-    setCount(COUNT_FROM)
-    setPhase('countdown')
-  }
-
   function startRecording() {
     setError('')
     try {
@@ -212,9 +216,10 @@ function Interview({ role, timeLimit, scoreContent, usedFallback, retry, tip }) 
         const visionPayload = vision.finish()
         if (!mountedRef.current) return
         const audio = new Blob(chunks, { type: recorder.mimeType })
-        if (retrying) redoAnswer(retry, audio, visionPayload)
-        else addAnswer(role.questions[index], audio, visionPayload)
-        goToNext()
+        if (retrying) {
+          redoAnswer(retry, audio, visionPayload)
+          showResults()
+        } else respond(audio, visionPayload)
       }
       recorder.start()
       vision = recordVision(face.subscribe, calibration)
@@ -231,24 +236,73 @@ function Interview({ role, timeLimit, scoreContent, usedFallback, retry, tip }) 
     if (recorderRef.current?.state === 'recording') recorderRef.current.stop()
   }
 
-  function skip() {
-    if (!retrying) skipQuestion(role.questions[index])
-    goToNext()
+  // The interviewer reacts to the answer, then asks a follow-up, says the question again or moves on.
+  async function respond(audio, visionPayload) {
+    const { question, repeats } = turn
+    const isFollowUp = question.kind === 'follow_up'
+    let reply = { action: 'next', say: '' }
+    if (scoreContent) {
+      setPhase('thinking')
+      reply = await getReply({
+        audio,
+        question,
+        roleTitle: role.title,
+        // At most one for each question, and for about half of the questions.
+        canFollowUp: !isFollowUp && followUpsRef.current < Math.ceil(role.questions.length / 2),
+        canRepeat: repeats < MAX_REPEATS,
+        signal: leaveRef.current.signal,
+      })
+    }
+    if (reply.action === 'repeat') {
+      // The user did not answer yet, so this recording is not kept.
+      ask({ lead: reply.say, question, text: reply.question.text, repeats: repeats + 1 })
+      return
+    }
+    // The full analysis starts only now, so it does not slow the reply down.
+    addAnswer(question, audio, visionPayload)
+    if (!mountedRef.current) return
+    if (reply.action === 'follow_up') {
+      followUpsRef.current += 1
+      ask({ lead: reply.say, question: reply.question, text: reply.question.text, repeats: 0 })
+    } else goToNext((next) => moveOn(reply.say, next))
   }
 
-  function goToNext() {
-    if (index + 1 < role.questions.length) {
+  function ask(nextTurn) {
+    setTurn(nextTurn)
+    setSecondsLeft(timeLimit)
+    setPhase('question')
+  }
+
+  function skip() {
+    if (retrying) {
+      showResults()
+      return
+    }
+    // Skipping a follow-up leaves no gap in the results: the question itself was answered.
+    if (turn.question.kind !== 'follow_up') skipQuestion(turn.question)
+    goToNext(skipped)
+  }
+
+  // `leadTo` makes the words before the next question, or before the goodbye when there is none.
+  function goToNext(leadTo) {
+    const next = role.questions[index + 1]
+    if (next) {
       setIndex(index + 1)
-      setSecondsLeft(timeLimit)
-      setPhase('question')
+      ask({ lead: leadTo(next), question: next, text: next.text, repeats: 0 })
     } else {
-      navigate('/results', { replace: true, state: { show: retry } })
+      setTurn({ ...turn, lead: leadTo(null), text: closing() })
+      setPhase('closing')
     }
   }
 
+  function showResults() {
+    navigate('/results', { replace: true, state: { show: retry } })
+  }
+
   const recording = phase === 'recording'
-  const countingDown = phase === 'countdown'
-  const inCall = phase === 'question' || countingDown || recording
+  const thinking = phase === 'thinking'
+  const closed = phase === 'closing'
+  const inCall = phase === 'question' || recording || thinking || closed
 
   return (
     <section className="space-y-6">
@@ -274,7 +328,7 @@ function Interview({ role, timeLimit, scoreContent, usedFallback, retry, tip }) 
             <li className="flex gap-2">
               <MicIcon className="h-5 w-5 shrink-0 text-indigo-600" aria-hidden />
               Your voice is recorded only while you answer. The backend measures it, then deletes its copy.
-              {scoreContent && ' The text of your answer goes to an AI to be scored.'}
+              {scoreContent && ' The text of your answer goes to an AI, so the interviewer can reply and you get scores.'}
             </li>
           </ul>
           <button type="button" onClick={openPreview} disabled={opening} className={primaryButton}>
@@ -285,7 +339,9 @@ function Interview({ role, timeLimit, scoreContent, usedFallback, retry, tip }) 
 
       {inCall && (
         <p className="text-sm text-slate-500">
-          {role.title} interview · {retrying ? `Question ${retry + 1} again` : `Question ${index + 1} of ${role.questions.length}`}
+          {role.title} interview ·{' '}
+          {retrying ? `Question ${retryLabel} again` : closed ? 'Finished' : `Question ${index + 1} of ${role.questions.length}`}
+          {!retrying && !closed && turn.question.kind === 'follow_up' && ' · Follow-up'}
         </p>
       )}
 
@@ -298,7 +354,7 @@ function Interview({ role, timeLimit, scoreContent, usedFallback, retry, tip }) 
         }
       >
         {inCall ? (
-          <InterviewerTile state={speaking ? 'speaking' : recording ? 'listening' : 'waiting'} />
+          <InterviewerTile state={speaking ? 'speaking' : recording ? 'listening' : thinking ? 'thinking' : 'waiting'} />
         ) : (
           <Calibration
             status={face.status}
@@ -329,15 +385,10 @@ function Interview({ role, timeLimit, scoreContent, usedFallback, retry, tip }) 
               Audio only
             </p>
           )}
-          {hasCamera && face.faceMissing && !countingDown && (
+          {hasCamera && face.faceMissing && !closed && (
             <p role="alert" className="absolute inset-x-2 top-2 flex gap-2 rounded-md bg-amber-50 p-2 text-xs text-amber-900 sm:text-sm">
               <WarningIcon className="hidden h-5 w-5 shrink-0 text-amber-500 sm:block" aria-hidden />
               Your face is not visible. Move into the picture or add some light.
-            </p>
-          )}
-          {countingDown && (
-            <p className="absolute inset-0 flex items-center justify-center bg-slate-900/60 text-7xl font-semibold text-white" aria-hidden>
-              {count}
             </p>
           )}
           <p className="absolute bottom-2 left-2 flex items-center gap-2 rounded-md bg-slate-900/75 px-2 py-1 text-xs font-medium text-white">
@@ -349,43 +400,50 @@ function Interview({ role, timeLimit, scoreContent, usedFallback, retry, tip }) 
 
       {inCall && (
         <div className="space-y-4">
-          <h1 className="text-2xl font-semibold text-slate-900">{role.questions[index].text}</h1>
+          <div aria-live="polite" className="max-w-prose space-y-1">
+            {!thinking && <p className="text-slate-600">{turn.lead}</p>}
+            <h1 className={`text-2xl font-semibold ${thinking ? 'text-slate-500' : 'text-slate-900'}`}>{turn.text}</h1>
+          </div>
           {tip && !recording && (
             <p className="max-w-prose text-sm text-slate-700">
               <span className="font-semibold text-slate-900">This time, work on: {tip.title}.</span> {tip.text}
             </p>
           )}
           <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
-            <p
-              className={`text-4xl font-semibold tabular-nums ${recording && secondsLeft <= 10 ? 'text-red-600' : 'text-slate-900'}`}
-            >
-              {formatTime(secondsLeft)}
-            </p>
-            {recording ? (
+            {!thinking && !closed && (
+              <p
+                className={`text-4xl font-semibold tabular-nums ${recording && secondsLeft <= 10 ? 'text-red-600' : 'text-slate-900'}`}
+              >
+                {formatTime(secondsLeft)}
+              </p>
+            )}
+            {thinking ? null : closed ? (
+              <button type="button" onClick={showResults} className={primaryButton}>
+                See my results
+              </button>
+            ) : recording ? (
               <button type="button" onClick={stopRecording} className={primaryButton}>
                 Finish answer
               </button>
             ) : (
               <>
-                <button type="button" onClick={startCountdown} disabled={countingDown} className={primaryButton}>
-                  {countingDown ? 'Get ready…' : 'Start answer'}
+                <button type="button" onClick={startRecording} className={primaryButton}>
+                  Start answer
                 </button>
-                {!countingDown && (
-                  <button type="button" onClick={skip} className={secondaryButton}>
-                    {retrying ? 'Back to results' : 'Skip question'}
-                  </button>
-                )}
+                <button type="button" onClick={skip} className={secondaryButton}>
+                  {retrying ? 'Back to results' : 'Skip question'}
+                </button>
               </>
             )}
             <p role="status" className="flex items-center gap-2 text-sm text-slate-600">
               {recording && <span className="h-2.5 w-2.5 rounded-full bg-red-600 motion-safe:animate-pulse" aria-hidden />}
-              {recording ? 'Recording your voice' : countingDown ? 'Recording starts soon' : 'Not recording'}
+              {recording ? 'Recording your voice' : thinking ? 'The interviewer is thinking about your answer…' : 'Not recording'}
             </p>
             <div className="flex flex-wrap gap-4 sm:ml-auto">
               {voice ? (
                 <>
                   {voiceOn && phase === 'question' && (
-                    <button type="button" onClick={() => say(role.questions[index].text)} className={textButton}>
+                    <button type="button" onClick={() => say(turn.text)} className={textButton}>
                       Repeat question
                     </button>
                   )}

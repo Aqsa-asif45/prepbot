@@ -7,7 +7,7 @@ const STEPS = [
   },
   {
     title: 'Answer out loud',
-    text: 'The interviewer reads one question at a time aloud, and you start when you are ready. You can finish early or skip. When the time runs out, recording stops by itself.',
+    text: 'The interviewer asks a question aloud. You press Start answer when you are ready and Finish answer when you are done. With AI on, the interviewer reacts to what you said and may ask a follow-up, or explain the question again if you ask.',
   },
   {
     title: 'PrepBot listens back',
