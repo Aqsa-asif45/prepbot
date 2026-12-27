@@ -7,7 +7,7 @@ import numpy as np
 
 from app.audio import metrics, transcribe
 from app.audio.decode import SAMPLE_RATE
-from app.schemas import Delivery, Transcript
+from app.schemas import Delivery, Pause, Transcript
 
 logger = logging.getLogger(__name__)
 # One answer at a time: two at once would make both too slow on a laptop.
@@ -30,7 +30,7 @@ def models_loaded() -> list[str]:
     return [name for name, ready in (("pitch", _pitch_ready), ("whisper", transcribe.is_loaded())) if ready]
 
 
-def analyze_voice(samples: np.ndarray) -> tuple[Transcript, Delivery, list[str]]:
+def analyze_voice(samples: np.ndarray) -> tuple[Transcript, Delivery, list[Pause], list[str]]:
     transcript, numbers, errors = Transcript(text=""), {}, []
 
     def attempt(label, check):
@@ -48,7 +48,9 @@ def analyze_voice(samples: np.ndarray) -> tuple[Transcript, Delivery, list[str]]
             numbers |= metrics.speech_rates(heard.words)
             if not heard.words:
                 # Nothing was said, so pauses and pitch would only describe background noise.
-                return transcript, Delivery(), ["No speech was heard in this answer."]
-        numbers["long_pauses"] = attempt("Pause count", lambda: metrics.long_pauses(samples))
+                return transcript, Delivery(), [], ["No speech was heard in this answer."]
+        pauses = attempt("Pause count", lambda: metrics.long_pauses(samples))
+        if pauses is not None:
+            numbers["long_pauses"] = len(pauses)
         numbers["pitch_variation_st"] = attempt("Pitch", lambda: metrics.pitch_variation(metrics.speech_only(samples)))
-    return transcript, Delivery(**numbers), errors
+    return transcript, Delivery(**numbers), pauses or [], errors

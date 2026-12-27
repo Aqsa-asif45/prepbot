@@ -77,7 +77,7 @@ def analyze(
     except BadAudio:
         raise HTTPException(422, "The recording could not be read.") from None
 
-    transcript, delivery, errors = analyzer.analyze_voice(samples)
+    transcript, delivery, pauses, errors = analyzer.analyze_voice(samples)
     if vision:
         try:
             numbers, messages = vision_metrics(vision)
@@ -100,6 +100,7 @@ def analyze(
         question_id=question_id,
         transcript=transcript,
         delivery=delivery,
+        pauses=pauses,
         content=content,
         errors=errors,
     )

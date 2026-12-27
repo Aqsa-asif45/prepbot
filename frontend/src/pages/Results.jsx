@@ -1,11 +1,14 @@
 import { Link } from 'react-router-dom'
 import { EyeContactIcon, FillersIcon, HeadStabilityIcon, PaceIcon, PausesIcon, PitchIcon } from '../components/icons.js'
+import AnswerTimeline from '../components/AnswerTimeline.jsx'
+import { findFocus } from '../results/analysis.js'
+import { useAnswerPlayer } from '../results/useAnswerPlayer.js'
 import { retryAnswer, useSession } from '../session/store.js'
 
 const primaryButton =
   'inline-block rounded-lg bg-indigo-600 px-5 py-2.5 text-sm font-medium text-white hover:bg-indigo-700'
 
-// TODO: guide ranges (FR-22) once the team agrees on them, and charts (FR-21).
+// TODO: guide ranges (FR-22) once the team agrees on them.
 const METRICS = [
   { key: 'wpm', label: 'Speaking speed', unit: 'words per minute', Icon: PaceIcon },
   { key: 'fillers_per_min', label: 'Fillers', unit: 'per minute, like "um" and "uh"', Icon: FillersIcon },
@@ -67,6 +70,8 @@ export default function Results() {
         </p>
       </div>
 
+      {waiting === 0 && measured.length > 1 && <SessionFocus answers={answers} />}
+
       {measured.length > 1 && (
         <div className="space-y-3">
           <h2 className="text-lg font-semibold text-slate-900">Average of {measured.length} answers</h2>
@@ -77,7 +82,7 @@ export default function Results() {
 
       <ol className="space-y-6">
         {answers.map((answer, index) => (
-          <li key={answer.question.id} className="space-y-4 rounded-lg border border-slate-300 bg-white p-5">
+          <li key={answer.question.id} id={`answer-${index + 1}`} className="scroll-mt-4 space-y-4 rounded-lg border border-slate-300 bg-white p-5">
             <h2 className="font-semibold text-slate-900">
               {index + 1}. {answer.question.text}
             </h2>
@@ -95,10 +100,11 @@ export default function Results() {
 
 function Answer({ answer, onRetry }) {
   const { status, url, result } = answer
+  const player = useAnswerPlayer()
   if (status === 'skipped') return <p className="text-sm text-slate-500">Skipped</p>
   return (
     <>
-      <audio controls src={url} className="w-full" />
+      <audio controls src={url} className="w-full" {...player.audioProps} />
       {status === 'waiting' && <p className="text-sm text-slate-600">Analysing your answer…</p>}
       {status === 'unreadable' && (
         <p role="alert" className="text-sm text-red-700">
@@ -119,13 +125,14 @@ function Answer({ answer, onRetry }) {
           </button>
         </div>
       )}
-      {status === 'done' && <AnswerResult result={result} question={answer.question} />}
+      {status === 'done' && <AnswerResult result={result} vision={answer.vision} question={answer.question} player={player} />}
     </>
   )
 }
 
-function AnswerResult({ result, question }) {
+function AnswerResult({ result, vision, question, player }) {
   const { transcript, delivery, content, errors } = result
+  const focus = findFocus(result, vision)
   const hasNumbers = Object.values(delivery).some((value) => value != null)
   return (
     <>
@@ -135,13 +142,24 @@ function AnswerResult({ result, question }) {
         </p>
       ))}
       {!content.on_topic && <OffTopic keyPoints={question.key_points} />}
+      {focus && content.on_topic && (
+        <Focus focus={focus}>
+          {focus.at != null && (
+            <button type="button" onClick={() => player.playFrom(focus.at - 1)} className={focusAction}>
+              Listen to it
+            </button>
+          )}
+        </Focus>
+      )}
+      {transcript.words.length > 0 && <AnswerTimeline result={result} vision={vision} {...player} />}
       {hasNumbers && <Metrics delivery={delivery} />}
       {transcript.text && (
         <div className="space-y-1">
           <h3 className="text-sm font-medium text-slate-900">What you said</h3>
           <p className="max-w-prose leading-relaxed text-slate-700">
-            <Transcript transcript={transcript} />
+            <Transcript transcript={transcript} time={player.time} playFrom={player.playFrom} />
           </p>
+          <p className="text-sm text-slate-500">Click a word to hear it.</p>
           {delivery.filler_count > 0 && (
             <p className="text-sm text-slate-500">
               Highlighted: {delivery.filler_count} {delivery.filler_count === 1 ? 'filler' : 'fillers'} found. Some may be missed.
@@ -198,26 +216,70 @@ function Metrics({ delivery }) {
   )
 }
 
-// The word list has no punctuation, so fillers are found by walking through the full text in order.
-function Transcript({ transcript: { text, words } }) {
+// The word list has no punctuation, so each word is found by walking through the full text in order.
+function Transcript({ transcript: { text, words }, time, playFrom }) {
   const parts = []
   let shown = 0
-  let position = 0
   for (const word of words) {
-    const start = text.indexOf(word.w, position)
+    const start = text.indexOf(word.w, shown)
     if (start === -1) continue
-    position = start + word.w.length
-    if (word.filler) {
-      parts.push(text.slice(shown, start))
-      parts.push(
-        <mark key={start} className="rounded bg-amber-200 px-0.5 text-slate-900">
-          {word.w}
-        </mark>,
-      )
-      shown = position
-    }
+    parts.push(text.slice(shown, start))
+    shown = start + word.w.length
+    const playing = time > 0 && time >= word.start && time < word.end
+    const Tag = word.filler ? 'mark' : 'span'
+    parts.push(
+      <Tag
+        key={start}
+        onClick={() => playFrom(word.start - 0.2)}
+        className={`cursor-pointer rounded hover:bg-indigo-100 ${
+          playing ? 'bg-indigo-200' : word.filler ? 'bg-amber-200' : ''
+        }`}
+      >
+        {word.w}
+      </Tag>,
+    )
   }
   return [...parts, text.slice(shown)]
+}
+
+const focusAction = 'shrink-0 text-sm font-medium text-indigo-700 underline hover:text-indigo-900'
+
+function Focus({ focus, children }) {
+  return (
+    <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 rounded-lg bg-indigo-50 px-4 py-3">
+      <p className="max-w-prose text-sm text-slate-700">
+        <span className="font-semibold text-slate-900">Work on this first: {focus.title}.</span> {focus.text}
+      </p>
+      {children}
+    </div>
+  )
+}
+
+// The most important point of the whole session.
+function SessionFocus({ answers }) {
+  const all = answers.flatMap(({ status, result, vision }, index) => {
+    const focus = status === 'done' && findFocus(result, vision)
+    return focus ? [{ ...focus, number: index + 1 }] : []
+  })
+  if (!all.length) {
+    return (
+      <p className="rounded-lg bg-indigo-50 px-4 py-3 text-sm text-slate-700">
+        <span className="font-semibold text-slate-900">Nothing big stands out.</span> Try harder questions or a different role next.
+      </p>
+    )
+  }
+  const focus = all.reduce((best, item) => (item.weight > best.weight ? item : best))
+  return (
+    <Focus focus={focus}>
+      <button
+        type="button"
+        onClick={() => document.getElementById(`answer-${focus.number}`).scrollIntoView()}
+        className={focusAction}
+      >
+        Go to question {focus.number}
+      </button>
+    </Focus>
+  )
 }
 
 function Scores({ scores }) {

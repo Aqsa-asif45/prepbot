@@ -68,6 +68,11 @@ class Word(BaseModel):
     filler: bool = False
 
 
+class Pause(BaseModel):
+    start: float
+    end: float
+
+
 class Transcript(BaseModel):
     text: str
     words: list[Word] = []
@@ -101,5 +106,6 @@ class AnswerResult(BaseModel):
     question_id: str
     transcript: Transcript
     delivery: Delivery
+    pauses: list[Pause] = []  # where the long pauses are, for the timeline
     content: Content
     errors: list[str] = []
