@@ -8,7 +8,7 @@ Phase 0 gate: every spike has worked at least once and its numbers are written h
 | Member | Laptop / CPU | RAM | OS |
 | --- | --- | --- | --- |
 | A | | | |
-| B | | | |
+| B | Dell Latitude 5400, i5-8365U | 8 GB | Windows |
 | C | | | |
 | D | | | |
 
@@ -50,6 +50,7 @@ Page: `/spike/face` in the frontend. Target: 15 FPS on the weakest team laptop.
 | HP EliteBook, i5-8250U, 8 GB | Chrome | GPU: 15.6 average, 12.1 lowest | yes, 100% of frames | 60.1 ms per frame, camera alone 30 FPS |
 | same | Chrome | CPU: 13.3 average, 8.5 lowest | yes, 100% of frames | 72.6 ms per frame, camera alone 30 FPS |
 | same, second GPU run | Chrome | GPU: 27.0 average, 21.3 lowest | yes, 100% of frames | 21.1 ms per frame, camera alone 30.5 FPS |
+| Dell Latitude 5400, i5-8365U, 8 GB | Chrome | GPU: 15.0 average, 14.3 lowest | yes, 100% of frames | 22.8 ms per frame, camera alone 15 FPS, mic on |
 
 GPU passed both times (15.6 and 27.0) and CPU was below the target in its one run, so use GPU first and CPU as a fallback.
 The same laptop varied a lot between runs; the cause is not known. The page ran face tracking alone, without recording audio at the same time as a real session will.
