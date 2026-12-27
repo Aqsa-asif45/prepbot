@@ -17,8 +17,6 @@ export {
   Plug as ChargerIcon,
   // Session controls and messages
   Mic as MicIcon,
-  UserRound as InterviewerIcon,
-  Volume2 as VoiceIcon,
   Play as StartIcon,
   SkipForward as SkipIcon,
   TriangleAlert as WarningIcon,

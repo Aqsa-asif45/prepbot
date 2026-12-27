@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import Calibration from '../components/Calibration.jsx'
-import { CameraIcon, InterviewerIcon, MicIcon, VoiceIcon, WarningIcon } from '../components/icons.js'
+import InterviewerTile from '../components/InterviewerTile.jsx'
+import MicMeter from '../components/MicMeter.jsx'
+import { CameraIcon, MicIcon, WarningIcon } from '../components/icons.js'
 import { addAnswer, skipQuestion, startSession } from '../session/store.js'
 import { useInterviewerVoice } from '../session/useInterviewerVoice.js'
 import { labelGaze } from '../vision/gaze.js'
@@ -14,25 +16,7 @@ const secondaryButton =
 
 const textButton = 'text-sm font-medium text-indigo-600 underline hover:text-indigo-800'
 
-function Interviewer({ status, speaking, children }) {
-  const Icon = speaking ? VoiceIcon : InterviewerIcon
-  return (
-    <div className="flex flex-wrap items-center gap-x-4 gap-y-2 rounded-lg border border-slate-300 bg-white p-4">
-      <span
-        className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-full ${
-          speaking ? 'bg-indigo-600 text-white motion-safe:animate-pulse' : 'bg-indigo-50 text-indigo-600'
-        }`}
-      >
-        <Icon className="h-6 w-6" aria-hidden />
-      </span>
-      <div className="mr-auto">
-        <p className="text-sm font-medium text-slate-900">Interviewer</p>
-        <p className="text-sm text-slate-600">{status}</p>
-      </div>
-      {children}
-    </div>
-  )
-}
+const COUNT_FROM = 3 // seconds to get ready before the recording starts
 
 function formatTime(seconds) {
   return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`
@@ -98,12 +82,14 @@ export default function Session() {
 
 function Interview({ role, timeLimit, scoreContent, usedFallback }) {
   const navigate = useNavigate()
-  const [phase, setPhase] = useState('permission') // permission | calibration | question | recording
+  const [phase, setPhase] = useState('permission') // permission | calibration | question | countdown | recording
   const [opening, setOpening] = useState(false)
   const [hasCamera, setHasCamera] = useState(false)
   const [error, setError] = useState('')
   const [index, setIndex] = useState(0)
   const [secondsLeft, setSecondsLeft] = useState(timeLimit)
+  const [count, setCount] = useState(COUNT_FROM)
+  const [stream, setStream] = useState(null) // for the mic bars
 
   const [calibration, setCalibration] = useState(null) // { camera, screen }, or null if skipped
 
@@ -135,7 +121,16 @@ function Interview({ role, timeLimit, scoreContent, usedFallback }) {
     }
   }, [])
 
-  // Countdown. It uses the clock, so a slow or hidden tab cannot stretch the time limit.
+  // 3, 2, 1 before the recording starts.
+  useEffect(() => {
+    if (phase !== 'countdown') return undefined
+    const timer = setTimeout(() => (count > 1 ? setCount(count - 1) : startRecording()), 1000)
+    return () => clearTimeout(timer)
+    // startRecording is new on every render, so listing it would restart the second again and again.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [phase, count])
+
+  // Time left for the answer. It uses the clock, so a slow or hidden tab cannot stretch the time limit.
   useEffect(() => {
     if (phase !== 'recording') return undefined
     const endsAt = Date.now() + timeLimit * 1000
@@ -157,6 +152,7 @@ function Interview({ role, timeLimit, scoreContent, usedFallback }) {
         return
       }
       streamRef.current = stream
+      setStream(stream)
       const camera = stream.getVideoTracks()[0]
       if (camera) {
         videoRef.current.srcObject = stream
@@ -176,6 +172,12 @@ function Interview({ role, timeLimit, scoreContent, usedFallback }) {
       )
     }
     setOpening(false)
+  }
+
+  function startCountdown() {
+    setError('')
+    setCount(COUNT_FROM)
+    setPhase('countdown')
   }
 
   function startRecording() {
@@ -199,6 +201,7 @@ function Interview({ role, timeLimit, scoreContent, usedFallback }) {
       setPhase('recording')
     } catch {
       setError('The microphone stopped working. Check that it is connected, then start the session again.')
+      setPhase('question')
     }
   }
 
@@ -222,6 +225,8 @@ function Interview({ role, timeLimit, scoreContent, usedFallback }) {
   }
 
   const recording = phase === 'recording'
+  const countingDown = phase === 'countdown'
+  const inCall = phase === 'question' || countingDown || recording
 
   return (
     <section className="space-y-6">
@@ -254,9 +259,23 @@ function Interview({ role, timeLimit, scoreContent, usedFallback }) {
         </div>
       )}
 
+      {inCall && (
+        <p className="text-sm text-slate-500">
+          {role.title} interview · Question {index + 1} of {role.questions.length}
+        </p>
+      )}
+
       {/* Always in the page, so the preview can attach before the first question shows. */}
-      <div className={phase !== 'permission' ? 'grid items-start gap-6 md:grid-cols-[3fr_2fr]' : 'hidden'}>
-        {phase === 'calibration' ? (
+      <div
+        className={
+          phase === 'permission'
+            ? 'hidden'
+            : `grid items-start ${inCall ? 'grid-cols-2 gap-3 sm:gap-4' : 'gap-6 md:grid-cols-[3fr_2fr]'}`
+        }
+      >
+        {inCall ? (
+          <InterviewerTile state={speaking ? 'speaking' : recording ? 'listening' : 'waiting'} />
+        ) : (
           <Calibration
             status={face.status}
             subscribe={face.subscribe}
@@ -265,18 +284,78 @@ function Interview({ role, timeLimit, scoreContent, usedFallback }) {
               setPhase('question')
             }}
           />
-        ) : (
-          <div className="space-y-5">
-            <p className="text-sm text-slate-500">
-              Question {index + 1} of {role.questions.length}
+        )}
+
+        <div
+          className={`relative aspect-square overflow-hidden rounded-xl bg-slate-800 sm:aspect-video ${
+            recording ? 'outline outline-4 outline-red-600' : ''
+          }`}
+        >
+          <video
+            ref={videoRef}
+            autoPlay
+            muted
+            playsInline
+            aria-label="Your camera preview"
+            className={`h-full w-full -scale-x-100 object-cover ${hasCamera ? '' : 'hidden'}`}
+          />
+          {!hasCamera && (
+            <p className="flex h-full flex-col items-center justify-center gap-2 text-sm text-slate-200">
+              <MicIcon className="h-8 w-8" aria-hidden />
+              Audio only
             </p>
-            <Interviewer
-              status={speaking ? 'Speaking' : recording ? 'Listening to you' : 'Waiting for you to start'}
-              speaking={speaking}
+          )}
+          {hasCamera && face.faceMissing && !countingDown && (
+            <p role="alert" className="absolute inset-x-2 top-2 flex gap-2 rounded-md bg-amber-50 p-2 text-xs text-amber-900 sm:text-sm">
+              <WarningIcon className="hidden h-5 w-5 shrink-0 text-amber-500 sm:block" aria-hidden />
+              Your face is not visible. Move into the picture or add some light.
+            </p>
+          )}
+          {countingDown && (
+            <p className="absolute inset-0 flex items-center justify-center bg-slate-900/60 text-7xl font-semibold text-white" aria-hidden>
+              {count}
+            </p>
+          )}
+          <p className="absolute bottom-2 left-2 flex items-center gap-2 rounded-md bg-slate-900/75 px-2 py-1 text-xs font-medium text-white">
+            You
+            <MicMeter stream={stream} />
+          </p>
+        </div>
+      </div>
+
+      {inCall && (
+        <div className="space-y-4">
+          <h1 className="text-2xl font-semibold text-slate-900">{role.questions[index].text}</h1>
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
+            <p
+              className={`text-4xl font-semibold tabular-nums ${recording && secondsLeft <= 10 ? 'text-red-600' : 'text-slate-900'}`}
             >
+              {formatTime(secondsLeft)}
+            </p>
+            {recording ? (
+              <button type="button" onClick={stopRecording} className={primaryButton}>
+                Finish answer
+              </button>
+            ) : (
+              <>
+                <button type="button" onClick={startCountdown} disabled={countingDown} className={primaryButton}>
+                  {countingDown ? 'Get ready…' : 'Start answer'}
+                </button>
+                {!countingDown && (
+                  <button type="button" onClick={skip} className={secondaryButton}>
+                    Skip question
+                  </button>
+                )}
+              </>
+            )}
+            <p role="status" className="flex items-center gap-2 text-sm text-slate-600">
+              {recording && <span className="h-2.5 w-2.5 rounded-full bg-red-600 motion-safe:animate-pulse" aria-hidden />}
+              {recording ? 'Recording your voice' : countingDown ? 'Recording starts soon' : 'Not recording'}
+            </p>
+            <div className="flex flex-wrap gap-4 sm:ml-auto">
               {voice ? (
                 <>
-                  {voiceOn && !recording && (
+                  {voiceOn && phase === 'question' && (
                     <button type="button" onClick={() => say(role.questions[index].text)} className={textButton}>
                       Repeat question
                     </button>
@@ -288,62 +367,23 @@ function Interview({ role, timeLimit, scoreContent, usedFallback }) {
               ) : (
                 <span className="text-sm text-slate-500">No voice on this device</span>
               )}
-            </Interviewer>
-            <h1 className="text-2xl font-semibold text-slate-900">{role.questions[index].text}</h1>
-            <p className={`text-4xl font-semibold tabular-nums ${recording && secondsLeft <= 10 ? 'text-red-600' : 'text-slate-900'}`}>
-              {formatTime(secondsLeft)}
-            </p>
-            <div className="flex flex-wrap gap-3">
-              {recording ? (
-                <button type="button" onClick={stopRecording} className={primaryButton}>
-                  Finish answer
-                </button>
-              ) : (
-                <>
-                  <button type="button" onClick={startRecording} className={primaryButton}>
-                    Start answer
-                  </button>
-                  <button type="button" onClick={skip} className={secondaryButton}>
-                    Skip question
-                  </button>
-                </>
-              )}
             </div>
-            <p role="status" className="flex items-center gap-2 text-sm text-slate-600">
-              {recording && <span className="h-2.5 w-2.5 rounded-full bg-red-600 motion-safe:animate-pulse" aria-hidden />}
-              {recording ? 'Recording your voice' : 'Not recording'}
-            </p>
           </div>
-        )}
-
-        <div className="space-y-3">
-          <video
-            ref={videoRef}
-            autoPlay
-            muted
-            playsInline
-            aria-label="Your camera preview"
-            className={`w-full -scale-x-100 rounded-lg bg-slate-200 ${hasCamera ? '' : 'hidden'}`}
-          />
-          {hasCamera && face.faceMissing && (
-            <p role="alert" className="flex gap-2 rounded-lg bg-amber-50 p-3 text-sm text-amber-900">
-              <WarningIcon className="h-5 w-5 shrink-0 text-amber-500" aria-hidden />
-              Your face is not visible. Move into the picture or add some light.
+          {!hasCamera ? (
+            <p className="text-sm text-slate-600">
+              Your camera is off or blocked, so eye contact and head movement will not be measured.
             </p>
-          )}
-          {hasCamera && face.status === 'failed' && phase !== 'calibration' && (
+          ) : face.status === 'failed' ? (
             <p className="text-sm text-slate-600">
               Face tracking is not working, so eye contact and head movement will not be measured.
             </p>
-          )}
-          {!hasCamera && (
-            <p className="flex gap-2 rounded-lg border border-slate-300 bg-white p-4 text-sm text-slate-700">
-              <WarningIcon className="h-5 w-5 shrink-0 text-amber-500" aria-hidden />
-              Audio only. Your camera is off or blocked, so eye contact and head movement will not be measured.
-            </p>
+          ) : (
+            calibration && (
+              <p className="text-sm text-slate-600">For eye contact, look at your camera, not at the interviewer’s picture.</p>
+            )
           )}
         </div>
-      </div>
+      )}
 
       {error && (
         <p role="alert" className="text-sm text-red-700">
