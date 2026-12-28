@@ -1,0 +1,21 @@
+id,person,clip,sentence,target,start,label
+ex01,made-up-1,none,"It was, like, really hard.",like,8,1
+ex02,made-up-2,none,I like design.,like,2,0
+ex03,made-up-3,none,"We had, like, three days to finish it.",like,8,1
+ex04,made-up-4,none,My brother looks like our father.,like,17,0
+ex05,made-up-1,none,"I was, like, so nervous before the demo.",like,7,1
+ex06,made-up-2,none,"So, um, I am a student.",so,0,1
+ex07,made-up-3,none,"It was late, so I stopped.",so,13,0
+ex08,made-up-4,none,"So, yeah, my name is Sam.",so,0,1
+ex09,made-up-1,none,The test was so long that I missed lunch.,so,13,0
+ex10,made-up-2,none,"So, uh, I started with the login page.",so,0,1
+ex11,made-up-3,none,"I actually, uh, study here.",actually,2,1
+ex12,made-up-4,none,It looked easy but was actually hard.,actually,23,0
+ex13,made-up-1,none,"I actually, um, made a small website.",actually,2,1
+ex14,made-up-2,none,"He said he fixed the bug, but did he actually fix it?",actually,37,0
+ex15,made-up-3,none,"We thought it was free, but it actually costs money.",actually,31,0
+ex16,made-up-4,none,"It is basically, like, a list.",basically,6,1
+ex17,made-up-1,none,They are basically the same.,basically,9,0
+ex18,made-up-2,none,"I basically, uh, wrote the tests.",basically,2,1
+ex19,made-up-3,none,"Basically, um, my job was to talk to users.",basically,0,1
+ex20,made-up-4,none,"The two plans are basically equal, with one small change.",basically,18,0
