@@ -1,8 +1,9 @@
+import { MotionConfig, motion } from 'motion/react'
 import { Link } from 'react-router-dom'
-import hero from '../assets/hero.svg'
 import { ContentIcon, EyeContactIcon, FillersIcon, PaceIcon, PausesIcon, PitchIcon } from '../components/icons.js'
+import DoorHero from '../home/DoorHero.jsx'
 
-const linkClass = 'font-medium text-indigo-600 underline hover:text-indigo-800'
+const linkClass = 'font-medium text-glow underline underline-offset-4 hover:text-cream'
 
 const MEASURES = [
   { Icon: PaceIcon, name: 'Speaking speed', text: 'How many words you say each minute.' },
@@ -16,45 +17,36 @@ const MEASURES = [
 // Landing page (FR-30).
 export default function Landing() {
   return (
-    <div className="space-y-14">
-      <section className="grid items-center gap-10 md:grid-cols-[3fr_2fr]">
-        <div className="space-y-6">
-          <h1 className="text-4xl font-semibold leading-tight text-slate-900">
-            Practise interviews and see how you really come across
-          </h1>
-          <p className="max-w-prose text-lg leading-relaxed text-slate-600">
-            Answer interview questions out loud. PrepBot shows you what you said, how you said it, and what to work on.
-          </p>
-          <Link
-            to="/tips"
-            className="inline-block rounded-lg bg-indigo-600 px-6 py-3 font-medium text-white hover:bg-indigo-700"
-          >
-            Start practising
-          </Link>
-        </div>
-        <img src={hero} alt="" className="w-full" />
-      </section>
+    <MotionConfig reducedMotion="user">
+      <DoorHero />
 
-      <section className="space-y-6">
-        <h2 className="text-2xl font-semibold text-slate-900">What it measures</h2>
-        <ul className="grid gap-x-10 gap-y-6 sm:grid-cols-2">
-          {MEASURES.map(({ Icon, name, text }) => (
-            <li key={name} className="flex gap-3">
-              <Icon className="mt-0.5 h-5 w-5 shrink-0 text-indigo-600" aria-hidden />
-              <div>
-                <h3 className="font-medium text-slate-900">{name}</h3>
-                <p className="text-slate-600">{text}</p>
-              </div>
-            </li>
-          ))}
-        </ul>
-      </section>
+      <div className="mx-auto max-w-7xl space-y-16 px-6 py-20 md:px-12">
+        <section>
+          <h2 className="text-3xl font-semibold tracking-tight text-cream md:text-4xl">What it measures</h2>
+          <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {MEASURES.map(({ Icon, name, text }, i) => (
+              <motion.li
+                key={name}
+                initial={{ opacity: 0, y: 28 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.3 }}
+                transition={{ duration: 0.6, delay: (i % 3) * 0.08, ease: [0.2, 0.8, 0.2, 1] }}
+                className="rounded-3xl bg-panel p-6"
+              >
+                <Icon className="h-6 w-6 text-glow" aria-hidden />
+                <h3 className="mt-5 text-xl font-semibold text-cream">{name}</h3>
+                <p className="mt-1.5 leading-relaxed text-mist">{text}</p>
+              </motion.li>
+            ))}
+          </ul>
+        </section>
 
-      <p className="text-slate-600">
-        New here? See <Link to="/how-it-works" className={linkClass}>how it works</Link>,{' '}
-        <Link to="/privacy" className={linkClass}>what happens to your data</Link>, and{' '}
-        <Link to="/about" className={linkClass}>who made PrepBot</Link>.
-      </p>
-    </div>
+        <p className="text-mist">
+          New here? See <Link to="/how-it-works" className={linkClass}>how it works</Link>,{' '}
+          <Link to="/privacy" className={linkClass}>what happens to your data</Link>, and{' '}
+          <Link to="/about" className={linkClass}>who made PrepBot</Link>.
+        </p>
+      </div>
+    </MotionConfig>
   )
 }

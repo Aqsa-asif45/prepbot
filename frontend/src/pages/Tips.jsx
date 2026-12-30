@@ -1,14 +1,15 @@
 import { useState } from 'react'
 import { Navigate, useNavigate } from 'react-router-dom'
-import { CameraIcon, ChargerIcon, LightingIcon, QuietRoomIcon } from '../components/icons.js'
+import { primaryButton } from '../components/styles.js'
+import { CameraPicture, ChargePicture, LightPicture, QuietPicture } from '../components/TipPictures.jsx'
 
 const KEY = 'prepbot-skip-tips'
 
 const TIPS = [
-  { Icon: QuietRoomIcon, title: 'Find a quiet room', text: 'Other voices and noise make the text and the numbers less accurate.' },
-  { Icon: LightingIcon, title: 'Put light on your face', text: 'Sit facing a window or lamp, not with it behind you.' },
-  { Icon: CameraIcon, title: 'Raise your camera to eye level', text: 'A few books under the laptop are enough. Try to look at it while you speak.' },
-  { Icon: ChargerIcon, title: 'Plug in your laptop', text: 'Many laptops slow down on battery.' },
+  { Picture: QuietPicture, title: 'Find a quiet room', text: 'Other voices and noise make the text and the numbers less accurate.' },
+  { Picture: LightPicture, title: 'Put light on your face', text: 'Sit facing a window or lamp, not with it behind you.' },
+  { Picture: CameraPicture, title: 'Raise your camera to eye level', text: 'A few books under the laptop are enough. Try to look at it while you speak.' },
+  { Picture: ChargePicture, title: 'Plug in your laptop', text: 'Many laptops slow down on battery.' },
 ]
 
 function shouldSkip() {
@@ -40,34 +41,34 @@ export default function Tips() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="max-w-2xl space-y-8">
-      <h1 className="text-2xl font-semibold text-slate-900">Before you start</h1>
-      <ul className="space-y-5">
-        {TIPS.map(({ Icon, title, text }) => (
-          <li key={title} className="flex gap-3">
-            <Icon className="mt-0.5 h-5 w-5 shrink-0 text-indigo-600" aria-hidden />
-            <div>
-              <h2 className="font-medium text-slate-900">{title}</h2>
-              <p className="text-slate-600">{text}</p>
+    <form onSubmit={handleSubmit}>
+      <h1 className="text-4xl font-semibold tracking-tight md:text-5xl">Before you start</h1>
+      <p className="mt-3 text-lg text-mist">Four quick things that make your results more accurate.</p>
+      <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {TIPS.map(({ Picture, title, text }) => (
+          <li key={title} className="overflow-hidden rounded-3xl bg-panel">
+            <Picture />
+            <div className="p-6">
+              <h2 className="text-xl font-semibold leading-snug">{title}</h2>
+              <p className="mt-2 leading-relaxed text-mist">{text}</p>
             </div>
           </li>
         ))}
       </ul>
-      <label className="flex cursor-pointer items-center gap-3 text-sm text-slate-700">
-        <input
-          type="checkbox"
-          checked={dontShow}
-          onChange={(event) => setDontShow(event.target.checked)}
-          className="h-4 w-4 accent-indigo-600"
-        />
-        Do not show this again
-      </label>
-      <button
-        type="submit"
-        className="rounded-lg bg-indigo-600 px-5 py-2.5 text-sm font-medium text-white hover:bg-indigo-700"
-      >
-        Continue to setup
-      </button>
+      <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-5">
+        <button type="submit" className={primaryButton}>
+          Continue to setup
+        </button>
+        <label className="flex cursor-pointer items-center gap-3 text-mist">
+          <input
+            type="checkbox"
+            checked={dontShow}
+            onChange={(event) => setDontShow(event.target.checked)}
+            className="h-4 w-4 accent-glow"
+          />
+          Do not show this again
+        </label>
+      </div>
     </form>
   )
 }
