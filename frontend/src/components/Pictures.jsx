@@ -1,7 +1,7 @@
 import { motion, useReducedMotion } from 'motion/react'
 
-// Small moving pictures for the Tips page. Each one goes from the problem to the fix, then starts again.
-// They are decoration (the tip is written next to them), so screen readers skip them.
+// Small moving pictures for the Tips and Privacy pages. Each one tells a short story, then starts again.
+// They are decoration (the text next to them says the same), so screen readers skip them.
 
 const CREAM = '#fff0d9'
 const ORANGE = '#e58f4f'
@@ -9,7 +9,7 @@ const GLOW = '#ffb877'
 const MINT = '#9fe8c5'
 const DIM = '#2b5550'
 
-// Returns the animation values for "from problem to fix". People who ask for less motion see only the fix.
+// Returns the animation values from the start of the story to its end. People who ask for less motion see only the end.
 function useStory(delay = 0) {
   const still = useReducedMotion()
   return {
@@ -145,6 +145,89 @@ export function ChargePicture() {
         <rect x="60" y="66" width="32" height="38" rx="9" fill={GLOW} />
         <path d="M92 77H108M92 93H108" stroke={GLOW} strokeWidth="6" strokeLinecap="round" />
       </motion.g>
+    </Picture>
+  )
+}
+
+// The camera picture stays inside the laptop.
+export function BrowserPicture() {
+  const still = useReducedMotion()
+  return (
+    <Picture>
+      <rect x="82" y="30" width="116" height="84" rx="9" fill={DIM} stroke={CREAM} strokeWidth="6" />
+      <g transform="translate(140 66) scale(.62)">
+        <path d="M-36 72C-36 38-20 28 0 28S36 38 36 72Z" fill={CREAM} />
+        <circle r="22" fill={CREAM} />
+      </g>
+      <path d="M58 125H222" stroke={CREAM} strokeWidth="9" strokeLinecap="round" />
+      <motion.ellipse
+        cx="140"
+        cy="80"
+        rx="118"
+        ry="70"
+        fill="none"
+        stroke={MINT}
+        strokeWidth="3"
+        strokeLinecap="round"
+        strokeDasharray="3 11"
+        initial={false}
+        animate={still ? {} : { strokeDashoffset: [0, -140] }}
+        transition={{ duration: 14, ease: 'linear', repeat: Infinity }}
+      />
+    </Picture>
+  )
+}
+
+// The voice goes to the server, which measures it and deletes it.
+export function ServerPicture() {
+  const { to, transition } = useStory()
+  return (
+    <Picture>
+      <motion.g initial={false} animate={{ x: to(0, 112), opacity: to(1, 0) }} transition={transition}>
+        {[22, 46, 70, 40, 58, 28].map((height, i) => (
+          <rect key={height} x={34 + i * 13} y={85 - height / 2} width="6" height={height} rx="3" fill={GLOW} />
+        ))}
+      </motion.g>
+      {[0, 1, 2].map((i) => (
+        <g key={i} transform={`translate(160 ${35 + i * 35})`}>
+          <rect width="90" height="29" rx="7" fill={DIM} stroke={CREAM} strokeWidth="5" />
+          <motion.circle
+            cx="17"
+            cy="14.5"
+            r="4.5"
+            initial={false}
+            animate={{ fill: to('#7f9d94', MINT) }}
+            transition={{ ...transition, delay: i * 0.12 }}
+          />
+          <path d="M36 14.5H74" stroke={CREAM} strokeWidth="4" strokeLinecap="round" opacity=".5" />
+        </g>
+      ))}
+    </Picture>
+  )
+}
+
+// Only lines of text go to the AI.
+export function AiPicture() {
+  const { to, transition } = useStory()
+  return (
+    <Picture>
+      <rect x="28" y="28" width="86" height="114" rx="10" fill="none" stroke={CREAM} strokeWidth="6" />
+      {[50, 38, 54, 30].map((width, i) => (
+        <motion.rect
+          key={width}
+          x="44"
+          y={50 + i * 20}
+          width={width}
+          height="7"
+          rx="3.5"
+          fill={GLOW}
+          initial={false}
+          animate={{ x: to(0, 118), opacity: to(1, 0.95) }}
+          transition={{ ...transition, delay: i * 0.1 }}
+        />
+      ))}
+      <circle cx="198" cy="85" r="54" fill="none" stroke={MINT} strokeWidth="5" strokeDasharray="1 12" strokeLinecap="round" />
+      <circle cx="198" cy="85" r="43" fill="none" stroke={CREAM} strokeWidth="3" strokeDasharray="1 11" strokeLinecap="round" />
     </Picture>
   )
 }

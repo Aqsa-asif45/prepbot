@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { pageTitle, primaryButton } from '../components/styles.js'
 
 const STEPS = [
   {
@@ -23,28 +24,28 @@ const STEPS = [
 // TODO (A): add an example results screenshot when the Results page is final.
 export default function HowItWorks() {
   return (
-    <div className="max-w-2xl space-y-8">
-      <h1 className="text-2xl font-semibold text-slate-900">How it works</h1>
-      <ol className="space-y-6">
+    <div>
+      <h1 className={pageTitle}>How it works</h1>
+      <ol className="mt-10 grid gap-4 md:grid-cols-2">
         {STEPS.map(({ title, text }, index) => (
-          <li key={title} className="flex gap-4">
-            <span className="w-5 shrink-0 text-xl font-semibold text-indigo-600" aria-hidden>
+          <li key={title} className="flex gap-5 rounded-3xl bg-panel p-6 md:p-8">
+            <span
+              aria-hidden
+              className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-glow text-2xl font-semibold text-bark"
+            >
               {index + 1}
             </span>
-            <div className="space-y-1">
-              <h2 className="text-lg font-semibold text-slate-900">{title}</h2>
-              <p className="leading-relaxed text-slate-600">{text}</p>
+            <div>
+              <h2 className="text-xl font-semibold leading-snug">{title}</h2>
+              <p className="mt-2 leading-relaxed text-mist">{text}</p>
             </div>
           </li>
         ))}
       </ol>
-      <p className="leading-relaxed text-slate-600">
+      <p className="mt-8 max-w-2xl leading-relaxed text-mist">
         Analysing an answer can take about as long as the answer itself. All numbers are estimates to help you practise.
       </p>
-      <Link
-        to="/tips"
-        className="inline-block rounded-lg bg-indigo-600 px-5 py-2.5 text-sm font-medium text-white hover:bg-indigo-700"
-      >
+      <Link to="/tips" className={`mt-8 ${primaryButton}`}>
         Start practising
       </Link>
     </div>

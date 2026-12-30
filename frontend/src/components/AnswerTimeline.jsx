@@ -3,7 +3,7 @@ import { eyeContactOverTime, formatTime, paceOverTime } from '../results/analysi
 
 const LEAD_IN_S = 0.5 // start a little earlier, so the word itself is not cut off
 const LOOKING = { camera: 'looking at the camera', elsewhere: 'looking away from the camera', unseen: 'face not seen' }
-const EYE_COLOURS = { camera: 'bg-indigo-600', elsewhere: 'bg-slate-300', unseen: 'border border-dashed border-slate-400 bg-white' }
+const EYE_COLOURS = { camera: 'bg-mint', elsewhere: 'bg-white/30', unseen: 'border border-dashed border-white/50' }
 const PACE_TOP = 200 // words per minute at the top of the chart, unless someone is faster
 
 function ticks(duration) {
@@ -14,7 +14,7 @@ function ticks(duration) {
 function Row({ label, height, children }) {
   return (
     <div className="grid grid-cols-[6.5rem_1fr] items-center">
-      <span className="text-sm text-slate-600">{label}</span>
+      <span className="text-sm text-mist">{label}</span>
       <div className={`relative ${height}`}>{children}</div>
     </div>
   )
@@ -52,23 +52,23 @@ export default function AnswerTimeline({ result, vision, time, duration, playFro
   return (
     <div className="space-y-2">
       <div className="flex flex-wrap items-baseline justify-between gap-x-4">
-        <h3 className="text-sm font-medium text-slate-900">Your answer over time</h3>
-        <p className="text-sm tabular-nums text-slate-600">{readout.join(' · ')}</p>
+        <h3 className="text-lg font-semibold">Your answer over time</h3>
+        <p className="text-sm tabular-nums text-mist">{readout.join(' · ')}</p>
       </div>
 
       <div className="relative">
         {pace.length > 0 && (
           <Row label="Speed" height="h-20">
             {[0, 100, 200].map((wpm) => (
-              <span key={wpm} className="absolute inset-x-0 border-t border-slate-200" style={{ bottom: `${(wpm / paceTop) * 100}%` }}>
-                {wpm > 0 && <span className="absolute left-0 top-0.5 text-xs leading-none text-slate-500">{wpm}</span>}
+              <span key={wpm} className="absolute inset-x-0 border-t border-white/15" style={{ bottom: `${(wpm / paceTop) * 100}%` }}>
+                {wpm > 0 && <span className="absolute left-1.5 top-0.5 text-xs leading-none text-mist">{wpm}</span>}
               </span>
             ))}
             <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="absolute inset-0 h-full w-full overflow-visible" aria-hidden>
               <polyline
                 points={pace.map(({ t, wpm }) => `${(t / length) * 100},${100 - (wpm / paceTop) * 100}`).join(' ')}
                 fill="none"
-                stroke="#4f46e5"
+                stroke="#fff3e2"
                 strokeWidth="2"
                 strokeLinejoin="round"
                 vectorEffect="non-scaling-stroke"
@@ -77,16 +77,16 @@ export default function AnswerTimeline({ result, vision, time, duration, playFro
           </Row>
         )}
         <Row label="Fillers" height="h-8">
-          <span className="absolute inset-x-0 top-1/2 border-t border-slate-200" />
+          <span className="absolute inset-x-0 top-1/2 border-t border-white/15" />
           {!fillers.length && <None />}
         </Row>
         <Row label="Long pauses" height="h-8">
-          <span className="absolute inset-x-0 top-1/2 border-t border-slate-200" />
+          <span className="absolute inset-x-0 top-1/2 border-t border-white/15" />
           {!pauses.length && <None />}
           {pauses.map((pause) => (
             <span
               key={pause.start}
-              className="absolute top-1/2 h-3 -translate-y-1/2 rounded bg-slate-600"
+              className="absolute top-1/2 h-3 -translate-y-1/2 rounded bg-mist"
               style={{ left: left(pause.start), width: left(pause.end - pause.start) }}
             />
           ))}
@@ -106,7 +106,7 @@ export default function AnswerTimeline({ result, vision, time, duration, playFro
           {ticks(length).map((second) => (
             <span
               key={second}
-              className={`absolute text-xs tabular-nums text-slate-500 ${second === 0 ? '' : '-translate-x-1/2'}`}
+              className={`absolute text-xs tabular-nums text-mist ${second === 0 ? '' : '-translate-x-1/2'}`}
               style={{ left: left(second) }}
             >
               {formatTime(second)}
@@ -121,9 +121,9 @@ export default function AnswerTimeline({ result, vision, time, duration, playFro
           onPointerLeave={() => setHover(null)}
           onClick={(event) => playFrom(secondsAt(event))}
         >
-          <span className="pointer-events-none absolute bottom-5 top-0 w-0.5 bg-slate-900" style={{ left: left(time) }} />
+          <span className="pointer-events-none absolute bottom-5 top-0 w-0.5 bg-cream" style={{ left: left(time) }} />
           {hover != null && (
-            <span className="pointer-events-none absolute bottom-5 top-0 w-px bg-slate-400" style={{ left: left(hover) }} />
+            <span className="pointer-events-none absolute bottom-5 top-0 w-px bg-white/50" style={{ left: left(hover) }} />
           )}
           {fillers.map((word) => (
             <button
@@ -138,13 +138,13 @@ export default function AnswerTimeline({ result, vision, time, duration, playFro
               className={`absolute flex h-6 w-6 -translate-x-1/2 items-center justify-center ${pace.length ? 'top-[5.25rem]' : 'top-1'}`}
               style={{ left: left(word.start) }}
             >
-              <span className="h-3 w-3 rounded-full bg-amber-600 ring-2 ring-white" />
+              <span className="h-3 w-3 rounded-full bg-glow ring-2 ring-panel" />
             </button>
           ))}
         </div>
       </div>
 
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-500">
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-mist">
         <span>Click anywhere to listen from there.</span>
         {[...new Set(eyes.map((stretch) => stretch.looking))].map((looking) => (
           <span key={looking} className="flex items-center gap-1.5">
@@ -154,7 +154,7 @@ export default function AnswerTimeline({ result, vision, time, duration, playFro
         ))}
       </div>
 
-      <details className="text-sm text-slate-600">
+      <details className="text-sm text-mist">
         <summary className="cursor-pointer">Show as a list</summary>
         <ul className="mt-2 list-disc space-y-1 pl-5">
           {fillers.length > 0 && <li>Fillers: {fillers.map((word) => `"${word.w}" at ${formatTime(word.start)}`).join(', ')}</li>}
@@ -178,5 +178,5 @@ export default function AnswerTimeline({ result, vision, time, duration, playFro
 }
 
 function None() {
-  return <span className="absolute left-0 top-1/2 -translate-y-1/2 bg-white pr-2 text-xs text-slate-500">None found</span>
+  return <span className="absolute left-0 top-1/2 -translate-y-1/2 bg-panel pr-2 text-xs text-mist">None found</span>
 }

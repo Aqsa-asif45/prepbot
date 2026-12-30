@@ -35,7 +35,7 @@ export default function MicMeter({ stream }) {
       {BARS.map((strength, i) => (
         <span
           key={i}
-          className="h-full w-1 rounded-full bg-green-400"
+          className="h-full w-1 rounded-full bg-mint"
           style={{ transform: `scaleY(calc(0.2 + 0.8 * ${strength} * var(--level, 0)))` }}
         />
       ))}
