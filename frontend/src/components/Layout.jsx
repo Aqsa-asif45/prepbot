@@ -7,15 +7,15 @@ const links = [
   { to: '/about', label: 'About' },
 ]
 
-// Pages with the new dark green look. Add a page here once it is restyled.
-const DARK_PAGES = ['/home', '/tips', '/setup']
+// These keep the old light look: the light of the screen on the face is part of the gaze recordings.
+const LIGHT_PAGES = ['/collect/gaze', '/spike/mic', '/spike/face']
 
 // Shared navbar and footer (FR-35).
 // The home page is also full width, with the navbar on top of the 3D picture.
 export default function Layout() {
   const path = useLocation().pathname.replace(/\/$/, '')
   const home = path === '/home'
-  const dark = DARK_PAGES.includes(path)
+  const dark = !LIGHT_PAGES.includes(path)
   const active = dark ? 'font-medium text-cream' : 'font-medium text-indigo-600'
   const inactive = dark ? 'text-mist hover:text-cream' : 'text-slate-600 hover:text-slate-900'
 

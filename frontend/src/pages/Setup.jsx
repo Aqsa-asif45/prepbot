@@ -16,7 +16,7 @@ import {
   SupportIcon,
 } from '../components/icons.js'
 import InterviewPlan from '../components/InterviewPlan.jsx'
-import { choice as choiceClass, field, primaryButton } from '../components/styles.js'
+import { choice as choiceClass, field, pageTitle, primaryButton } from '../components/styles.js'
 import { SEEN_FRESH, loadSeen, pickQuestions, saveSeen } from '../session/pickQuestions.js'
 
 const MAX_JOB_DESCRIPTION = 4000
@@ -149,7 +149,7 @@ export default function Setup() {
   return (
     <form onSubmit={handleSubmit} noValidate className="space-y-10">
       <div>
-        <h1 className="text-4xl font-semibold tracking-tight md:text-5xl">Set up your session</h1>
+        <h1 className={pageTitle}>Set up your session</h1>
         <p className="mt-3 max-w-xl text-lg text-mist">
           Choose a role, then how many questions you want and how long you get for each. The questions change every time.
         </p>

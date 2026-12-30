@@ -1,10 +1,12 @@
 import { Link } from 'react-router-dom'
+import { pageTitle, primaryButton } from '../components/styles.js'
 
 export default function NotFound() {
   return (
-    <section className="space-y-3">
-      <h1 className="text-2xl font-semibold text-slate-900">Page not found</h1>
-      <Link to="/home" className="text-sm font-medium text-indigo-600 hover:underline">
+    <section>
+      <h1 className={pageTitle}>Page not found</h1>
+      <p className="mt-3 text-lg text-mist">This address does not lead anywhere in PrepBot.</p>
+      <Link to="/home" className={`mt-8 ${primaryButton}`}>
         Back to home
       </Link>
     </section>

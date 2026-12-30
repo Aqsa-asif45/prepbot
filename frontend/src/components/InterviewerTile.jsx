@@ -1,47 +1,112 @@
+import { useEffect, useRef } from 'react'
+
 const LABELS = { speaking: 'Speaking', listening: 'Listening to you', thinking: 'Thinking', waiting: 'Waiting for you' }
 
-// The interviewer's side of the call: a drawn person who talks, listens (nods), thinks or waits.
-// The movements are in index.css, and stay off for people who turned animations off.
+// How the orb moves in each state: how far the dots travel, how fast the waves run, how fast it turns, and how
+// many times a second it is drawn. While the user answers, the face is measured and needs 15 frames a second
+// (NFR-02), so the orb is drawn less often then. In our test 24 a second took the face tracking down to 13.6.
+const MOVES = {
+  speaking: { energy: 0.95, speed: 2.6, turn: 0.2, fps: 24 },
+  listening: { energy: 0.4, speed: 0.9, turn: 0.1, fps: 10 },
+  thinking: { energy: 0.5, speed: 1.6, turn: 1.1, fps: 24 },
+  waiting: { energy: 0.22, speed: 0.6, turn: 0.08, fps: 24 },
+}
+const COLOURS = ['#f5f2e6', '#ffa765', '#9fe8c5']
+const DOT_COUNT = 480
+
+const DOTS = Array.from({ length: DOT_COUNT }, (_, i) => {
+  const y = 1 - (2 * (i + 0.5)) / DOT_COUNT
+  const r = Math.sqrt(1 - y * y)
+  return [Math.cos(i * 2.39996) * r, y, Math.sin(i * 2.39996) * r]
+})
+
+// Dots of one colour and depth are drawn together, so a frame needs only six fills.
+function drawOrb(context, width, height, { energy, wave, angle }) {
+  const radius = Math.min(width, height) * 0.33
+  const dot = radius / 56
+  const cos = Math.cos(angle)
+  const sin = Math.sin(angle)
+  const groups = Array.from({ length: 6 }, () => new Path2D())
+  for (const [x, y, z] of DOTS) {
+    const push = Math.sin(y * 7 + wave) * Math.sin(x * 5 - wave * 0.7) * Math.sin(z * 3 + wave * 0.45)
+    const k = 1 + push * 0.32 * energy
+    const depth = (x * sin + z * cos) * k
+    const scale = 1.9 / (1.9 - depth * 0.5)
+    const px = width / 2 + (x * cos - z * sin) * k * radius * scale
+    const py = height / 2 + y * k * radius * scale
+    const size = dot * scale * (1 + Math.max(0, push * energy) * 1.6)
+    const colour = push > 0.16 ? 1 : push < -0.2 ? 2 : 0
+    const path = groups[colour + (depth > 0 ? 3 : 0)]
+    path.moveTo(px + size, py)
+    path.arc(px, py, size, 0, Math.PI * 2)
+  }
+  context.clearRect(0, 0, width, height)
+  groups.forEach((path, i) => {
+    context.globalAlpha = i < 3 ? 0.35 : 1
+    context.fillStyle = COLOURS[i % 3]
+    context.fill(path)
+  })
+}
+
+// The interviewer's side of the call: the orb from the home page. It moves differently when it talks, listens,
+// thinks or waits. It uses a plain canvas and not Three.js, because the face tracking needs the graphics card.
 export default function InterviewerTile({ state }) {
+  const canvasRef = useRef(null)
+  const stateRef = useRef(state)
+
+  useEffect(() => {
+    stateRef.current = state
+  }, [state])
+
+  useEffect(() => {
+    const canvas = canvasRef.current
+    const context = canvas.getContext('2d')
+    if (!context) return undefined
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const now = { ...MOVES.waiting, wave: 2, angle: 0.4 }
+    let width = 0
+    let height = 0
+    let last = 0
+    let frame = 0
+
+    const sizes = new ResizeObserver(() => {
+      const ratio = Math.min(window.devicePixelRatio || 1, 1.25)
+      width = canvas.clientWidth
+      height = canvas.clientHeight
+      canvas.width = width * ratio
+      canvas.height = height * ratio
+      context.setTransform(ratio, 0, 0, ratio, 0, 0)
+      drawOrb(context, width, height, now)
+    })
+    sizes.observe(canvas)
+
+    function loop(time) {
+      frame = requestAnimationFrame(loop)
+      const target = MOVES[stateRef.current]
+      if (time - last < 1000 / target.fps - 2) return
+      const seconds = Math.min(0.1, (time - last) / 1000)
+      last = time
+      for (const key of ['energy', 'speed', 'turn']) now[key] += (target[key] - now[key]) * Math.min(1, seconds * 4)
+      now.wave += now.speed * seconds
+      now.angle += now.turn * seconds
+      drawOrb(context, width, height, now)
+    }
+    if (!still) frame = requestAnimationFrame(loop)
+
+    return () => {
+      cancelAnimationFrame(frame)
+      sizes.disconnect()
+    }
+  }, [])
+
   return (
     <div
-      className={`relative aspect-square overflow-hidden rounded-xl bg-indigo-100 sm:aspect-video ${
-        state === 'speaking' ? 'outline outline-4 outline-indigo-500' : ''
+      className={`relative aspect-square overflow-hidden rounded-3xl bg-panel sm:aspect-video ${
+        state === 'speaking' ? 'outline outline-4 outline-glow' : ''
       }`}
     >
-      <svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" className={`interviewer interviewer-${state} h-full w-full`} aria-hidden>
-        {/* Room */}
-        <rect width="320" height="180" fill="#e0e7ff" />
-        <rect x="18" y="22" width="62" height="74" rx="3" fill="#f8fafc" />
-        <path d="M49 22v74M18 59h62" stroke="#c7d2fe" strokeWidth="3" />
-        <path d="M236 62h66" stroke="#a5b4fc" strokeWidth="4" strokeLinecap="round" />
-        <path d="M244 60V38h7v22M253 60V32h8v28M263 60V42h6v18" fill="#818cf8" />
-        <path d="M284 60V48h12v12z" fill="#f8fafc" />
-        <path d="M290 48c-7-3-8-10-7-15 6 2 8 7 7 15 0-7 3-12 8-13 1 6-2 11-8 13z" fill="#34a37a" />
-        {/* Body */}
-        <path d="M92 180c2-31 20-43 46-48h44c26 5 44 17 46 48z" fill="#312e81" />
-        <path d="M141 130h38l-19 36z" fill="#f8fafc" />
-        <path d="M141 130l-9 5 22 45h6zM179 130l9 5-22 45h-6z" fill="#3730a3" />
-        <g className="interviewer-head">
-          {/* Hair behind, neck, face, hair in front */}
-          <path d="M122 82c0-30 15-46 38-46s38 16 38 46c0 18 2 32-6 40h-64c-8-8-6-22-6-40z" fill="#3b2a24" />
-          <path d="M148 108h24v24c-6 8-18 8-24 0z" fill="#b97a56" />
-          <path d="M131 78c0-22 11-32 29-32s29 10 29 32c0 25-14 42-29 42s-29-17-29-42z" fill="#d39a75" />
-          <path d="M129 80c0-26 12-37 31-37s31 11 31 37c-5-6-8-13-9-20-10 4-30 4-38-4-3 9-8 18-15 24z" fill="#3b2a24" />
-          <path d="M142 74q6-4 12-1M166 73q6-3 12 1" stroke="#3b2a24" strokeWidth="2.2" strokeLinecap="round" fill="none" />
-          <g className="interviewer-eyes" fill="#1e1b2e">
-            <ellipse cx="148" cy="82" rx="2.8" ry="3.4" />
-            <ellipse cx="172" cy="82" rx="2.8" ry="3.4" />
-          </g>
-          <path d="M160 84l-3 11h5" stroke="#a9694a" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" fill="none" />
-          {state === 'speaking' ? (
-            <ellipse className="interviewer-mouth" cx="160" cy="104" rx="7" ry="4.5" fill="#7f2f33" />
-          ) : (
-            <path d="M151 102q9 7 18 0" stroke="#8f3f3f" strokeWidth="2.4" strokeLinecap="round" fill="none" />
-          )}
-        </g>
-      </svg>
-      <p className="absolute bottom-2 left-2 rounded-md bg-slate-900/75 px-2 py-1 text-xs font-medium text-white">
+      <canvas ref={canvasRef} aria-hidden className="absolute inset-0 h-full w-full" />
+      <p className="absolute bottom-3 left-3 rounded-lg bg-black/60 px-2.5 py-1 text-xs font-medium text-white">
         Interviewer<span className="hidden sm:inline"> · {LABELS[state]}</span>
       </p>
     </div>

@@ -5,12 +5,13 @@ export default {
   content: ["./index.html", "./src/**/*.{js,jsx}"],
   theme: {
     extend: {
-      // The dark green pages (see DARK_PAGES in Layout.jsx). The other pages still use slate and indigo.
+      // The PrepBot colours. Only the test and recording pages still use slate and indigo (LIGHT_PAGES in Layout.jsx).
       colors: {
         room: '#0c3a3a',
         panel: '#114847',
         cream: '#fff3e2',
         mist: '#b4d1ca',
+        mint: '#9fe8c5',
         alert: '#ffc2b0',
         glow: '#ffb877',
         bark: '#33180a',

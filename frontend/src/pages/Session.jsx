@@ -4,6 +4,7 @@ import Calibration from '../components/Calibration.jsx'
 import InterviewerTile from '../components/InterviewerTile.jsx'
 import MicMeter from '../components/MicMeter.jsx'
 import { CameraIcon, MicIcon, WarningIcon } from '../components/icons.js'
+import { notice, pageTitle, primaryButton, secondaryButton, textLink } from '../components/styles.js'
 import { findFocus, labelAnswers } from '../results/analysis.js'
 import { getReply } from '../api/client.js'
 import { closing, greeting, moveOn, skipped } from '../session/interviewer.js'
@@ -11,13 +12,6 @@ import { addAnswer, redoAnswer, skipQuestion, startSession, useSession } from '.
 import { useInterviewerVoice } from '../session/useInterviewerVoice.js'
 import { labelGaze } from '../vision/gaze.js'
 import { useFaceTracking } from '../vision/useFaceTracking.js'
-
-const primaryButton =
-  'rounded-lg bg-indigo-600 px-5 py-2.5 text-sm font-medium text-white hover:bg-indigo-700 disabled:opacity-50'
-const secondaryButton =
-  'rounded-lg border border-slate-300 bg-white px-5 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50'
-
-const textButton = 'text-sm font-medium text-indigo-600 underline hover:text-indigo-800'
 
 const MAX_REPEATS = 2 // for each question, so a broken microphone cannot trap the user
 
@@ -78,10 +72,10 @@ export default function Session() {
 
 function NoRole() {
   return (
-    <section className="space-y-4">
-      <h1 className="text-2xl font-semibold text-slate-900">No role chosen yet</h1>
-      <p className="text-sm text-slate-600">Choose a role and settings before you start a session.</p>
-      <Link to="/setup" className={`inline-block ${primaryButton}`}>
+    <section>
+      <h1 className={pageTitle}>No role chosen yet</h1>
+      <p className="mt-3 text-lg text-mist">Choose a role and settings before you start a session.</p>
+      <Link to="/setup" className={`mt-8 ${primaryButton}`}>
         Go to setup
       </Link>
     </section>
@@ -305,28 +299,28 @@ function Interview({ role, timeLimit, scoreContent, usedFallback, retry, retryLa
   const inCall = phase === 'question' || recording || thinking || closed
 
   return (
-    <section className="space-y-6">
+    <section className="mx-auto max-w-6xl space-y-6">
       {usedFallback && (
-        <p role="status" className="rounded-md bg-amber-50 px-3 py-2 text-sm text-amber-900">
+        <p role="status" className={notice}>
           We could not make questions for your own role right now, so these are from the closest ready-made role.
         </p>
       )}
 
       {phase === 'permission' && (
-        <div className="max-w-2xl space-y-4">
-          <h1 className="text-2xl font-semibold text-slate-900">{retrying ? 'Try this question again' : `${role.title} interview`}</h1>
-          <p className="text-sm text-slate-600">
+        <div className="max-w-3xl space-y-6">
+          <h1 className={pageTitle}>{retrying ? 'Try this question again' : `${role.title} interview`}</h1>
+          <p className="text-lg text-mist">
             {retrying
               ? `${role.questions[0].text} You have up to ${timeLimit} seconds.`
               : `${role.questions.length} questions, up to ${timeLimit} seconds each. You start each answer when you are ready.`}
           </p>
-          <ul className="space-y-2 text-sm text-slate-700">
+          <ul className="space-y-4 rounded-3xl bg-panel p-6 leading-relaxed">
             <li className="flex gap-2">
-              <CameraIcon className="h-5 w-5 shrink-0 text-indigo-600" aria-hidden />
+              <CameraIcon className="h-5 w-5 shrink-0 text-glow" aria-hidden />
               Your camera video stays in this browser and is not recorded.
             </li>
             <li className="flex gap-2">
-              <MicIcon className="h-5 w-5 shrink-0 text-indigo-600" aria-hidden />
+              <MicIcon className="h-5 w-5 shrink-0 text-glow" aria-hidden />
               Your voice is recorded only while you answer. The backend measures it, then deletes its copy.
               {scoreContent && ' The text of your answer goes to an AI, so the interviewer can reply and you get scores.'}
             </li>
@@ -338,11 +332,25 @@ function Interview({ role, timeLimit, scoreContent, usedFallback, retry, retryLa
       )}
 
       {inCall && (
-        <p className="text-sm text-slate-500">
-          {role.title} interview ·{' '}
-          {retrying ? `Question ${retryLabel} again` : closed ? 'Finished' : `Question ${index + 1} of ${role.questions.length}`}
-          {!retrying && !closed && turn.question.kind === 'follow_up' && ' · Follow-up'}
-        </p>
+        <div className="space-y-3">
+          {!retrying && (
+            <div aria-hidden className="flex gap-2">
+              {role.questions.map((question, i) => (
+                <span
+                  key={question.id}
+                  className={`h-1.5 flex-1 rounded-full transition-colors duration-500 ${
+                    closed || i < index ? 'bg-mint' : i === index ? 'bg-glow' : 'bg-white/15'
+                  }`}
+                />
+              ))}
+            </div>
+          )}
+          <p className="text-mist">
+            {role.title} interview ·{' '}
+            {retrying ? `Question ${retryLabel} again` : closed ? 'Finished' : `Question ${index + 1} of ${role.questions.length}`}
+            {!retrying && !closed && turn.question.kind === 'follow_up' && ' · Follow-up'}
+          </p>
+        </div>
       )}
 
       {/* Always in the page, so the preview can attach before the first question shows. */}
@@ -367,8 +375,8 @@ function Interview({ role, timeLimit, scoreContent, usedFallback, retry, retryLa
         )}
 
         <div
-          className={`relative aspect-square overflow-hidden rounded-xl bg-slate-800 sm:aspect-video ${
-            recording ? 'outline outline-4 outline-red-600' : ''
+          className={`relative aspect-square overflow-hidden rounded-3xl bg-black/40 sm:aspect-video ${
+            recording ? 'outline outline-4 outline-red-500' : ''
           }`}
         >
           <video
@@ -380,18 +388,18 @@ function Interview({ role, timeLimit, scoreContent, usedFallback, retry, retryLa
             className={`h-full w-full -scale-x-100 object-cover ${hasCamera ? '' : 'hidden'}`}
           />
           {!hasCamera && (
-            <p className="flex h-full flex-col items-center justify-center gap-2 text-sm text-slate-200">
+            <p className="flex h-full flex-col items-center justify-center gap-2 text-mist">
               <MicIcon className="h-8 w-8" aria-hidden />
               Audio only
             </p>
           )}
           {hasCamera && face.faceMissing && !closed && (
-            <p role="alert" className="absolute inset-x-2 top-2 flex gap-2 rounded-md bg-amber-50 p-2 text-xs text-amber-900 sm:text-sm">
-              <WarningIcon className="hidden h-5 w-5 shrink-0 text-amber-500 sm:block" aria-hidden />
+            <p role="alert" className="absolute inset-x-3 top-3 flex gap-2 rounded-xl bg-cream p-2.5 text-xs font-medium text-bark sm:text-sm">
+              <WarningIcon className="hidden h-5 w-5 shrink-0 text-[#b4530f] sm:block" aria-hidden />
               Your face is not visible. Move into the picture or add some light.
             </p>
           )}
-          <p className="absolute bottom-2 left-2 flex items-center gap-2 rounded-md bg-slate-900/75 px-2 py-1 text-xs font-medium text-white">
+          <p className="absolute bottom-3 left-3 flex items-center gap-2 rounded-lg bg-black/60 px-2.5 py-1 text-xs font-medium text-white">
             You
             <MicMeter stream={stream} />
           </p>
@@ -400,19 +408,19 @@ function Interview({ role, timeLimit, scoreContent, usedFallback, retry, retryLa
 
       {inCall && (
         <div className="space-y-4">
-          <div aria-live="polite" className="max-w-prose space-y-1">
-            {!thinking && <p className="text-slate-600">{turn.lead}</p>}
-            <h1 className={`text-2xl font-semibold ${thinking ? 'text-slate-500' : 'text-slate-900'}`}>{turn.text}</h1>
+          <div aria-live="polite" className="max-w-4xl space-y-1.5">
+            {!thinking && <p className="text-lg text-mist">{turn.lead}</p>}
+            <h1 className={`text-2xl font-semibold leading-snug md:text-3xl ${thinking ? 'text-mist' : 'text-cream'}`}>{turn.text}</h1>
           </div>
           {tip && !recording && (
-            <p className="max-w-prose text-sm text-slate-700">
-              <span className="font-semibold text-slate-900">This time, work on: {tip.title}.</span> {tip.text}
+            <p className="max-w-prose text-sm text-cream">
+              <span className="font-semibold text-glow">This time, work on: {tip.title}.</span> {tip.text}
             </p>
           )}
           <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
             {!thinking && !closed && (
               <p
-                className={`text-4xl font-semibold tabular-nums ${recording && secondsLeft <= 10 ? 'text-red-600' : 'text-slate-900'}`}
+                className={`text-4xl font-semibold tabular-nums ${recording && secondsLeft <= 10 ? 'text-alert' : 'text-cream'}`}
               >
                 {formatTime(secondsLeft)}
               </p>
@@ -435,45 +443,45 @@ function Interview({ role, timeLimit, scoreContent, usedFallback, retry, retryLa
                 </button>
               </>
             )}
-            <p role="status" className="flex items-center gap-2 text-sm text-slate-600">
-              {recording && <span className="h-2.5 w-2.5 rounded-full bg-red-600 motion-safe:animate-pulse" aria-hidden />}
+            <p role="status" className="flex items-center gap-2 text-sm text-mist">
+              {recording && <span className="h-2.5 w-2.5 rounded-full bg-red-500 motion-safe:animate-pulse" aria-hidden />}
               {recording ? 'Recording your voice' : thinking ? 'The interviewer is thinking about your answer…' : 'Not recording'}
             </p>
             <div className="flex flex-wrap gap-4 sm:ml-auto">
               {voice ? (
                 <>
                   {voiceOn && phase === 'question' && (
-                    <button type="button" onClick={() => say(turn.text)} className={textButton}>
+                    <button type="button" onClick={() => say(turn.text)} className={textLink}>
                       Repeat question
                     </button>
                   )}
-                  <button type="button" onClick={() => setVoiceOn(!voiceOn)} className={textButton}>
+                  <button type="button" onClick={() => setVoiceOn(!voiceOn)} className={textLink}>
                     {voiceOn ? 'Turn voice off' : 'Turn voice on'}
                   </button>
                 </>
               ) : (
-                <span className="text-sm text-slate-500">No voice on this device</span>
+                <span className="text-sm text-mist">No voice on this device</span>
               )}
             </div>
           </div>
           {!hasCamera ? (
-            <p className="text-sm text-slate-600">
+            <p className="text-sm text-mist">
               Your camera is off or blocked, so eye contact and head movement will not be measured.
             </p>
           ) : face.status === 'failed' ? (
-            <p className="text-sm text-slate-600">
+            <p className="text-sm text-mist">
               Face tracking is not working, so eye contact and head movement will not be measured.
             </p>
           ) : (
             calibration && (
-              <p className="text-sm text-slate-600">For eye contact, look at your camera, not at the interviewer’s picture.</p>
+              <p className="text-sm text-mist">For eye contact, look at your camera, not at the interviewer’s picture.</p>
             )
           )}
         </div>
       )}
 
       {error && (
-        <p role="alert" className="text-sm text-red-700">
+        <p role="alert" className="text-sm text-alert">
           {error}
         </p>
       )}

@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Navigate, useNavigate } from 'react-router-dom'
-import { primaryButton } from '../components/styles.js'
-import { CameraPicture, ChargePicture, LightPicture, QuietPicture } from '../components/TipPictures.jsx'
+import { CameraPicture, ChargePicture, LightPicture, QuietPicture } from '../components/Pictures.jsx'
+import { pageTitle, primaryButton } from '../components/styles.js'
 
 const KEY = 'prepbot-skip-tips'
 
@@ -42,7 +42,7 @@ export default function Tips() {
 
   return (
     <form onSubmit={handleSubmit}>
-      <h1 className="text-4xl font-semibold tracking-tight md:text-5xl">Before you start</h1>
+      <h1 className={pageTitle}>Before you start</h1>
       <p className="mt-3 text-lg text-mist">Four quick things that make your results more accurate.</p>
       <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {TIPS.map(({ Picture, title, text }) => (

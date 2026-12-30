@@ -1,13 +1,19 @@
 import { useEffect, useRef, useState } from 'react'
+import { pageTitle, primaryButton as mainButton, secondaryButton as otherButton } from './styles.js'
 import { makeCalibration, medianFeatures } from '../vision/gaze.js'
 
 const SETTLE_MS = 700 // time for the eyes to move before frames count
 const MEASURE_MS = 1800 // with SETTLE_MS, twice, this makes the 5 seconds of FR-06
 const MIN_FRAMES = 8
 
-const primaryButton = 'rounded-lg bg-indigo-600 px-5 py-2.5 text-sm font-medium text-white hover:bg-indigo-700'
-const secondaryButton =
-  'rounded-lg border border-slate-300 bg-white px-5 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50'
+// The gaze recording page (`required`) still has the old light look.
+const LIGHT = {
+  title: 'text-2xl font-semibold text-slate-900',
+  text: 'text-slate-600',
+  error: 'text-sm text-red-700',
+  button: 'rounded-lg bg-indigo-600 px-5 py-2.5 text-sm font-medium text-white hover:bg-indigo-700 disabled:opacity-50',
+}
+const DARK = { title: pageTitle, text: 'text-lg text-mist', error: 'font-medium text-alert', button: mainButton }
 
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
 
@@ -15,6 +21,7 @@ const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
 // Calls onDone with { camera, screen, features }, or null if the user continues without it.
 // With `required`, there is no way to continue without it (used by the gaze recording page).
 export default function Calibration({ status, subscribe, onDone, required = false }) {
+  const look = required ? LIGHT : DARK
   const [target, setTarget] = useState(null) // null | camera | screen
   const [error, setError] = useState('')
   const mountedRef = useRef(true)
@@ -55,6 +62,7 @@ export default function Calibration({ status, subscribe, onDone, required = fals
     else setError('Looking at the camera and at the dot seemed the same. Move your eyes to each one and try again.')
   }
 
+  // Keep this screen plain white: its light on the face is part of what the gaze model learned from.
   if (target) {
     return (
       <div className="fixed inset-0 z-50 bg-white">
@@ -78,21 +86,21 @@ export default function Calibration({ status, subscribe, onDone, required = fals
 
   return (
     <div className="space-y-5">
-      <h1 className="text-2xl font-semibold text-slate-900">Set up eye contact</h1>
+      <h1 className={look.title}>Set up eye contact</h1>
       {status === 'failed' ? (
-        <p role="alert" className="text-sm text-red-700">
+        <p role="alert" className={look.error}>
           {required
             ? 'Face tracking could not start on this browser, so nothing can be recorded here.'
             : 'Face tracking could not start on this browser. You can continue, but eye contact and head movement will not be measured.'}
         </p>
       ) : (
-        <p className="max-w-prose text-slate-600">
+        <p className={`max-w-prose ${look.text}`}>
           This takes 5 seconds. Sit as you will during the interview. First look at your camera, then at a dot in the
           middle of the screen.
         </p>
       )}
       {error && (
-        <p role="alert" className="text-sm text-red-700">
+        <p role="alert" className={look.error}>
           {error}
         </p>
       )}
@@ -102,13 +110,13 @@ export default function Calibration({ status, subscribe, onDone, required = fals
             type="button"
             onClick={run}
             disabled={status !== 'ready'}
-            className={`${primaryButton} disabled:opacity-50`}
+            className={look.button}
           >
             {status === 'ready' ? (error ? 'Try again' : 'Start') : 'Loading face tracking…'}
           </button>
         )}
         {!required && (
-          <button type="button" onClick={() => onDone(null)} className={secondaryButton}>
+          <button type="button" onClick={() => onDone(null)} className={otherButton}>
             Continue without eye contact
           </button>
         )}
