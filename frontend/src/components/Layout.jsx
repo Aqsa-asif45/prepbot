@@ -1,4 +1,4 @@
-import { NavLink, Outlet } from 'react-router-dom'
+import { NavLink, Outlet, useLocation } from 'react-router-dom'
 
 const links = [
   { to: '/home', label: 'Home' },
@@ -8,23 +8,29 @@ const links = [
 ]
 
 // Shared navbar and footer (FR-35).
+// The home page is dark and full width, with the navbar on top of the 3D picture.
 export default function Layout() {
+  const home = useLocation().pathname.replace(/\/$/, '') === '/home'
+  const active = home ? 'font-medium text-cream' : 'font-medium text-indigo-600'
+  const inactive = home ? 'text-mist hover:text-cream' : 'text-slate-600 hover:text-slate-900'
+
   return (
-    <div className="flex min-h-screen flex-col">
-      <header className="border-b border-slate-200 bg-white">
-        <nav className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-4 py-3">
-          <NavLink to="/home" className="flex items-center gap-2 text-lg font-semibold text-slate-900">
+    <div className={`flex min-h-screen flex-col ${home ? 'relative bg-room font-display' : ''}`}>
+      <header className={home ? 'absolute inset-x-0 top-0 z-10' : 'border-b border-slate-200 bg-white'}>
+        <nav className={`mx-auto flex items-center justify-between ${home ? 'max-w-7xl gap-2 px-6 py-5 md:px-12' : 'max-w-5xl gap-4 px-4 py-3'}`}>
+          <NavLink
+            to="/home"
+            className={`flex items-center gap-2 font-semibold ${home ? 'text-base text-cream sm:text-lg' : 'text-lg text-slate-900'}`}
+          >
             <img src="/favicon.svg" alt="" className="h-7 w-7" />
             PrepBot
           </NavLink>
-          <ul className="flex flex-wrap gap-4 text-sm">
+          <ul className={`flex flex-wrap ${home ? 'gap-3 text-xs sm:gap-4 sm:text-sm' : 'gap-4 text-sm'}`}>
             {links.map((link) => (
               <li key={link.to}>
                 <NavLink
                   to={link.to}
-                  className={({ isActive }) =>
-                    isActive ? 'font-medium text-indigo-600' : 'text-slate-600 hover:text-slate-900'
-                  }
+                  className={({ isActive }) => (isActive ? active : inactive)}
                 >
                   {link.label}
                 </NavLink>
@@ -34,12 +40,12 @@ export default function Layout() {
         </nav>
       </header>
 
-      <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-8">
+      <main className={home ? 'flex-1' : 'mx-auto w-full max-w-5xl flex-1 px-4 py-8'}>
         <Outlet />
       </main>
 
-      <footer className="border-t border-slate-200 bg-white">
-        <p className="mx-auto max-w-5xl px-4 py-4 text-xs text-slate-500">
+      <footer className={home ? 'border-t border-white/10' : 'border-t border-slate-200 bg-white'}>
+        <p className={`mx-auto py-4 text-xs ${home ? 'max-w-7xl px-6 text-mist md:px-12' : 'max-w-5xl px-4 text-slate-500'}`}>
           PrepBot is a practice tool, not a hiring assessment. Scores are estimates.
         </p>
       </footer>

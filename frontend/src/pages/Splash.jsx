@@ -46,10 +46,10 @@ export default function Splash() {
   }, [navigate])
 
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center gap-4 bg-white">
+    <div className="flex min-h-screen flex-col items-center justify-center gap-4 bg-room font-display">
       <img src="/favicon.svg" alt="" className="h-20 w-20" />
-      <div className="text-4xl font-bold text-indigo-600 motion-safe:animate-pulse">PrepBot</div>
-      <p className="text-sm text-slate-500" role="status">
+      <div className="text-4xl font-bold text-cream motion-safe:animate-pulse">PrepBot</div>
+      <p className="text-sm text-mist" role="status">
         {status}
       </p>
     </div>
