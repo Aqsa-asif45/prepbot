@@ -141,8 +141,8 @@
       "text": "How do you keep passwords safe in an application?",
       "key_points": [
         "never store plain text",
-        "a slow hash such as bcrypt",
-        "a salt for each password",
+        "a slow password hash such as Argon2id or bcrypt",
+        "a unique salt for each password",
         "HTTPS"
       ]
     },
