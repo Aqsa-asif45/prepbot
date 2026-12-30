@@ -90,7 +90,7 @@ export default function DoorHero() {
       {/* Fades to the next page's background at the end of the walk, so the page change does not flash. */}
       <div
         aria-hidden
-        className={`pointer-events-none absolute inset-0 bg-slate-50 transition-opacity delay-1000 duration-500 ${walking ? 'opacity-100' : 'opacity-0'}`}
+        className={`pointer-events-none absolute inset-0 bg-room transition-opacity delay-1000 duration-500 ${walking ? 'opacity-100' : 'opacity-0'}`}
       />
     </section>
   )

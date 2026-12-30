@@ -10,15 +10,25 @@ export {
   Eye as EyeContactIcon,
   ScanFace as HeadStabilityIcon,
   ClipboardCheck as ContentIcon,
-  // Tips before a session
-  Sun as LightingIcon,
+  // Camera and mic permission
   Camera as CameraIcon,
-  VolumeX as QuietRoomIcon,
-  Plug as ChargerIcon,
   // Session controls and messages
   Mic as MicIcon,
   Play as StartIcon,
   SkipForward as SkipIcon,
   TriangleAlert as WarningIcon,
   ShieldCheck as PrivacyIcon,
+  Check as SelectedIcon,
+  // Roles on the Setup page
+  CodeXml as SoftwareIcon,
+  ChartColumn as DataIcon,
+  PenTool as DesignIcon,
+  Briefcase as BusinessIcon,
+  ListChecks as ProjectIcon,
+  Megaphone as MarketingIcon,
+  Handshake as SalesIcon,
+  Headset as SupportIcon,
+  Users as PeopleIcon,
+  Calculator as FinanceIcon,
+  SquarePen as OwnRoleIcon,
 } from 'lucide-react'

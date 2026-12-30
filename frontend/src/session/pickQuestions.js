@@ -1,7 +1,7 @@
 // Chooses the questions for one session: in the order of a real interview, and new ones before old ones.
 
 // What a session contains. Each entry lists the kinds that fit there; one is chosen at random.
-const PLANS = {
+export const PLANS = {
   3: [['opening'], ['knowledge'], ['situation', 'behaviour']],
   5: [['opening'], ['knowledge'], ['knowledge'], ['situation'], ['behaviour']],
   7: [['opening'], ['knowledge'], ['knowledge'], ['knowledge'], ['situation'], ['situation'], ['behaviour']],
