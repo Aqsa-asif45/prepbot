@@ -34,8 +34,9 @@ export default function About() {
 
         <Section title="What it gets wrong">
           <ul className="list-disc space-y-3 pl-5 marker:text-glow">
-            <li>Some fillers are missed. In our own test it found about 7 in every 10.</li>
-            <li>Words such as &ldquo;like&rdquo; and &ldquo;so&rdquo; are not counted as fillers yet.</li>
+            <li>Some &ldquo;um&rdquo; and &ldquo;uh&rdquo; are missed. In our own test it found about 7 in every 10.</li>
+            <li>&ldquo;Like&rdquo;, &ldquo;so&rdquo;, &ldquo;actually&rdquo; and &ldquo;basically&rdquo; are judged by a small model tested
+              with only 4 people, so it is sometimes wrong.</li>
             <li>The same answer can get a slightly different AI score the next time.</li>
             <li>It works in English only, and unclear audio or strong background noise makes it less accurate.</li>
             <li>Eye contact is a simple estimate that has not been tested on many people yet. Glasses and dim light can

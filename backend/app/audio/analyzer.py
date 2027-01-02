@@ -7,6 +7,7 @@ import numpy as np
 
 from app.audio import metrics, transcribe
 from app.audio.decode import SAMPLE_RATE
+from app.nlp import filler
 from app.schemas import Delivery, Pause, Transcript
 
 logger = logging.getLogger(__name__)
@@ -23,6 +24,7 @@ def warm_up() -> None:
         _pitch_ready = True
         transcribe.get_quick_model()
         transcribe.get_model()
+        filler.load()
     except Exception as err:
         logger.warning("Warm-up failed: %s", type(err).__name__)
 
@@ -46,6 +48,7 @@ def analyze_voice(samples: np.ndarray) -> tuple[Transcript, Delivery, list[Pause
         heard = attempt("Transcript", lambda: transcribe.transcribe(samples))
         if heard is not None:
             transcript = heard
+            attempt("Filler model", lambda: filler.mark_fillers(heard))
             numbers |= metrics.speech_rates(heard.words)
             if not heard.words:
                 # Nothing was said, so pauses and pitch would only describe background noise.

@@ -11,7 +11,7 @@ import { retryAnswer, useSession } from '../session/store.js'
 // TODO: guide ranges (FR-22) once the team agrees on them.
 const METRICS = [
   { key: 'wpm', label: 'Speaking speed', unit: 'words per minute', Icon: PaceIcon },
-  { key: 'fillers_per_min', label: 'Fillers', unit: 'per minute, like "um" and "uh"', Icon: FillersIcon },
+  { key: 'fillers_per_min', label: 'Fillers', unit: 'per minute, such as "um" or an extra "like"', Icon: FillersIcon },
   { key: 'long_pauses', label: 'Long pauses', unit: 'over 2 seconds', Icon: PausesIcon },
   { key: 'pitch_variation_st', label: 'Pitch variation', unit: 'semitones; lower is flatter', Icon: PitchIcon },
 ]
